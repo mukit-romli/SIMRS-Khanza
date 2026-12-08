@@ -32,13 +32,13 @@ import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
-import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import kepegawaian.DlgCariDokter;
 import kepegawaian.DlgCariPetugas;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 import javax.swing.WindowConstants;
 
 
@@ -237,9 +237,8 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                 ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
                 ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
         );
-        Document doc = kit.createDefaultDocument();
-        LoadHTML2.setDocument(doc);
-        LoadHTML3.setDocument(doc);
+        LoadHTML2.setDocument(kit.createDefaultDocument());
+        LoadHTML3.setDocument(kit.createDefaultDocument());
     }
 
 
@@ -1564,7 +1563,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                         ps.setString(10,"%"+TCari.getText()+"%");
                     } 
                     rs=ps.executeQuery();
-                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (CSV)"},"Laporan 1 (HTML)");
+                    pilihan = (String)JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)"},"Laporan 1 (HTML)");
+                    if(pilihan==null){
+                        pilihan="";
+                    }
                     switch (pilihan) {
                         case "Laporan 1 (HTML)":
                                 htmlContent = new StringBuilder();
@@ -1675,6 +1677,7 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
                                 Desktop.getDesktop().browse(f.toURI());
@@ -1788,11 +1791,126 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                             "</body>"+                   
                                          "</html>"
                                 );
+                                htmlContent=null;
 
                                 bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                             break;
-                        case "Laporan 3 (CSV)":
+                        case "Laporan 3 (Excel)":
+                                htmlContent = new StringBuilder();
+                                htmlContent.append(                             
+                                    "<tr class='isi'>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Pernyataan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.Rawat</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.RM</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Pasien</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K.</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tanggal</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Diagnosa</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tindakan Kedokteran</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Indikasi Tindakan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tata Cara</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tujuan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Risiko</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Komplikasi</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Prognosis</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alternatif & Resikonya</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Lain-lain</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Biaya</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Ya/Tidak</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Kode Dokter</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nama Dokter</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Nip</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi II Perawat</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Penerima Informasi</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alasan Jika Diwakilkan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>J.K. P.I</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Tgl.Lahir P.I.</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Umur P.I.</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Alamat Penerima Informasi</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>No.H.P. P.I</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Hubungan Dengan Pasien</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Pernyataan</td>"+
+                                        "<td valign='middle' bgcolor='#FFFAF8' align='center'>Saksi I Keluarga</td>"+
+                                    "</tr>"
+                                );
+                                while(rs.next()){
+                                    htmlContent.append(
+                                        "<tr class='isi'>"+
+                                            "<td valign='top'>"+rs.getString("no_pernyataan")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("no_rawat")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("no_rkm_medis")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("nm_pasien")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("tgl_lahir")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("jk")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("tanggal")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("diagnosa")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("diagnosa_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("tindakan")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("indikasi_tindakan")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("indikasi_tindakan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("tata_cara")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tata_cara_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("tujuan")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("tujuan_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("risiko")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("risiko_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("komplikasi")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("komplikasi_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("prognosis")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("prognosis_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("alternatif_dan_risikonya")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("alternatif_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("lain_lain")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("lain_lain_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("biaya")+"</td>"+
+                                            "<td valign='top' align='center'><input type=checkbox "+rs.getString("biaya_konfirmasi").replaceAll("true","checked").replaceAll("false","")+"></td>"+
+                                            "<td valign='top'>"+rs.getString("kd_dokter")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("nm_dokter")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("nip")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("nama")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("penerima_informasi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("alasan_diwakilkan_penerima_informasi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("jk_penerima_informasi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("tanggal_lahir_penerima_informasi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("umur_penerima_informasi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("alamat_penerima_informasi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("no_hp")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("hubungan_penerima_informasi")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("pernyataan")+"</td>"+
+                                            "<td valign='top'>"+rs.getString("saksi_keluarga")+"</td>"+ 
+                                        "</tr>"
+                                    );
+                                }
+                                f = new File("PersetujuanPenolakanTindakan.xls");
+                                bw = new BufferedWriter(new FileWriter(f));            
+                                bw.write("<html>"+
+                                            "<head><link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" /></head>"+
+                                            "<body>"+
+                                                "<table width='3600px' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"+
+                                                    htmlContent.toString()+
+                                                "</table>"+
+                                            "</body>"+                   
+                                         "</html>"
+                                );
+                                htmlContent=null;
+
+                                bw.close();                         
+                                Valid.panggilUrl2(f.toString());
+                            break;
+                        case "Laporan 4 (CSV)":
                                 htmlContent = new StringBuilder();
                                 htmlContent.append(                             
                                     "\"No.Pernyataan\";\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"Tgl.Lahir\";\"J.K.\";\"Tanggal\";\"Diagnosa\";\"Ya/Tidak\";\"Tindakan Kedokteran\";\"Ya/Tidak\";\"Indikasi Tindakan\";\"Ya/Tidak\";\"Tata Cara\";\"Ya/Tidak\";\"Tujuan\";\"Ya/Tidak\";\"Risiko\";\"Ya/Tidak\";\"Komplikasi\";\"Ya/Tidak\";\"Prognosis\";\"Ya/Tidak\";\"Alternatif & Resikonya\";\"Ya/Tidak\";\"Lain-lain\";\"Ya/Tidak\";\"Biaya\";\"Ya/Tidak\";\"Kode Dokter\";\"Nama Dokter\";\"Nip\";\"Saksi II Perawat\";\"Penerima Informasi\";\"Alasan Jika Diwakilkan\";\"J.K. P.I\";\"Tgl.Lahir P.I.\";\"Umur P.I.\";\"Alamat Penerima Informasi\";\"No.H.P. P.I\";\"Hubungan Dengan Pasien\";\"Pernyataan\";\"Saksi I Keluarga\"\n"
@@ -1805,9 +1923,10 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
                                 f = new File("PersetujuanPenolakanTindakan.csv");            
                                 bw = new BufferedWriter(new FileWriter(f));            
                                 bw.write(htmlContent.toString());
+                                htmlContent=null;
 
                                 bw.close();                         
-                                Desktop.getDesktop().browse(f.toURI());
+                                Valid.panggilUrl2(f.toString());
                             break; 
                     }           
                 } catch (Exception e) {
@@ -2753,19 +2872,33 @@ public final class SuratPersetujuanPenolakanTindakan extends javax.swing.JDialog
     
     private void runBackground(Runnable task) {
         if (ceksukses) return;
+        if (executor.isShutdown() || executor.isTerminated()) return;
+        if (!isDisplayable()) return;
+
         ceksukses = true;
+        setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
 
-        this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        executor.submit(() -> {
-            try {
-                task.run();
-            } finally {
-                ceksukses = false;
-                SwingUtilities.invokeLater(() -> {
-                    this.setCursor(Cursor.getDefaultCursor());
-                });
-            }
-        });
+        try {
+            executor.submit(() -> {
+                try {
+                    task.run();
+                } finally {
+                    ceksukses = false;
+                    SwingUtilities.invokeLater(() -> {
+                        if (isDisplayable()) {
+                            setCursor(Cursor.getDefaultCursor());
+                        }
+                    });
+                }
+            });
+        } catch (RejectedExecutionException ex) {
+            ceksukses = false;
+        }
+    }
+    
+    @Override
+    public void dispose() {
+        executor.shutdownNow();
+        super.dispose();
     }
 }

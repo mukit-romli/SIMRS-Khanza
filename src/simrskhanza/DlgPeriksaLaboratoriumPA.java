@@ -54,6 +54,7 @@ import keuangan.Jurnal;
  * @author dosen
  */
 public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel tabMode,tabMode2;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -107,6 +108,7 @@ public final class DlgPeriksaLaboratoriumPA extends javax.swing.JDialog {
         };
         
         tbPemeriksaan.setModel(tabMode);
+        tbPemeriksaan.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         //tampilPr();
 
         tbPemeriksaan.setPreferredScrollableViewportSize(new Dimension(500,500));
@@ -1554,7 +1556,8 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
 
     public void setNoRm(String norwt,String posisi) {
@@ -2098,7 +2101,18 @@ private void BtnHapusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

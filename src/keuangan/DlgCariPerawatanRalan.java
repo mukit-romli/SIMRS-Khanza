@@ -61,6 +61,7 @@ import org.springframework.http.MediaType;
  * @author dosen
  */
 public final class DlgCariPerawatanRalan extends javax.swing.JDialog {
+    private Timer timerJam;
     private final DefaultTableModel TabModeTindakan;
     private sekuel Sequel=new sekuel();
     private validasi Valid=new validasi();
@@ -1257,7 +1258,7 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     rstindakan.getDouble("tarif_tindakanpr"),rstindakan.getDouble("kso"),
                                     rstindakan.getDouble("menejemen")
                                 });
-                                iyembuilder.append("{\"Kode\":\"").append(rstindakan.getString(1)).append("\",\"NamaPerawatan\":\"").append(rstindakan.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(rstindakan.getString(3)).append("\",\"Tarif\":\"").append(rstindakan.getString("total_byrdr")).append("\",\"BagianRS\":\"").append(rstindakan.getString("material")).append("\",\"BHP\":\"").append(rstindakan.getString("bhp")).append("\",\"JMDokter\":\"").append(rstindakan.getString("tarif_tindakandr")).append("\",\"JMPerawat\":\"").append(rstindakan.getString("tarif_tindakanpr")).append("\",\"KSO\":\"").append(rstindakan.getString("kso")).append("\",\"Menejemen\":\"").append(rstindakan.getString("menejemen")).append("\"},");
+                                iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rstindakan.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaPerawatan\":\"").append(rstindakan.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(String.valueOf(rstindakan.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tarif\":\"").append(String.valueOf(rstindakan.getString("total_byrdr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BagianRS\":\"").append(String.valueOf(rstindakan.getString("material")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BHP\":\"").append(String.valueOf(rstindakan.getString("bhp")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMDokter\":\"").append(String.valueOf(rstindakan.getString("tarif_tindakandr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMPerawat\":\"").append(String.valueOf(rstindakan.getString("tarif_tindakanpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KSO\":\"").append(String.valueOf(rstindakan.getString("kso")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Menejemen\":\"").append(String.valueOf(rstindakan.getString("menejemen")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                             }                        
                         }   
                         break;
@@ -1271,7 +1272,7 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     rstindakan.getDouble("tarif_tindakanpr"),rstindakan.getDouble("kso"),
                                     rstindakan.getDouble("menejemen")
                                 });
-                                iyembuilder.append("{\"Kode\":\"").append(rstindakan.getString(1)).append("\",\"NamaPerawatan\":\"").append(rstindakan.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(rstindakan.getString(3)).append("\",\"Tarif\":\"").append(rstindakan.getString("total_byrpr")).append("\",\"BagianRS\":\"").append(rstindakan.getString("material")).append("\",\"BHP\":\"").append(rstindakan.getString("bhp")).append("\",\"JMDokter\":\"").append(rstindakan.getString("tarif_tindakandr")).append("\",\"JMPerawat\":\"").append(rstindakan.getString("tarif_tindakanpr")).append("\",\"KSO\":\"").append(rstindakan.getString("kso")).append("\",\"Menejemen\":\"").append(rstindakan.getString("menejemen")).append("\"},");
+                                iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rstindakan.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaPerawatan\":\"").append(rstindakan.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(String.valueOf(rstindakan.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tarif\":\"").append(String.valueOf(rstindakan.getString("total_byrpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BagianRS\":\"").append(String.valueOf(rstindakan.getString("material")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BHP\":\"").append(String.valueOf(rstindakan.getString("bhp")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMDokter\":\"").append(String.valueOf(rstindakan.getString("tarif_tindakandr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMPerawat\":\"").append(String.valueOf(rstindakan.getString("tarif_tindakanpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KSO\":\"").append(String.valueOf(rstindakan.getString("kso")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Menejemen\":\"").append(String.valueOf(rstindakan.getString("menejemen")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                             }                            
                         }   
                         break;
@@ -1285,7 +1286,7 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
                                     rstindakan.getDouble("tarif_tindakanpr"),rstindakan.getDouble("kso"),
                                     rstindakan.getDouble("menejemen")
                                 });
-                                iyembuilder.append("{\"Kode\":\"").append(rstindakan.getString(1)).append("\",\"NamaPerawatan\":\"").append(rstindakan.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(rstindakan.getString(3)).append("\",\"Tarif\":\"").append(rstindakan.getString("total_byrdrpr")).append("\",\"BagianRS\":\"").append(rstindakan.getString("material")).append("\",\"BHP\":\"").append(rstindakan.getString("bhp")).append("\",\"JMDokter\":\"").append(rstindakan.getString("tarif_tindakandr")).append("\",\"JMPerawat\":\"").append(rstindakan.getString("tarif_tindakanpr")).append("\",\"KSO\":\"").append(rstindakan.getString("kso")).append("\",\"Menejemen\":\"").append(rstindakan.getString("menejemen")).append("\"},");
+                                iyembuilder.append("{\"Kode\":\"").append(String.valueOf(rstindakan.getString(1)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"NamaPerawatan\":\"").append(rstindakan.getString(2).replaceAll("\"","")).append("\",\"KategoriPerawatan\":\"").append(String.valueOf(rstindakan.getString(3)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Tarif\":\"").append(String.valueOf(rstindakan.getString("total_byrdrpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BagianRS\":\"").append(String.valueOf(rstindakan.getString("material")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"BHP\":\"").append(String.valueOf(rstindakan.getString("bhp")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMDokter\":\"").append(String.valueOf(rstindakan.getString("tarif_tindakandr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"JMPerawat\":\"").append(String.valueOf(rstindakan.getString("tarif_tindakanpr")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"KSO\":\"").append(String.valueOf(rstindakan.getString("kso")).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"Menejemen\":\"").append(String.valueOf(rstindakan.getString("menejemen")).replace("\\","\\\\").replace("\"","\\\"")).append("\"},");
                             }                        
                         }   
                         break;
@@ -1527,7 +1528,8 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
             }
         };
         // Timer
-        new Timer(1000, taskPerformer).start();
+        timerJam = new javax.swing.Timer(1000, taskPerformer);
+        timerJam.start();
     }
     
     public void setPCare(String aktif,String nokunjung){
@@ -1616,7 +1618,18 @@ private void ppPetugasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIR
     
     @Override
     public void dispose() {
+        if (timerJam != null) {
+            timerJam.stop();
+        }
         executor.shutdownNow();
         super.dispose();
+    }
+    
+    @Override
+    public void addNotify() {
+        super.addNotify();
+        if (timerJam != null && !timerJam.isRunning()) {
+            timerJam.start();
+        }
     }
 }

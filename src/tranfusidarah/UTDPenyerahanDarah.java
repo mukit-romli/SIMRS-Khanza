@@ -135,6 +135,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
              }
         };
         tbMedis.setModel(tabModeMedis);
+        tbMedis.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbMedis.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbMedis.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -170,6 +171,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
              }
         };
         tbNonMedis.setModel(tabModeNonMedis);
+        tbNonMedis.putClientProperty("terminateEditOnFocusLost",Boolean.TRUE);
         tbNonMedis.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbNonMedis.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
@@ -233,7 +235,7 @@ public class UTDPenyerahanDarah extends javax.swing.JDialog {
     private void initComponents() {
 
         Kd2 = new widget.TextBox();
-        Popup = new javax.swing.JPopupMenu();
+        Popup = new widget.PopupMenu();
         ppBersihkan = new widget.MenuItem();
         ppStok = new widget.MenuItem();
         internalFrame1 = new widget.InternalFrame();
@@ -1758,7 +1760,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
     private widget.TextBox NmPetugasCross;
     private widget.TextBox NmPetugasPJ;
     private widget.TextBox Persenppn;
-    private javax.swing.JPopupMenu Popup;
+    private widget.PopupMenu Popup;
     private widget.ScrollPane Scroll1;
     private widget.ScrollPane Scroll2;
     private widget.TextBox TCari;
@@ -2158,7 +2160,7 @@ private void ppBersihkanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                  AkunBayar.removeAllItems();
                  while(rs.next()){    
                      AkunBayar.addItem(rs.getString(1).replaceAll("\"",""));
-                     iyembuilder.append("{\"NamaAkun\":\"").append(rs.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(rs.getString(2)).append("\",\"PPN\":\"").append(rs.getDouble(3)).append("\"},");
+                     iyembuilder.append("{\"NamaAkun\":\"").append(rs.getString(1).replaceAll("\"","")).append("\",\"KodeRek\":\"").append(String.valueOf(rs.getString(2)).replace("\\","\\\\").replace("\"","\\\"")).append("\",\"PPN\":\"").append(rs.getDouble(3)).append("\"},");
                  }
              }catch (Exception e) {
                  System.out.println("Notifikasi : "+e);

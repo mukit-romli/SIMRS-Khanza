@@ -44,7 +44,6 @@ import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.HyperlinkEvent;
-import javax.swing.text.Document;
 import javax.swing.text.html.HTMLEditorKit;
 import javax.swing.text.html.StyleSheet;
 import javax.swing.SwingUtilities;
@@ -104,12 +103,11 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                 ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
                 ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"
         );
-        Document doc = kit.createDefaultDocument();
-        LoadHTML1.setDocument(doc);
-        LoadHTML2.setDocument(doc);
-        LoadHTML3.setDocument(doc);
-        LoadHTML4.setDocument(doc);
-        LoadHTML5.setDocument(doc);
+        LoadHTML1.setDocument(kit.createDefaultDocument());
+        LoadHTML2.setDocument(kit.createDefaultDocument());
+        LoadHTML3.setDocument(kit.createDefaultDocument());
+        LoadHTML4.setDocument(kit.createDefaultDocument());
+        LoadHTML5.setDocument(kit.createDefaultDocument());
         
         LoadHTML1.setEditable(false);
         LoadHTML2.setEditable(false);
@@ -185,12 +183,16 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         Platform.runLater(new Runnable() {
 
             public void run() {
+                if (engine != null) {
+                    return;
+                }
                 WebView view = new WebView();
                 
-                engine = view.getEngine();
-                engine.setJavaScriptEnabled(true);
+                final WebEngine we = view.getEngine();
+                engine = we;
+                we.setJavaScriptEnabled(true);
                 
-                engine.setCreatePopupHandler(new Callback<PopupFeatures, WebEngine>() {
+                we.setCreatePopupHandler(new Callback<PopupFeatures, WebEngine>() {
                     @Override
                     public WebEngine call(PopupFeatures p) {
                         Stage stage = new Stage(StageStyle.TRANSPARENT);
@@ -198,34 +200,34 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                     }
                 });
                 
-                engine.titleProperty().addListener((ObservableValue<? extends String> observable, String oldValue, final String newValue) -> {
+                we.titleProperty().addListener((ObservableValue<? extends String> observable, String oldValue, final String newValue) -> {
                     SwingUtilities.invokeLater(() -> {
                         DlgBerkasKepegawaian.this.setTitle(newValue);
                     });
                 });
                 
                 
-                engine.setOnStatusChanged((final WebEvent<String> event) -> {
+                we.setOnStatusChanged((final WebEvent<String> event) -> {
                     SwingUtilities.invokeLater(() -> {
                         lblStatus.setText(event.getData());
                     });
                 });
                 
                 
-                engine.getLoadWorker().workDoneProperty().addListener((ObservableValue<? extends Number> observableValue, Number oldValue, final Number newValue) -> {
+                we.getLoadWorker().workDoneProperty().addListener((ObservableValue<? extends Number> observableValue, Number oldValue, final Number newValue) -> {
                     SwingUtilities.invokeLater(() -> {
                         progressBar.setValue(newValue.intValue());
                     });                                                   
                 });
                 
-                engine.getLoadWorker().exceptionProperty().addListener((ObservableValue<? extends Throwable> o, Throwable old, final Throwable value) -> {
-                    if (engine.getLoadWorker().getState() == FAILED) {
+                we.getLoadWorker().exceptionProperty().addListener((ObservableValue<? extends Throwable> o, Throwable old, final Throwable value) -> {
+                    if (we.getLoadWorker().getState() == FAILED) {
                         SwingUtilities.invokeLater(() -> {
                             JOptionPane.showMessageDialog(
                                     PanelContent,
                                     (value != null) ?
-                                            engine.getLocation() + "\n" + value.getMessage() :
-                                            engine.getLocation() + "\nUnexpected Catatan.",
+                                            we.getLocation() + "\n" + value.getMessage() :
+                                            we.getLocation() + "\nUnexpected Catatan.",
                                     "Loading Catatan...",
                                     JOptionPane.ERROR_MESSAGE);
                         });
@@ -233,23 +235,23 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                 });
                 
                 
-                engine.locationProperty().addListener((ObservableValue<? extends String> ov, String oldValue, final String newValue) -> {
+                we.locationProperty().addListener((ObservableValue<? extends String> ov, String oldValue, final String newValue) -> {
                     SwingUtilities.invokeLater(() -> {
                         txtURL.setText(newValue);
                     });
                 });
                 
-                engine.getLoadWorker().stateProperty().addListener(new ChangeListener<Worker.State>() {
+                we.getLoadWorker().stateProperty().addListener(new ChangeListener<Worker.State>() {
                     @Override
                     public void changed(ObservableValue ov, Worker.State oldState, Worker.State newState) {
                         if (newState == Worker.State.SUCCEEDED) {
                             try {
-                                if(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("penggajian/pages")){
+                                if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("penggajian/pages")){
                                     setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-                                    Valid.panggilUrl(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+"/"+koneksiDB.HYBRIDWEB()+"/",""));
-                                    engine.executeScript("history.back()");
+                                    Valid.panggilUrl(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+"/"+koneksiDB.HYBRIDWEB()+"/",""));
+                                    we.executeScript("history.back()");
                                     setCursor(Cursor.getDefaultCursor());
-                                }else if(engine.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("Keluar")){
+                                }else if(we.getLocation().replaceAll("http://"+koneksiDB.HOSTHYBRIDWEB()+":"+koneksiDB.PORTWEB()+"/"+koneksiDB.HYBRIDWEB()+"/","").contains("Keluar")){
                                     dispose();    
                                 }
                             } catch (Exception ex) {
@@ -271,10 +273,9 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
         }
         
         Platform.runLater(() -> {
-            try {
-                engine.load(url);
-            }catch (Exception exception) {
-                engine.load(url);
+            final WebEngine eng = engine;
+            if (eng != null) {
+                eng.load(url);
             }
         });        
     }    
@@ -1112,6 +1113,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         } 
@@ -1230,6 +1232,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         } 
@@ -1348,6 +1351,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         } 
@@ -1466,6 +1470,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         } 
@@ -1584,6 +1589,7 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
                        htmlContent.toString()+
                       "</table>"+
                     "</html>");
+            htmlContent=null;
         } catch (Exception e) {
             System.out.println("Notif : "+e);
         } 
@@ -1618,6 +1624,20 @@ public final class DlgBerkasKepegawaian extends javax.swing.JDialog {
     
     @Override
     public void dispose() {
+        try {
+            Platform.runLater(() -> {
+                try {
+                    WebEngine eng = engine;
+                    engine = null;
+                    if (eng != null) {
+                        eng.load(null);
+                    }
+                    jfxPanel.setScene(null);
+                } catch (Exception ignore) {
+                }
+            });
+        } catch (Exception ignore) {
+        }
         executor.shutdownNow();
         super.dispose();
     }

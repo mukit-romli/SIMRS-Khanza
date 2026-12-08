@@ -2,7 +2,6 @@ package surat;
 
 import fungsi.batasInput;
 import fungsi.koneksiDB;
-import fungsi.sekuel;
 import fungsi.validasi;
 import java.awt.BorderLayout;
 import java.awt.Cursor;
@@ -13,9 +12,6 @@ import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
 import java.awt.event.WindowListener;
 import java.io.FileInputStream;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
 import java.util.Properties;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -73,7 +69,7 @@ public final class SuratKeluar extends javax.swing.JDialog {
         
         initComponents2();
         try {
-            prop.loadFromXML(new FileInputStream("setting/database.xml"));                                
+            try (FileInputStream fisx = new FileInputStream("setting/database.xml")) { prop.loadFromXML(fisx); }                                
         } catch (Exception e) {
         }
         
