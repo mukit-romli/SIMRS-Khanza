@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.5.1  -->
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="421" pageHeight="595" columnWidth="381" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="61a43582-7681-4dc4-b741-e31fb8ec70aa">
 	<property name="ireport.zoom" value="1.5"/>
 	<property name="ireport.x" value="0"/>
@@ -91,15 +91,18 @@
 		<property name="com.jaspersoft.studio.field.name" value="tgl_registrasi"/>
 		<property name="com.jaspersoft.studio.field.label" value="tgl_registrasi"/>
 	</field>
+	<field name="no_ijn_praktek" class="java.lang.String"/>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
 		<band height="555" splitType="Stretch">
 			<textField>
-				<reportElement x="70" y="23" width="311" height="14" uuid="066b0dc0-4328-4354-ab1d-744379b256e9"/>
+				<reportElement x="70" y="23" width="311" height="17" uuid="066b0dc0-4328-4354-ab1d-744379b256e9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="8"/>
+					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{alamatrs}]]></textFieldExpression>
@@ -113,9 +116,9 @@
 				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="70" y="53" width="311" height="17" uuid="3fe5f8a4-cb5d-492e-8417-6bbf70d35a88"/>
+				<reportElement x="70" y="54" width="311" height="17" uuid="3fe5f8a4-cb5d-492e-8417-6bbf70d35a88"/>
 				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="10"/>
+					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
@@ -249,9 +252,9 @@
 				<textFieldExpression><![CDATA[$F{alamat}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="192" y="488" width="189" height="24" uuid="77887c67-8b50-4660-a168-0752a1b57cbf"/>
+				<reportElement x="192" y="493" width="189" height="24" uuid="77887c67-8b50-4660-a168-0752a1b57cbf"/>
 				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="12"/>
+					<font fontName="Tahoma" size="12" isUnderline="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nm_dokter}]]></textFieldExpression>
@@ -283,9 +286,11 @@
 				<textFieldExpression><![CDATA[$F{umur}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="70" y="39" width="311" height="12" uuid="67c94408-6aac-4a4d-93f5-cc67348db457"/>
+				<reportElement x="70" y="38" width="311" height="17" uuid="67c94408-6aac-4a4d-93f5-cc67348db457">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="8"/>
+					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
@@ -347,7 +352,7 @@
 				<text><![CDATA[diagnosa kepada pihak yang berkepentingan]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="1" y="512" width="191" height="21" uuid="5b56831c-dee4-4105-a5f5-bdb927686c64"/>
+				<reportElement x="1" y="493" width="191" height="21" uuid="5b56831c-dee4-4105-a5f5-bdb927686c64"/>
 				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -386,13 +391,26 @@
 				<textFieldExpression><![CDATA["Telah diperiksa kesehatan badannya dan sekarang dalam keadaan sakit dan perlu istirahat "+$P{hari}+" hari dari tanggal "+$P{TanggalAwal}+" sampai dengan "+$P{TanggalAkhir}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement x="192" y="397" width="185" height="87" isRemoveLineWhenBlank="true" uuid="0bb5b2fd-8cae-48c1-9ab3-ce5be31f7a4a">
+				<reportElement x="192" y="401" width="185" height="87" isRemoveLineWhenBlank="true" uuid="0bb5b2fd-8cae-48c1-9ab3-ce5be31f7a4a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
 					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
 				</jr:QRCode>
 			</componentElement>
+			<textField>
+				<reportElement x="176" y="509" width="218" height="24" uuid="3aa3f5f3-2d19-4fb3-a83f-d946d1b6d969">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="12"/>
+					<paragraph lineSpacing="Single" tabStopWidth="40"/>
+				</textElement>
+				<textFieldExpression><![CDATA["SIP : "+$F{no_ijn_praktek}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="190" y="508" width="191" height="1" uuid="a5ee04a6-5aed-48bf-b5c5-2ad891a8e902"/>
+			</line>
 		</band>
 	</detail>
 	<summary>

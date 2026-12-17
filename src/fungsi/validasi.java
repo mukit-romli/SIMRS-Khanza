@@ -1556,4 +1556,51 @@ public final class validasi {
     public static int milliToDay(long milli) {
         return (int) ((double) milli / (1000 * 24 * 60 * 60));
     }
+    
+    public void MyReportPDFUpload2(String reportName, String reportDirName, String judul, String qry, String FileName, Map parameters) {
+    Properties systemProp = System.getProperties();
+
+    // Ambil current dir
+    String currentDir = systemProp.getProperty("user.dir");
+
+    File dir = new File(currentDir);
+    File fileRpt;
+    String fullPath = "";
+    if (dir.isDirectory()) {
+        String[] isiDir = dir.list();
+        for (String iDir : isiDir) {
+            fileRpt = new File(currentDir + File.separatorChar + iDir + File.separatorChar + reportDirName + File.separatorChar + reportName);
+            if (fileRpt.isFile()) { // Cek apakah file RptMaster.jasper ada
+                fullPath = fileRpt.toString();
+                System.out.println("Found Report File at : " + fullPath);
+            }
+        }
+    }
+
+    try (PreparedStatement ps = connect.prepareStatement(qry)) {
+        try {
+            // Pastikan folder tempPDFDir ada
+            File tempPDFDir = new File(currentDir + File.separatorChar + "tempPDF");
+            if (!tempPDFDir.exists()) {
+                tempPDFDir.mkdir();
+            }
+
+            String outputPdfPath = tempPDFDir + File.separator + FileName + ".pdf";
+            String inputJasperPath = "./" + reportDirName + "/" + reportName;
+
+            ResultSet rs = ps.executeQuery();
+            JRResultSetDataSource rsdt = new JRResultSetDataSource(rs);
+            JasperPrint jasperPrint = JasperFillManager.fillReport(inputJasperPath, parameters, rsdt);
+            JasperExportManager.exportReportToPdfFile(jasperPrint, outputPdfPath);
+
+        } catch (Exception rptexcpt) {
+            System.out.println("Report Can't view because : " + rptexcpt);
+            JOptionPane.showMessageDialog(null, "Report Can't view because : " + rptexcpt);
+        } finally {
+            ps.close();
+        }
+    } catch (Exception e) {
+        System.out.println(e);
+    }
+}
 }

@@ -118,7 +118,7 @@ public class PopupMenu extends JPopupMenu {
     private static void gayakan(JPopupMenu p) {
         p.putClientProperty(KUNCI, Boolean.TRUE);
         p.setUI(new BasicPopupMenuUI());
-        p.setOpaque(false);
+        p.setOpaque(true);
         p.setBackground(LATAR);
         p.setBorder(BORDER);
         p.addHierarchyListener(PASANG);
@@ -132,7 +132,7 @@ public class PopupMenu extends JPopupMenu {
         if (k instanceof JSeparator) {
             ((JSeparator) k).setUI(UI_PEMISAH);
         } else if (k instanceof JMenuItem) {
-            ((JMenuItem) k).setOpaque(false);
+            ((JMenuItem) k).setOpaque(true);
         }
     }
 

@@ -16,27 +16,21 @@ import fungsi.koneksiDB;
 import fungsi.sekuel;
 import fungsi.validasi;
 import fungsi.akses;
-import java.awt.Desktop;
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import javax.swing.text.Document;
-import javax.swing.text.html.HTMLEditorKit;
-import javax.swing.text.html.StyleSheet;
 import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.RejectedExecutionException;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.SwingUtilities;
 import javax.swing.event.DocumentEvent;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -53,8 +47,6 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
     private PreparedStatement ps;
     private ResultSet rs;    
     private int i=0;
-    private final ExecutorService executor = Executors.newSingleThreadExecutor();
-    private volatile boolean ceksukses = false;
 
     /** Creates new form DlgJnsPerawatanRalan
      * @param parent
@@ -62,23 +54,6 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
     public MobileJKNReferensiPendaftaran(java.awt.Frame parent, boolean modal) {
         super(parent, modal);
         initComponents();
-        HTMLEditorKit kit = new HTMLEditorKit();
-        LoadHTML.setEditable(true);
-        LoadHTML.setEditorKit(kit);
-        StyleSheet styleSheet = kit.getStyleSheet();
-        styleSheet.addRule(
-                ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
-                ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
-                ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
-                ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
-                ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
-                ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
-        );
-        Document doc = kit.createDefaultDocument();
-        LoadHTML.setDocument(doc);
 
         this.setLocation(8,1);
         setSize(628,674);
@@ -122,7 +97,7 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
             }else if(i==12){
                 column.setPreferredWidth(50);
             }else if(i==13){
-                column.setPreferredWidth(115);
+                column.setPreferredWidth(120);
             }else if(i==14){
                 column.setPreferredWidth(110);
             }
@@ -130,6 +105,31 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
         tbJnsPerawatan.setDefaultRenderer(Object.class, new WarnaTable());
 
         TCari.setDocument(new batasInput((byte)100).getKata(TCari));
+        
+        if(koneksiDB.CARICEPAT().equals("aktif")){
+            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+                @Override
+                public void insertUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        tampil();
+                    }
+                }
+                @Override
+                public void removeUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        tampil();
+                    }
+                }
+                @Override
+                public void changedUpdate(DocumentEvent e) {
+                    if(TCari.getText().length()>2){
+                        tampil();
+                    }
+                }
+            });
+        }  
+        
+        
     }
 
     /** This method is called from within the constructor to
@@ -141,9 +141,6 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        LoadHTML = new widget.editorpane();
-        LoadHTML.setBorder(null);
-        LoadHTML.setName("LoadHTML"); // NOI18N
         internalFrame1 = new widget.InternalFrame();
         Scroll = new widget.ScrollPane();
         tbJnsPerawatan = new widget.Table();
@@ -152,8 +149,9 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
         jLabel7 = new widget.Label();
         LCount = new widget.Label();
         BtnCheckin = new widget.Button();
-        BtnBelum = new widget.Button();
+        chkManual = new widget.CekBox();
         BtnBatal = new widget.Button();
+        BtnBelum = new widget.Button();
         BtnPrint = new widget.Button();
         BtnKeluar = new widget.Button();
         panelGlass10 = new widget.panelisi();
@@ -169,11 +167,6 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
         setResizable(false);
-        addWindowListener(new java.awt.event.WindowAdapter() {
-            public void windowOpened(java.awt.event.WindowEvent evt) {
-                formWindowOpened(evt);
-            }
-        });
 
         internalFrame1.setBorder(javax.swing.BorderFactory.createTitledBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(240, 245, 235)), "::[ Referensi Pendaftaran Mobile JKN ]::", javax.swing.border.TitledBorder.DEFAULT_JUSTIFICATION, javax.swing.border.TitledBorder.DEFAULT_POSITION, new java.awt.Font("Tahoma", 0, 11), new java.awt.Color(50, 50, 50))); // NOI18N
         internalFrame1.setName("internalFrame1"); // NOI18N
@@ -226,23 +219,9 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
         });
         panelGlass8.add(BtnCheckin);
 
-        BtnBelum.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
-        BtnBelum.setMnemonic('B');
-        BtnBelum.setText("Belum");
-        BtnBelum.setToolTipText("Alt+B");
-        BtnBelum.setName("BtnBelum"); // NOI18N
-        BtnBelum.setPreferredSize(new java.awt.Dimension(100, 30));
-        BtnBelum.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                BtnBelumActionPerformed(evt);
-            }
-        });
-        BtnBelum.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnBelumKeyPressed(evt);
-            }
-        });
-        panelGlass8.add(BtnBelum);
+        chkManual.setText("Atur Waktu Checkin");
+        chkManual.setName("chkManual"); // NOI18N
+        panelGlass8.add(chkManual);
 
         BtnBatal.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/stop_f2.png"))); // NOI18N
         BtnBatal.setMnemonic('H');
@@ -261,6 +240,24 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
             }
         });
         panelGlass8.add(BtnBatal);
+
+        BtnBelum.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/Cancel-2-16x16.png"))); // NOI18N
+        BtnBelum.setMnemonic('B');
+        BtnBelum.setText("Belum");
+        BtnBelum.setToolTipText("Alt+B");
+        BtnBelum.setName("BtnBelum"); // NOI18N
+        BtnBelum.setPreferredSize(new java.awt.Dimension(100, 30));
+        BtnBelum.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnBelumActionPerformed(evt);
+            }
+        });
+        BtnBelum.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnBelumKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(BtnBelum);
 
         BtnPrint.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/b_print.png"))); // NOI18N
         BtnPrint.setMnemonic('T');
@@ -310,7 +307,7 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
         panelGlass10.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-02-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-07-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
         DTPCari1.setOpaque(false);
@@ -324,7 +321,7 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
         panelGlass10.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-02-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-07-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
         DTPCari2.setOpaque(false);
@@ -404,274 +401,36 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
             JOptionPane.showMessageDialog(null,"Maaf, data sudah habis. Tidak ada data yang bisa anda print...!!!!");
             //TCari.requestFocus();
         }else if(tabMode.getRowCount()!=0){
-            try{
-                File g = new File("file2.css");
-                BufferedWriter bg = new BufferedWriter(new FileWriter(g));
-                bg.write(
-                    ".isi td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-bottom: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                    ".isi2 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#323232;}"+
-                    ".isi3 td{border-right: 1px solid #e2e7dd;font: 8.5px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                    ".isi4 td{font: 11px tahoma;height:12px;border-top: 1px solid #e2e7dd;background: #ffffff;color:#323232;}"+
-                    ".isi5 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#AA0000;}"+
-                    ".isi6 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#FF0000;}"+
-                    ".isi7 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#C8C800;}"+
-                    ".isi8 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#00AA00;}"+
-                    ".isi9 td{font: 8.5px tahoma;border:none;height:12px;background: #ffffff;color:#969696;}"
-                );
-                bg.close();
-
-                File f;
-                BufferedWriter bw;
-                StringBuilder htmlContent;
-
-                String pilihan =(String) JOptionPane.showInputDialog(null,"Silahkan pilih laporan..!","Pilihan Cetak",JOptionPane.QUESTION_MESSAGE,null,new Object[]{"Laporan 1 (HTML)","Laporan 2 (WPS)","Laporan 3 (Excel)","Laporan 4 (CSV)","Laporan 5 (Jasper)"},"Laporan 1 (HTML)");
-                if(pilihan==null){
-                    pilihan="";
-                }
-                switch (pilihan) {
-                    case "Laporan 1 (HTML)":
-                        htmlContent = new StringBuilder();
-                        htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA REFERENSI PENDAFTARAN MOBILE JKN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.HP</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Praktek</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Kunjungan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Referensi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Validasi Checkin</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Booking</b></td>").
-                            append("</tr>");
-                        for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
-                                append("</tr>");
-                        }
-                        LoadHTML.setText(
-                            "<html>"+
-                              "<table width='1650px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                               htmlContent.toString()+
-                              "</table>"+
-                            "</html>"
-                        );
-                        htmlContent=null;
-
-                        f = new File("DataReferensiPendaftaranMobileJKN.html");
-                        bw = new BufferedWriter(new FileWriter(f));
-                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
-                        );
-                        bw.close();
-                        LoadHTML.setText("");
-                        Desktop.getDesktop().browse(f.toURI());
-                        break;
-                    case "Laporan 2 (WPS)":
-                        htmlContent = new StringBuilder();
-                        htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA REFERENSI PENDAFTARAN MOBILE JKN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.HP</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Praktek</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Kunjungan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Referensi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Validasi Checkin</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Booking</b></td>").
-                            append("</tr>");
-                        for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
-                                append("</tr>");
-                        }
-                        LoadHTML.setText(
-                            "<html>"+
-                              "<table width='1650px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                               htmlContent.toString()+
-                              "</table>"+
-                            "</html>"
-                        );
-                        htmlContent=null;
-
-                        f = new File("DataReferensiPendaftaranMobileJKN.wps");
-                        bw = new BufferedWriter(new FileWriter(f));
-                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
-                        );
-                        bw.close();
-                        LoadHTML.setText("");
-                        Valid.panggilUrl2(f.toString());
-                        break;
-                    case "Laporan 3 (Excel)":
-                        htmlContent = new StringBuilder();
-                        htmlContent.append("<tr class='isi2'>").
-                                append("<td valign='top' colspan='15' align='center'>").
-                                    append("<font size='4' face='Tahoma'>").append(akses.getnamars()).append("</font><br>").
-                                    append(akses.getalamatrs()).append(", ").append(akses.getkabupatenrs()).append(", ").append(akses.getpropinsirs()).append("<br>").
-                                    append(akses.getkontakrs()).append(", E-mail : ").append(akses.getemailrs()).append("<br><br>").
-                                    append("<font size='2' face='Tahoma'>DATA REFERENSI PENDAFTARAN MOBILE JKN<br><br></font>").
-                                append("</td>").
-                            append("</tr>").
-                            append("<tr class='isi'>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Rawat</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.RM</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nama Pasien</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.HP</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Kartu</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>NIK</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Tanggal</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Poliklinik</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Dokter</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jam Praktek</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Jenis Kunjungan</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Nomor Referensi</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Status</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>Validasi Checkin</b></td>").
-                                append("<td valign='middle' bgcolor='#FFFAFA' align='center'><b>No.Booking</b></td>").
-                            append("</tr>");
-                        for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("<tr class='isi'>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("</td>").
-                                    append("<td valign='top'>").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("</td>").
-                                append("</tr>");
-                        }
-                        LoadHTML.setText(
-                            "<html>"+
-                              "<table width='1650px' border='0' align='center' cellpadding='1px' cellspacing='0' class='tbl_form'>"+
-                               htmlContent.toString()+
-                              "</table>"+
-                            "</html>"
-                        );
-                        htmlContent=null;
-
-                        f = new File("DataReferensiPendaftaranMobileJKN.xls");
-                        bw = new BufferedWriter(new FileWriter(f));
-                        bw.write(LoadHTML.getText().replaceAll("<head>","<head>"+
-                                    "<link href=\"file2.css\" rel=\"stylesheet\" type=\"text/css\" />")
-                        );
-                        bw.close();
-                        LoadHTML.setText("");
-                        Valid.panggilUrl2(f.toString());
-                        break;
-                    case "Laporan 4 (CSV)":
-                        htmlContent = new StringBuilder();
-                        htmlContent.append(
-                            "\"No.Rawat\";\"No.RM\";\"Nama Pasien\";\"No.HP\";\"No.Kartu\";\"NIK\";\"Tanggal\";\"Poliklinik\";\"Dokter\";\"Jam Praktek\";\"Jenis Kunjungan\";\"Nomor Referensi\";\"Status\";\"Validasi Checkin\";\"No.Booking\"\n"
-                        );
-                        for(i=0;i<tabMode.getRowCount();i++){
-                            htmlContent.append("\"").append(tbJnsPerawatan.getValueAt(i,0).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,1).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,2).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,3).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,4).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,5).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,6).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,7).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,8).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,9).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,10).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,11).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,12).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,13).toString()).append("\";\"").append(tbJnsPerawatan.getValueAt(i,14).toString()).append("\"\n");
-                        }
-                        f = new File("DataReferensiPendaftaranMobileJKN.csv");
-                        bw = new BufferedWriter(new FileWriter(f));
-                        bw.write(htmlContent.toString());
-                        bw.close();
-                        htmlContent=null;
-                        Valid.panggilUrl2(f.toString());
-                        break;
-                    case "Laporan 5 (Jasper)":
-                        Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
-                        int row=tabMode.getRowCount();
-                        for(int r=0;r<row;r++){
-                            Sequel.menyimpan("temporary","'"+r+"','"+
-                                            tabMode.getValueAt(r,0).toString().replaceAll("'","") +"','"+
-                                            tabMode.getValueAt(r,1).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,2).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,3).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,4).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,5).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,6).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,7).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,8).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,9).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,10).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,11).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,12).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,13).toString().replaceAll("'","")+"','"+
-                                            tabMode.getValueAt(r,14).toString().replaceAll("'","")+"','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Harian BulananDokter");
-                        }
-
-                        Map<String, Object> param = new HashMap<>();
-                        param.put("namars",akses.getnamars());
-                        param.put("alamatrs",akses.getalamatrs());
-                        param.put("kotars",akses.getkabupatenrs());
-                        param.put("propinsirs",akses.getpropinsirs());
-                        param.put("kontakrs",akses.getkontakrs());
-                        param.put("emailrs",akses.getemailrs());
-                        param.put("logo",Sequel.cariGambar("select setting.logo from setting"));
-                        Valid.MyReportqry("rptReferensiPendaftaranMobileJKN.jasper","report","::[ Data Referensi Pendaftaran Mobile JKN ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
-                        break;
-                }
-            }catch(Exception e){
-                System.out.println("Notifikasi : "+e);
+            Sequel.queryu("delete from temporary where temp37='"+akses.getalamatip()+"'");
+            int row=tabMode.getRowCount();
+            for(int r=0;r<row;r++){  
+                Sequel.menyimpan("temporary","'"+r+"','"+
+                                tabMode.getValueAt(r,0).toString().replaceAll("'","") +"','"+
+                                tabMode.getValueAt(r,1).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,2).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,3).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,4).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,5).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,6).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,7).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,8).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,9).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,10).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,11).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,12).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,13).toString().replaceAll("'","")+"','"+
+                                tabMode.getValueAt(r,14).toString().replaceAll("'","")+"','','','','','','','','','','','','','','','','','','','','','','"+akses.getalamatip()+"'","Rekap Harian BulananDokter"); 
             }
+            
+            Map<String, Object> param = new HashMap<>();
+            param.put("namars",akses.getnamars());
+            param.put("alamatrs",akses.getalamatrs());
+            param.put("kotars",akses.getkabupatenrs());
+            param.put("propinsirs",akses.getpropinsirs());
+            param.put("kontakrs",akses.getkontakrs());
+            param.put("emailrs",akses.getemailrs());   
+            param.put("logo",Sequel.cariGambar("select setting.logo from setting")); 
+            Valid.MyReportqry("rptReferensiPendaftaranMobileJKN.jasper","report","::[ Data Referensi Pendaftaran Mobile JKN ]::","select * from temporary where temporary.temp37='"+akses.getalamatip()+"' order by temporary.no",param);
         }
         this.setCursor(Cursor.getDefaultCursor());
 }//GEN-LAST:event_BtnPrintActionPerformed
@@ -695,7 +454,7 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
 }//GEN-LAST:event_TCariKeyPressed
 
     private void BtnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCariActionPerformed
-        runBackground(() ->tampil());
+        tampil();
 }//GEN-LAST:event_BtnCariActionPerformed
 
     private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCariKeyPressed
@@ -708,12 +467,12 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
 
     private void BtnAllActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnAllActionPerformed
         TCari.setText("");
-        runBackground(() ->tampil());
+        tampil();
 }//GEN-LAST:event_BtnAllActionPerformed
 
     private void BtnAllKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnAllKeyPressed
         if(evt.getKeyCode()==KeyEvent.VK_SPACE){
-            runBackground(() ->tampil());
+            tampil();
             TCari.setText("");
         }else{
             Valid.pindah(evt, BtnPrint, BtnKeluar);
@@ -721,18 +480,46 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
 }//GEN-LAST:event_BtnAllKeyPressed
 
     private void BtnBatalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnBatalActionPerformed
-        if(tbJnsPerawatan.getSelectedRow()!= -1){
-            if(Sequel.mengedittf("referensi_mobilejkn_bpjs","nobooking=?","status='Batal',validasi=now()",1,new String[]{
-                tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),14).toString()
-            })==true){
-                Sequel.menyimpan2("referensi_mobilejkn_bpjs_batal","?,?,?,now(),?,?,?",6,new String[]{
-                    tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),1).toString(),tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),0).toString(), 
-                    tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),11).toString(),"Dibatalkan Oleh Admin","Belum",tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),14).toString()
-                });
-                runBackground(() ->tampil());
+        if (tbJnsPerawatan.getSelectedRow() != -1) {
+            int r = tbJnsPerawatan.getSelectedRow();
+            String noRawat = tbJnsPerawatan.getValueAt(r, 0).toString();
+            String noBooking = tbJnsPerawatan.getValueAt(r, 14).toString();
+
+            // no RM pemilik booking, diambil dari tabel booking
+            String rmBooking = Sequel.cariIsi("select norm from referensi_mobilejkn_bpjs where nobooking=?", noBooking);
+            // no RM pemilik no_rawat saat ini di reg_periksa
+            String rmDiReg = Sequel.cariIsi("select no_rkm_medis from reg_periksa where no_rawat=?", noRawat);
+
+            boolean lanjut = true;
+            if (!rmDiReg.equals("") && rmDiReg.equals(rmBooking)) {
+                // no_rawat masih milik pasien booking ini -> boleh dihapus
+                lanjut = Sequel.queryu2tf("delete from reg_periksa where no_rawat=?", 1, new String[]{noRawat});
+                if (!lanjut) {
+                    JOptionPane.showMessageDialog(null, "Gagal menghapus registrasi (No.Rawat : " + noRawat + "). Kemungkinan sudah ada Tindakan / Pemeriksaan.");
+                }
             }
-        }else{
-            JOptionPane.showMessageDialog(null,"Silahkan pilih dulu data yang mau dibatalkan..!!");
+            // rmDiReg kosong (sudah terhapus) atau beda pasien -> reg_periksa tidak disentuh
+
+            if (lanjut) {
+                if (Sequel.mengedittf("referensi_mobilejkn_bpjs", "nobooking=?",
+                        "status='Batal',validasi=now()", 1, new String[]{noBooking})) {
+
+                    Sequel.menyimpan2("referensi_mobilejkn_bpjs_batal",
+                            "?,?,?,now(),?,?,?", 6, new String[]{
+                                rmBooking,
+                                noRawat,
+                                tbJnsPerawatan.getValueAt(r, 11).toString(),
+                                "Dibatalkan Oleh Admin",
+                                "Belum",
+                                noBooking
+                            });
+                    tampil();
+                } else {
+                    JOptionPane.showMessageDialog(null, "Gagal mengubah status booking menjadi Batal.");
+                }
+            }
+        } else {
+            JOptionPane.showMessageDialog(null, "Silahkan pilih dulu data yang mau dibatalkan..!!");
         }
     }//GEN-LAST:event_BtnBatalActionPerformed
 
@@ -745,12 +532,99 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
     }//GEN-LAST:event_BtnBatalKeyPressed
 
     private void BtnCheckinActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnCheckinActionPerformed
-        if(Sequel.mengedittf("referensi_mobilejkn_bpjs","nobooking=?","status='Checkin',validasi=now()",1,new String[]{
-            tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),14).toString()
-        })==true){
-            Sequel.meghapus("referensi_mobilejkn_bpjs_batal","nobooking",tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),14).toString());
-            runBackground(() ->tampil());
+        if(tbJnsPerawatan.getSelectedRow()==-1){
+        JOptionPane.showMessageDialog(
+            null,
+            "Silahkan pilih pasien terlebih dahulu"
+        );
+        return;
+    }
+
+    String nobooking =
+        tbJnsPerawatan.getValueAt(
+            tbJnsPerawatan.getSelectedRow(),14
+        ).toString();
+    // CEK PASIEN BARU
+    String pasienBaru = Sequel.cariIsi(
+        "select pasienbaru from referensi_mobilejkn_bpjs where nobooking=?",
+        nobooking
+    );
+
+    if("1".equals(pasienBaru)){
+
+        String noRawat = Sequel.cariIsi(
+            "select no_rawat from referensi_mobilejkn_bpjs where nobooking=?",
+            nobooking
+        );
+
+        String noAntrian = Sequel.cariIsi(
+            "select nomor from antripendaftaran_nomor where no_rawat=?",
+            noRawat
+        );
+
+        if(noAntrian.equals("")){
+            JOptionPane.showMessageDialog(
+                null,
+                "PASIEN BARU, Silahkan sinkronkan dengan ANTRIAN LOKET terlebih dahulu."
+            );
+            return;
         }
+    }
+
+    boolean sukses = false;
+
+    if(chkManual.isSelected()){
+
+        widget.Tanggal tglCheckin = new widget.Tanggal();
+        tglCheckin.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
+
+        int pilih = JOptionPane.showConfirmDialog(
+            this,
+            tglCheckin,
+            "Tanggal & Jam Checkin",
+            JOptionPane.OK_CANCEL_OPTION
+        );
+
+        if(pilih != JOptionPane.OK_OPTION){
+            return;
+        }
+
+        String tmp = tglCheckin.getSelectedItem().toString();
+
+        String validasi =
+            tmp.substring(6,10)+"-"+
+            tmp.substring(3,5)+"-"+
+            tmp.substring(0,2)+
+            tmp.substring(10);
+
+        sukses = Sequel.mengedittf(
+            "referensi_mobilejkn_bpjs",
+            "nobooking=?",
+            "status='Checkin',validasi='"+validasi+"'",
+            1,
+            new String[]{nobooking}
+        );
+
+    }else{
+
+        sukses = Sequel.mengedittf(
+            "referensi_mobilejkn_bpjs",
+            "nobooking=?",
+            "status='Checkin',validasi=now()",
+            1,
+            new String[]{nobooking}
+        );
+    }
+
+    if(sukses){
+        Sequel.meghapus(
+            "referensi_mobilejkn_bpjs_batal",
+            "nobooking",
+            nobooking
+        );
+        chkManual.setSelected(false);
+        tampil();
+    }
     }//GEN-LAST:event_BtnCheckinActionPerformed
 
     private void BtnCheckinKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnCheckinKeyPressed
@@ -766,7 +640,7 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
             tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),14).toString()
         })==true){
             Sequel.meghapus("referensi_mobilejkn_bpjs_batal","nobooking",tbJnsPerawatan.getValueAt(tbJnsPerawatan.getSelectedRow(),14).toString());
-            runBackground(() ->tampil());
+            tampil();
         }
     }//GEN-LAST:event_BtnBelumActionPerformed
 
@@ -775,31 +649,6 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
             BtnBelumActionPerformed(null);
         }else{Valid.pindah(evt, BtnCheckin, BtnBatal);}
     }//GEN-LAST:event_BtnBelumKeyPressed
-
-    private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        if(koneksiDB.CARICEPAT().equals("aktif")){
-            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
-                @Override
-                public void insertUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
-                    }
-                }
-                @Override
-                public void removeUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
-                    }
-                }
-                @Override
-                public void changedUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
-                        runBackground(() ->tampil());
-                    }
-                }
-            });
-        }  
-    }//GEN-LAST:event_formWindowOpened
 
     /**
     * @param args the command line arguments
@@ -818,7 +667,6 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private widget.editorpane LoadHTML;
     private widget.Button BtnAll;
     private widget.Button BtnBatal;
     private widget.Button BtnBelum;
@@ -831,6 +679,7 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
     private widget.Label LCount;
     private widget.ScrollPane Scroll;
     private widget.TextBox TCari;
+    private widget.CekBox chkManual;
     private widget.InternalFrame internalFrame1;
     private widget.Label jLabel19;
     private widget.Label jLabel21;
@@ -856,8 +705,8 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
                    "referensi_mobilejkn_bpjs.jeniskunjungan LIKE ? OR referensi_mobilejkn_bpjs.nomorreferensi LIKE ? OR referensi_mobilejkn_bpjs.status LIKE ?) ")+
                    "order by referensi_mobilejkn_bpjs.tanggalperiksa");
             try {
-                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+""));
-                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+""));
+                ps.setString(1,Valid.SetTgl(DTPCari1.getSelectedItem()+" 00:00:00"));
+                ps.setString(2,Valid.SetTgl(DTPCari2.getSelectedItem()+" 23:59:59"));
                 if(!TCari.getText().trim().equals("")){
                     ps.setString(3,"%"+TCari.getText()+"%");
                     ps.setString(4,"%"+TCari.getText()+"%");
@@ -895,37 +744,5 @@ public final class MobileJKNReferensiPendaftaran extends javax.swing.JDialog {
             System.out.println("Notifikasi : "+e);
         }
         LCount.setText(""+tabMode.getRowCount());
-    }
-    
-    private void runBackground(Runnable task) {
-        if (ceksukses) return;
-        if (executor.isShutdown() || executor.isTerminated()) return;
-        if (!isDisplayable()) return;
-
-        ceksukses = true;
-        setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
-
-        try {
-            executor.submit(() -> {
-                try {
-                    task.run();
-                } finally {
-                    ceksukses = false;
-                    SwingUtilities.invokeLater(() -> {
-                        if (isDisplayable()) {
-                            setCursor(Cursor.getDefaultCursor());
-                        }
-                    });
-                }
-            });
-        } catch (RejectedExecutionException ex) {
-            ceksukses = false;
-        }
-    }
-    
-    @Override
-    public void dispose() {
-        executor.shutdownNow();
-        super.dispose();
     }
 }

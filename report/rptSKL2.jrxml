@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.17.0.final using JasperReports Library version 6.0.0  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="dcd6ae0f-b2b2-4b29-a0f2-c51bc8413f1f">
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="null" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="cc75af87-d81a-46d8-b39b-89e704f845ca">
 	<property name="ireport.zoom" value="1.366026910730141"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="589"/>
@@ -13,6 +13,7 @@
 	<parameter name="logo" class="java.io.InputStream"/>
 	<parameter name="nomor" class="java.lang.String"/>
 	<parameter name="logo2" class="java.io.InputStream"/>
+	<parameter name="no_sip" class="java.lang.String"/>
 	<parameter name="finger" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[select pasien.no_rkm_medis,pasien.nm_pasien, pasien.jk,
@@ -110,7 +111,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 	<title>
 		<band height="802" splitType="Stretch">
 			<staticText>
-				<reportElement x="-1" y="52" width="556" height="23" uuid="bcd8876d-7fce-4339-bb69-146133d61cf2"/>
+				<reportElement x="-1" y="52" width="556" height="23" uuid="c957f319-7bbb-4c0a-bf24-585698e3d432"/>
 				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="15" isBold="false" isUnderline="true"/>
 					<paragraph lineSpacing="Single"/>
@@ -118,17 +119,17 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[SURAT KETERANGAN KELAHIRAN]]></text>
 			</staticText>
 			<line>
-				<reportElement x="0" y="48" width="555" height="1" uuid="5b9b8658-03e1-43f0-ab30-d29ae7f6e83a"/>
+				<reportElement x="0" y="48" width="555" height="1" uuid="2b3cb19c-6aa5-4b77-875d-2be2021bc6a8"/>
 				<graphicElement>
 					<pen lineWidth="2.0" lineStyle="Double"/>
 				</graphicElement>
 			</line>
 			<image scaleImage="FillFrame" onErrorType="Blank">
-				<reportElement x="0" y="2" width="48" height="45" uuid="8c046d89-db97-426b-8d5b-8e53735ec461"/>
+				<reportElement x="0" y="2" width="48" height="45" uuid="d5a285b1-5127-48e4-8f45-7563a5579e08"/>
 				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement x="2" y="0" width="553" height="17" uuid="e1acb534-9283-43cf-bf1e-ca685c5b78f9"/>
+				<reportElement x="2" y="0" width="553" height="17" uuid="cd1ef36d-171b-4cb1-b939-552ff1e55dd2"/>
 				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -136,7 +137,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="2" y="25" width="553" height="14" uuid="6f69fce7-e38b-4aa5-b7a8-278805291aa4"/>
+				<reportElement x="2" y="25" width="553" height="14" uuid="8308cb65-7d95-4881-b2be-4a1160335b1c"/>
 				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
@@ -144,7 +145,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="2" y="14" width="553" height="14" uuid="0186622a-f23f-4c85-81f3-b8b4d1dba10e"/>
+				<reportElement x="2" y="14" width="553" height="14" uuid="cfddaaf3-5107-4fbf-8216-caf6cc23cbc9"/>
 				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
@@ -152,7 +153,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="2" y="35" width="553" height="14" uuid="9c66e2ce-170e-43f8-a65b-860f3da72e1f"/>
+				<reportElement x="2" y="35" width="553" height="14" uuid="86b9127f-1ca3-44d9-935f-70b58e6c92c1"/>
 				<textElement textAlignment="Center">
 					<font fontName="Tahoma" size="9"/>
 					<paragraph lineSpacing="Single"/>
@@ -160,7 +161,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA["E-mail : "+$P{emailrs}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="6" y="160" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="5cfa0703-73aa-4974-8e33-30580a3e0583"/>
+				<reportElement mode="Transparent" x="6" y="160" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="585c8238-b38f-4538-90e0-96393643f71f"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -168,7 +169,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[No.Rekam Medik]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="111" y="160" width="251" height="22" uuid="579741e5-b21e-4c1f-8762-b9c9dc515d0e"/>
+				<reportElement x="111" y="160" width="251" height="22" uuid="7f9506d0-fc58-43c3-b7ff-e3c8ae7d1109"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -176,7 +177,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{no_rkm_medis}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="6" y="186" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="7a87d35a-d0e1-4dbb-bd5b-531e0c94ea37"/>
+				<reportElement mode="Transparent" x="6" y="186" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="6442d82f-4e3c-49ba-b023-f1cc173e4d23"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -184,7 +185,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Nama Bayi]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="111" y="186" width="251" height="22" uuid="a15c24d9-be51-42f1-bbe6-567adbd216bb"/>
+				<reportElement x="111" y="186" width="251" height="22" uuid="93cbb085-5c65-4e51-b60f-4190f6a792e7"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="true" isItalic="true"/>
 					<paragraph lineSpacing="Single"/>
@@ -192,7 +193,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="254" y="126" width="119" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="7f0589bb-b64e-481d-9ad6-aca111f765b4"/>
+				<reportElement mode="Transparent" x="254" y="126" width="119" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="90d28b30-a387-4e9c-bc3b-1f81e8c9aa3f"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -200,7 +201,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[dengan Jenis Kelamin]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="373" y="126" width="160" height="22" uuid="1aa84344-cc4e-4f73-a86d-d66c009e2613"/>
+				<reportElement x="373" y="126" width="160" height="22" uuid="8adbab31-b289-4f8e-9149-e2e9408be96a"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="true" isItalic="true"/>
 					<paragraph lineSpacing="Single"/>
@@ -208,7 +209,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[($F{jk}.toLowerCase().equals("p") ?    "Perempuan":"Laki-Laki")]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="6" y="313" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="d2438468-b114-450b-a5db-69c065bd47c0"/>
+				<reportElement mode="Transparent" x="6" y="313" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="0131b018-89a5-473d-9f9d-c62e7bbbcb85"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -216,7 +217,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Pada Tanggal]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="EEEEE dd MMMMM yyyy">
-				<reportElement x="111" y="313" width="251" height="22" uuid="1fb78071-14cf-4fef-9822-4e1aba5b970b"/>
+				<reportElement x="111" y="313" width="251" height="22" uuid="48babbdd-3431-420a-a736-801b9214517e"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -224,15 +225,15 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{tgl_lahir}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="HH:mm:ss">
-				<reportElement x="111" y="339" width="78" height="22" uuid="852e3538-5b51-42d6-be5f-e76aa47cae89"/>
+				<reportElement x="111" y="339" width="251" height="22" uuid="6c2bfb25-5188-48c7-83a8-c02e83606b72"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{jam_lahir}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{jam_lahir} +" WIB"]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="6" y="212" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="bf517794-ca8d-4035-a145-ba0f8fa84421"/>
+				<reportElement mode="Transparent" x="6" y="212" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="296b1369-b187-4a17-9b61-1d3e004861ae"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -240,7 +241,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Anak dari Ibu]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="111" y="212" width="251" height="22" uuid="b5c15944-846a-4384-8fb6-ebd31cfa2fa2"/>
+				<reportElement x="111" y="212" width="251" height="22" uuid="d7b57374-128b-4168-88f6-f844d6de0809"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -248,7 +249,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{nm_ibu}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="6" y="365" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="118b0bf6-9488-4c87-b3bf-2aa181353f38"/>
+				<reportElement mode="Transparent" x="6" y="365" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="fd45809a-c8c9-463d-ae36-34d2df220273"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -256,15 +257,15 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Alamat ]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="111" y="368" width="435" height="29" uuid="e4004c57-658e-4d41-85a3-7ed86ed645ca"/>
+				<reportElement x="111" y="368" width="435" height="29" uuid="b2095547-51f6-441e-a2ef-2d8fcb900b55"/>
 				<textElement verticalAlignment="Top">
-					<font fontName="Tahoma" size="12" isUnderline="true"/>
+					<font fontName="Tahoma" size="12" isUnderline="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{alamat}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="290" y="430" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="2ade878c-5572-4643-a28d-43c83559719e"/>
+				<reportElement mode="Transparent" x="290" y="430" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="177d6c68-aead-485d-aa72-d2d9c2a42283"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -272,7 +273,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Berat Badan]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="395" y="430" width="67" height="22" uuid="8585bd04-e493-436e-88ea-b7cb1af61d20"/>
+				<reportElement x="395" y="430" width="67" height="22" uuid="3db0be4a-362b-4708-930a-ed95e3fd93ca"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -280,7 +281,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{berat_badan}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="290" y="453" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="115cb82a-70d8-4755-92b4-bdcf52529add"/>
+				<reportElement mode="Transparent" x="290" y="453" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="e256baf8-6c41-4f01-8042-fcbb2781fd1c"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -288,7 +289,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Pnj. Badan]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="395" y="453" width="67" height="22" uuid="2fc19ef5-09d3-4fa2-9176-42b6b446b676"/>
+				<reportElement x="395" y="453" width="67" height="22" uuid="1101a468-83ea-4ed2-b526-a83e4606cf13"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -296,7 +297,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{panjang_badan}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="160" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="e0dcb82d-6f90-48a5-bdd6-77b39a1fa184"/>
+				<reportElement mode="Transparent" x="100" y="160" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="c4ad08a3-ef16-460b-b6c5-05c414963fd1"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -304,7 +305,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="186" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="b6ec06b1-5f40-456f-bb80-9a52dba7be5f"/>
+				<reportElement mode="Transparent" x="100" y="186" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="ec112342-a989-474b-a537-a8d0aa997422"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -312,7 +313,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="313" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="4df4e157-865c-426b-a225-20e51be39d43"/>
+				<reportElement mode="Transparent" x="100" y="313" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="7b7ad62f-91f0-4d42-bf44-ab749dfd57de"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -320,7 +321,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="212" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="7349bd17-a7c7-4706-b4c9-a066f48dd44b"/>
+				<reportElement mode="Transparent" x="100" y="212" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="41b20d28-9862-47ce-a3a6-4d1cda5192cf"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -328,7 +329,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="365" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="9cc10bfc-9637-438b-a1d2-95301822cf8e"/>
+				<reportElement mode="Transparent" x="100" y="365" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="2d57741d-38e8-4eba-9935-7d5966d97dac"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -336,7 +337,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="384" y="430" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="4867bfe4-bb49-4612-b2a9-5e7a06ce7b88"/>
+				<reportElement mode="Transparent" x="384" y="430" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="ac3c581f-c0f4-4bff-b428-9abf2ca6f381"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -344,7 +345,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="384" y="453" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="31129213-78a4-4ab0-a457-20ba6cb3e4ca"/>
+				<reportElement mode="Transparent" x="384" y="453" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="47b39e3f-d63a-43b9-ac9e-97519719248c"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -352,7 +353,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="-1" y="84" width="556" height="23" uuid="47ea7cb8-d981-40a6-82bf-4bf7ce399f36"/>
+				<reportElement x="-1" y="84" width="556" height="23" uuid="70205792-c883-40db-9062-61668ead6790"/>
 				<textElement textAlignment="Center" markup="none">
 					<font fontName="Tahoma" size="12" isBold="false" isUnderline="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -360,7 +361,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA["Nomor : "+$P{nomor}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="6" y="238" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="2fab37b4-86e1-4e2a-9491-f337f2cec291"/>
+				<reportElement mode="Transparent" x="6" y="238" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="92762e7a-5c58-4c61-a434-22429da5b1d7"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -368,7 +369,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Nama Ayah]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="111" y="238" width="251" height="22" uuid="d66c634a-59f3-4fc8-b4ec-db4cb67c3b6e"/>
+				<reportElement x="111" y="238" width="251" height="22" uuid="d8ce9012-2dfc-4d02-a417-49006918b564"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -376,7 +377,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{nama_ayah}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="238" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="dc4ebe4f-7882-4279-bfb4-70840b0bfb01"/>
+				<reportElement mode="Transparent" x="100" y="238" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="8e4d2edf-9322-4943-9aac-d1111b574531"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -384,7 +385,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="339" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="90769cf9-3391-42bd-959a-a4a9d37b1a0e"/>
+				<reportElement mode="Transparent" x="100" y="339" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="89d73678-20de-4274-aeea-3004607be8b6"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -392,7 +393,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="6" y="339" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="66cbb153-8a65-4eb1-81b0-83a02fd0aac6"/>
+				<reportElement mode="Transparent" x="6" y="339" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="fb590f8f-f105-4731-aa17-40b383958842"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -400,7 +401,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Pukul]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="461" y="430" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="1cb3ac1e-d522-41ef-b3b1-1c0db6edde84"/>
+				<reportElement mode="Transparent" x="461" y="430" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="2fa6e824-5788-42c1-9399-1989ca57ae7e"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -408,7 +409,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[: Gram]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="461" y="453" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="4586d41f-fa49-40a2-bce4-b1f45c370ac0"/>
+				<reportElement mode="Transparent" x="461" y="453" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="8de986e3-5112-4b7b-9432-1cb00f75d22a"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -416,39 +417,40 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[: Cm]]></text>
 			</staticText>
 			<textField>
-				<reportElement mode="Transparent" x="293" y="622" width="120" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="53d5080a-b5b4-4ebd-a27f-8583d3b4b4e9"/>
+				<reportElement mode="Transparent" x="293" y="594" width="252" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="088d5658-ff3a-4bd8-ba1f-0010ca6a133d"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{kotars}+","]]></textFieldExpression>
-			</textField>
-			<textField pattern="dd MMMMM yyyy" isBlankWhenNull="true">
-				<reportElement mode="Transparent" x="413" y="622" width="131" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="35fbf487-0abb-4003-bbba-887a7976fe46"/>
-				<textElement verticalAlignment="Middle" markup="none">
-					<font fontName="Tahoma" size="12" isBold="false"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[new Date()]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$P{kotars}+", "+new java.text.SimpleDateFormat("dd MMMM yyyy", new java.util.Locale("id", "ID"))
+    .format(new java.util.Date())]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="293" y="645" width="251" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="e0b340a1-3341-434d-8954-e1f8ef339b09"/>
+				<reportElement mode="Transparent" x="293" y="617" width="251" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="d860df6f-d8b2-41c3-ac00-83a9053aa737"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<text><![CDATA[Yang Menolong]]></text>
+				<text><![CDATA[Dokter Yang Menangani]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="293" y="729" width="251" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="842383ea-1d77-4348-994c-304417f08a74"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="12" isBold="false" isUnderline="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[                                                          ]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="293" y="747" width="251" height="22" uuid="9671def6-46bf-40e0-bf1e-cbdb97fd9b9c"/>
+				<reportElement x="293" y="723" width="251" height="22" uuid="9e197cef-2490-4dd3-830d-c0603683f312"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="12" isUnderline="true"/>
+					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="197" y="104" width="216" height="23" uuid="07572506-2fa0-403d-991d-88aabf185b9c"/>
+				<reportElement x="197" y="104" width="216" height="23" uuid="ad3ce1eb-fbcd-43b6-8ec0-2403a74a3884"/>
 				<textElement textAlignment="Justified" verticalAlignment="Middle" markup="none">
 					<font fontName="Tahoma" size="12" isBold="true" isItalic="true" isUnderline="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -456,7 +458,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="4" y="104" width="194" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="3676e9cb-4d6a-46e5-8906-248944ab010b"/>
+				<reportElement mode="Transparent" x="4" y="104" width="194" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="e1f64165-b6e6-487f-9799-e571879c493b"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -464,7 +466,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Yang bertanda tangan di bawah ini,]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="414" y="104" width="125" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="db363eea-472a-49f2-b274-a38d9a8ac29a"/>
+				<reportElement mode="Transparent" x="414" y="104" width="125" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="e8917bc7-244e-49aa-98e3-f774de9a79b2"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -472,7 +474,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Menerangkan dengan]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="4" y="126" width="249" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="c132610a-d937-4b73-9ef3-a18e92a1f186"/>
+				<reportElement mode="Transparent" x="4" y="126" width="249" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="14c86717-c2c8-416b-ade2-2708ba60c980"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -480,7 +482,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[sesungguhnya, bahwa telah lahir Seorang Bayi]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="290" y="497" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="1c20b436-6be6-49a4-92c3-24828999b60a"/>
+				<reportElement mode="Transparent" x="290" y="497" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="ff87e9a6-cb11-439a-ad0e-bfdac9b62207"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -488,7 +490,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Lingkar Dada]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="461" y="474" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="6506af8d-ff93-4d5d-b77e-85f4d1aac5eb"/>
+				<reportElement mode="Transparent" x="461" y="474" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="87d509ed-0137-497a-a4d2-f04cfd638ec0"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -496,7 +498,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[: Cm]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="395" y="474" width="67" height="22" uuid="94fcabbc-9c34-4175-89e1-3fe163723ae9"/>
+				<reportElement x="395" y="474" width="67" height="22" uuid="c351c399-d3ba-4563-b8f1-507232cc59d3"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -504,7 +506,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{lingkar_kepala}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="384" y="474" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="9794568d-342d-44ab-bebf-3d662c37de8c"/>
+				<reportElement mode="Transparent" x="384" y="474" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="af12c5b3-62f8-44b4-8e4a-fe631db5f687"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -512,7 +514,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="461" y="497" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="1da72cac-c1c8-4829-91c9-22d25b2594d5"/>
+				<reportElement mode="Transparent" x="461" y="497" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="dfe2f8de-2fb0-45d1-ae7e-c5257c54a5e3"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -520,7 +522,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[: Cm]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="290" y="474" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="32776042-d5cb-4e44-bca1-1f90c32e3112"/>
+				<reportElement mode="Transparent" x="290" y="474" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="7fab2590-9554-45ea-ab83-117af70d8ff5"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -528,7 +530,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Lingkar Kepala]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="384" y="497" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="a558c8b9-5814-4045-8d9c-5533019932df"/>
+				<reportElement mode="Transparent" x="384" y="497" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="94e2cabf-ddca-431a-96bf-26add047a048"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -536,7 +538,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="111" y="550" width="422" height="22" uuid="c2d83e36-b3bb-4276-847f-a5390817fedc"/>
+				<reportElement x="111" y="550" width="422" height="22" uuid="bae0c4dc-b35a-436a-82cd-ac033fc7ed78"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -544,7 +546,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{keterangan}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="395" y="497" width="67" height="22" uuid="1242baa6-b06d-4733-832a-61e0cd533be5"/>
+				<reportElement x="395" y="497" width="67" height="22" uuid="85f351e3-1e92-4dd2-935f-d6935a6c0e9e"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -552,7 +554,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{lingkar_dada}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="395" y="519" width="67" height="22" uuid="42efb8e4-d071-4a6d-ae13-38f5cbff4c96"/>
+				<reportElement x="395" y="519" width="67" height="22" uuid="2583d47b-f97c-4ab5-8574-561a18ebf4d8"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -560,7 +562,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{lingkar_perut}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="461" y="519" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="02774fae-fadb-43d2-a460-c9b6cd46758a"/>
+				<reportElement mode="Transparent" x="461" y="519" width="83" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="a7ee2576-add1-4b49-963d-9425f1c239cf"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -568,7 +570,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[: Cm]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="384" y="519" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="510f50d3-c77e-4c9d-bfc7-1941418393c1"/>
+				<reportElement mode="Transparent" x="384" y="519" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="c22340ca-4cac-4028-9ff4-158a568e4795"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -576,7 +578,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="290" y="519" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="f65feb85-8ad1-4926-af69-ea848da40960"/>
+				<reportElement mode="Transparent" x="290" y="519" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="2f37d785-4668-416e-af27-c75b610ed8d8"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -584,7 +586,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Lingkar Perut]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="5" y="431" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="4f582989-aff0-4061-8e55-af3a31ade073"/>
+				<reportElement mode="Transparent" x="5" y="431" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="72eb5889-771f-441f-a479-a8f3615d389d"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -592,7 +594,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Proses Kelahiran]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="110" y="431" width="180" height="22" uuid="20dce491-e7b1-4816-9624-7087ce0d7b9f"/>
+				<reportElement x="110" y="431" width="180" height="22" uuid="1fa6840f-bbf7-4d1a-a948-7ed10ec6c871"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -600,7 +602,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{proses_lahir}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="99" y="431" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="58bd485d-b673-4323-b089-0efe0bcd252d"/>
+				<reportElement mode="Transparent" x="99" y="431" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="8fbdd5fe-210b-4433-925a-21e0f56a709c"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -608,7 +610,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="5" y="453" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="a34162c7-8607-4175-9827-ccd017668f57"/>
+				<reportElement mode="Transparent" x="5" y="453" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="0f9d4512-3ae1-434b-a404-21df0d586e18"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -616,7 +618,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Anak Ke -]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="99" y="453" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="fbc7114d-5fee-4e87-865b-5963f7935336"/>
+				<reportElement mode="Transparent" x="99" y="453" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="4a3407d0-ae93-4942-9f1a-1dc5165bcf75"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -624,7 +626,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="110" y="453" width="180" height="22" uuid="4c60b30f-0bcb-4e8b-a613-ddc74948efc4"/>
+				<reportElement x="110" y="453" width="180" height="22" uuid="50574518-5afb-4c95-8e5a-d79deaf8cbdc"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -632,7 +634,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{anakke}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="5" y="474" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="3c00cf93-d5c8-4434-9d1e-7ccba6a6e8e4"/>
+				<reportElement mode="Transparent" x="5" y="474" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="983fd1ae-cc7a-4764-b2ff-98904d43a91c"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -640,7 +642,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Diagnosa]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="110" y="474" width="180" height="22" uuid="305cb3d4-e445-4239-98a2-629f55ec8ebb"/>
+				<reportElement x="110" y="474" width="180" height="22" uuid="fc842f06-702d-4fd3-a98a-b148fb6738a0"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -648,7 +650,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{diagnosa}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="99" y="474" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="61966b67-2805-4e9d-a242-f8502d4013c4"/>
+				<reportElement mode="Transparent" x="99" y="474" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="d717146c-b282-440f-ac7c-b42a41a59f9d"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -656,7 +658,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="5" y="495" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="f0d70c52-de03-4c5c-b01d-3f532749b11d"/>
+				<reportElement mode="Transparent" x="5" y="495" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="cc99b159-8ace-4e56-96aa-867c1fee3b69"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -664,7 +666,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Ketuban]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="110" y="495" width="180" height="22" uuid="2f190da5-1a58-4589-988a-a0a3d26f1d5b"/>
+				<reportElement x="110" y="495" width="180" height="22" uuid="0d4b7fef-328a-432e-b636-5b4688a5959d"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -672,7 +674,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{ketuban}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="99" y="495" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="d8ce1817-07c4-4065-b55d-becda175bd91"/>
+				<reportElement mode="Transparent" x="99" y="495" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="58da5151-a528-4b12-8831-c45de953d534"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -680,7 +682,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="99" y="516" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="7543cefe-6469-4e95-bcba-93336c12aa92"/>
+				<reportElement mode="Transparent" x="99" y="516" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="79e9bde5-d0e4-4455-9b3a-ef85889c90ac"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -688,7 +690,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="110" y="516" width="180" height="22" uuid="88225f50-8f1b-4bf9-b008-73624acc8c21"/>
+				<reportElement x="110" y="516" width="180" height="22" uuid="5c40b2c7-227d-4872-aa76-258334383bca"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -696,7 +698,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{penyulit_kehamilan}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="5" y="516" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="dc46835e-202e-47d1-9e65-f63dbb306101"/>
+				<reportElement mode="Transparent" x="5" y="516" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="d268f992-f6b4-4be9-a25f-8a2d7089c645"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -704,7 +706,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Penyulit]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="4" y="69" width="551" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="46a1ba8d-85f8-4e7b-bbf0-2a691784b421"/>
+				<reportElement mode="Transparent" x="4" y="69" width="551" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="03e04dbd-286b-4524-bf93-51b2fc372135"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font fontName="Tahoma" size="12" isBold="false" isItalic="true"/>
 					<paragraph lineSpacing="Single"/>
@@ -712,15 +714,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[( BIRTH CERTIFICATE )]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="188" y="339" width="174" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="53041af2-dac4-48fb-ab2f-1bcd7701c1f6"/>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Tahoma" size="12" isBold="false"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[WIB]]></text>
-			</staticText>
-			<staticText>
-				<reportElement mode="Transparent" x="6" y="550" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="c04a2a31-094f-4756-a4d1-82b75a278aa8"/>
+				<reportElement mode="Transparent" x="6" y="550" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="1a691361-d015-4cfd-a805-9b6a09401d11"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -728,7 +722,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Keterangan Lain]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="550" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="60a1627e-df67-454b-9f8f-485f3efc8f55"/>
+				<reportElement mode="Transparent" x="100" y="550" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="b27c71b5-31a7-4525-96d1-1487effc516b"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -736,7 +730,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="111" y="263" width="251" height="22" uuid="1381fe6f-7ec9-492c-bbe9-ef7e32d80a38"/>
+				<reportElement x="111" y="263" width="251" height="22" uuid="8dc5df97-ca80-4d78-82b2-e55e2c5ea60a"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -744,7 +738,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{no_ktp}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="263" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="94bff575-07d2-4965-ab5d-36a41d376d19"/>
+				<reportElement mode="Transparent" x="100" y="263" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="e0107c5c-2abe-40ac-af06-010c350f52d1"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -752,7 +746,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="6" y="263" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="7220abce-ab30-4dbe-a952-0cc50c9cd2e6"/>
+				<reportElement mode="Transparent" x="6" y="263" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="7263786f-f8e3-4112-8ce3-9366a3281a92"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -760,7 +754,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[No.KTP]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="100" y="288" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="a124d651-a090-4da4-998c-9e5044422cf4"/>
+				<reportElement mode="Transparent" x="100" y="288" width="10" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="d6a477ac-71e3-4572-a39f-4cd09129b710"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -768,7 +762,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="6" y="288" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="e5caf5bf-854f-4e69-8b88-fcbd788d2a41"/>
+				<reportElement mode="Transparent" x="6" y="288" width="94" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="0c8ad16d-4398-468d-a516-160d32febfdc"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -776,7 +770,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Pekerjaan]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" pattern="">
-				<reportElement x="111" y="288" width="251" height="22" uuid="a23ef23a-4a21-432a-a509-350dbf0beddc"/>
+				<reportElement x="111" y="288" width="251" height="22" uuid="1c7ad4e3-524e-455a-bfa9-dc9eb53ff003"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
@@ -784,7 +778,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<textFieldExpression><![CDATA[$F{pekerjaanpj}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Transparent" x="293" y="408" width="102" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="5126cb2c-eb2a-4da8-b7b9-d16f21f915f9"/>
+				<reportElement mode="Transparent" x="293" y="408" width="102" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="e2a23176-5ddc-4764-aa26-75fade625746"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="true" isUnderline="true"/>
 					<paragraph lineSpacing="Single"/>
@@ -792,7 +786,7 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Keterangan Fisik]]></text>
 			</staticText>
 			<staticText>
-				<reportElement mode="Transparent" x="9" y="409" width="113" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="0bc65551-01f8-4112-8f38-02715822027a"/>
+				<reportElement mode="Transparent" x="9" y="409" width="113" height="22" forecolor="#000000" backcolor="#F0F0DC" uuid="7d90434e-1647-4d0c-a167-37aaecf3496b"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="true" isUnderline="true"/>
 					<paragraph lineSpacing="Single"/>
@@ -800,13 +794,23 @@ on pasien.no_rkm_medis=pasien_bayi.no_rkm_medis and pasien_bayi.penolong=pegawai
 				<text><![CDATA[Keterangan Medis]]></text>
 			</staticText>
 			<componentElement>
-				<reportElement x="293" y="670" width="249" height="74" isRemoveLineWhenBlank="true" uuid="000ac4e2-fedf-4dc1-8796-682de46fa029">
+				<reportElement x="330" y="640" width="183" height="85" isRemoveLineWhenBlank="true" uuid="3d911a89-b61a-4404-a5b9-f254ec810cc6">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
 					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
 				</jr:QRCode>
 			</componentElement>
+			<textField>
+				<reportElement x="309" y="747" width="218" height="24" uuid="e6db8e31-01a3-4a81-a189-9464be3c6a88">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="12"/>
+					<paragraph lineSpacing="Single" tabStopWidth="40"/>
+				</textElement>
+				<textFieldExpression><![CDATA[($P{no_sip} == null || $P{no_sip}.trim().equals("")) ? "" : "SIP : "+$P{no_sip}]]></textFieldExpression>
+			</textField>
 		</band>
 	</title>
 </jasperReport>

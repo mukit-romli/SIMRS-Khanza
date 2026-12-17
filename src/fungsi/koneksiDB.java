@@ -1846,4 +1846,64 @@ public class koneksiDB {
         }
         return var;
     }
+    
+    public static String URLFINGERPRINTBPJS() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database_mukit.xml"));
+            var = prop.getProperty("URLFINGERPRINTBPJS");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String USERFINGERPRINTBPJS() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database_mukit.xml"));
+            var = prop.getProperty("USERFINGERPRINTBPJS");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+
+    public static String PASSWORDFINGERPRINTBPJS() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database_mukit.xml"));
+            var = prop.getProperty("PASSWORDFINGERPRINTBPJS");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String URLAPLIKASIFINGERPRINTBPJS() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database_mukit.xml"));
+            var = prop.getProperty("URLAPLIKASIFINGERPRINTBPJS");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+    public static String URLAPLIKASIFRISTA() {
+        try {
+            prop.loadFromXML(new FileInputStream("setting/database_mukit.xml"));
+            var = prop.getProperty("URLAPLIKASIFRISTA");
+        } catch (Exception e) {
+            var = "";
+        }
+        return var;
+    }
+    
+     public static String CARICEPATBRIDGING(){
+        try{
+            prop.loadFromXML(new FileInputStream("setting/database_mukit.xml"));
+            var=prop.getProperty("CARICEPATBRIDGING");
+        }catch(Exception e){
+            var=""; 
+        }
+        return var;
+    }
 }

@@ -91,13 +91,28 @@ import bridging.ICareRiwayatPerawatan;
 import bridging.ICareRiwayatPerawatanFKTP;
 import bridging.INACBGPerawatanCorona;
 import bridging.PilihanBridgingAsuransi;
+import com.sun.jna.Native;
+import com.sun.jna.Pointer;
+import com.sun.jna.platform.win32.User32;
+import com.sun.jna.platform.win32.WinDef;
+import com.sun.jna.platform.win32.WinUser;
 import fungsi.cacheregistrasi;
 import fungsi.closingkasir;
 import fungsi.catatanpasien;
 import inventory.DlgCopyResep;
+import java.awt.Color;
+import java.awt.Robot;
+import java.awt.Toolkit;
+import java.awt.datatransfer.Clipboard;
+import java.awt.datatransfer.StringSelection;
+import java.awt.event.InputEvent;
 import java.awt.event.ItemEvent;
 import java.awt.event.KeyAdapter;
 import java.awt.event.WindowAdapter;
+import java.time.Duration;
+import java.time.LocalDate;
+import java.time.LocalTime;
+import java.time.format.TextStyle;
 import javax.swing.SwingWorker;
 import rekammedis.RMDataResumePasien;
 import org.jfree.chart.ChartFactory;
@@ -282,6 +297,7 @@ import surat.SuratSakit;
 import surat.SuratSakitPihak2;
 import surat.SuratTidakHamil;
 import java.util.List;
+import java.util.Locale;
 import javax.swing.WindowConstants;
 import permintaan.DlgPermintaanKonsultasiPerawat;
 import rekammedis.RMAdmisiSkoringTOLAC;
@@ -348,7 +364,13 @@ public final class DlgReg extends javax.swing.JDialog {
     private ResultSet rs;
     private int i=0,kuota=0,jmlparsial=0;
     private DlgCariCaraBayar penjab;
-    private boolean ceksukses=false;
+    private boolean ceksukses=false,aplikasiAktif = false;
+    private String urlaplikasi = "", urlfinger = "", userfinger = "", passfinger = "", urlfrista = "", userfrista = "", passfrista = "";
+    private final String 
+            URLAPLIKASIFINGERPRINTBPJS = koneksiDB.URLAPLIKASIFINGERPRINTBPJS(),
+            USERFINGERPRINTBPJS = koneksiDB.USERFINGERPRINTBPJS(),
+            PASSFINGERPRINTBPJS = koneksiDB.PASSWORDFINGERPRINTBPJS(),
+            URLAPLIKASIFRISTA = koneksiDB.URLAPLIKASIFRISTA();
     private String nosisrute="",aktifkanparsial="no",BASENOREG="",TANGGALMUNDUR="yes",
             URUTNOREG="",status="Baru",order="reg_periksa.tgl_registrasi,reg_periksa.jam_reg desc",alamatperujuk="-",aktifjadwal="",IPPRINTERTRACER="",umur="0",sttsumur="Th",terbitsep="",
             norawatdipilih="",normdipilih="";
@@ -415,7 +437,7 @@ public final class DlgReg extends javax.swing.JDialog {
         tabMode=new DefaultTableModel(null,new Object[]{
             "P","No.Reg","No.Rawat","Tanggal","Jam","Kode Dokter","Dokter Dituju","Nomer RM",
             "Pasien","J.K.","Umur","Poliklinik","Jenis Bayar","Penanggung Jawab","Alamat P.J.","Hubungan P.J.",
-            "Biaya Regristrasi","Status","No.Telp","Stts Rawat","Stts Poli","Kode Poli","Kode PJ","Status Bayar"
+            "Biaya Regristrasi","Status","No.Telp","Stts Rawat","Stts Poli","Kode Poli","Kode PJ","Status Bayar","Antrian"
         }){
              @Override public boolean isCellEditable(int rowIndex, int colIndex){
                 boolean a = false;
@@ -430,8 +452,8 @@ public final class DlgReg extends javax.swing.JDialog {
                  java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
                  java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
                  java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, java.lang.Object.class, 
-                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Object.class
-             };
+                 java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,java.lang.Object.class,
+                 java.lang.Object.class};
              @Override
              public Class getColumnClass(int columnIndex) {
                 return types [columnIndex];
@@ -442,7 +464,7 @@ public final class DlgReg extends javax.swing.JDialog {
         tbPetugas.setPreferredScrollableViewportSize(new Dimension(800,800));
         tbPetugas.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (i = 0; i < 24; i++) {
+        for (i = 0; i < 25; i++) {
             TableColumn column = tbPetugas.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(20);
@@ -494,6 +516,8 @@ public final class DlgReg extends javax.swing.JDialog {
                 column.setMaxWidth(0);
             }else if(i==23){
                 column.setPreferredWidth(70);
+            } else if (i == 24) {
+                column.setPreferredWidth(45);
             }
         }
         tbPetugas.setDefaultRenderer(Object.class, new WarnaTable());
@@ -1158,8 +1182,38 @@ public final class DlgReg extends javax.swing.JDialog {
         tbPetugas = new widget.Table();
         Scroll1 = new widget.ScrollPane();
         tbPetugas2 = new widget.Table();
+        nomor_antrian = new widget.Label();
+        loket_antrian = new widget.ComboBox();
+        jLabel12 = new widget.Label();
+        sisa_antrian = new widget.Label();
+        jLabel25 = new widget.Label();
+        jLabel29 = new widget.Label();
+        Panggil = new widget.Button();
+        Ulang1 = new widget.Button();
+        MnTaskid12 = new widget.MenuItem();
+        btnFrista = new widget.Button();
+        btnFinger = new widget.Button();
+        BtnCheckin = new widget.Button();
+        Checkin = new widget.TextBox();
+        Booking = new widget.TextBox();
 
         jPopupMenu1.setName("jPopupMenu1"); // NOI18N
+        
+        MnTaskid12.setBackground(new java.awt.Color(255, 255, 254));
+        MnTaskid12.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        MnTaskid12.setForeground(new java.awt.Color(50, 50, 50));
+        MnTaskid12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/sync.png")));
+        MnTaskid12.setText("Sinkron Antrian Pasien");
+        MnTaskid12.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        MnTaskid12.setHorizontalTextPosition(javax.swing.SwingConstants.RIGHT);
+        MnTaskid12.setName("MnTaskid12"); // NOI18N
+        MnTaskid12.setPreferredSize(new java.awt.Dimension(260, 26));
+        MnTaskid12.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                MnTaskid12ActionPerformed(evt);
+            }
+        });
+        jPopupMenu1.add(MnTaskid12);
 
         MnDataRM.setBackground(new java.awt.Color(255, 255, 254));
         MnDataRM.setForeground(new java.awt.Color(50, 50, 50));
@@ -6647,7 +6701,134 @@ public final class DlgReg extends javax.swing.JDialog {
         });
         FormInput.add(btnCekBridging);
         btnCekBridging.setBounds(852, 102, 28, 23);
+        
+        nomor_antrian.setFont(new java.awt.Font("Liberation Sans", 1, 48)); // NOI18N
+        nomor_antrian.setForeground(new java.awt.Color(204, 0, 0));
+        nomor_antrian.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        nomor_antrian.setText("0");
+        nomor_antrian.setToolTipText("by MUKIT ROMLI");
+        nomor_antrian.setBorder(javax.swing.BorderFactory.createLineBorder(new Color(0xA7B6AD)));
+        nomor_antrian.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        nomor_antrian.setName("nomor_antrian"); // NOI18N
+        FormInput.add(nomor_antrian);
+        nomor_antrian.setBounds(900, 60, 150, 70);
+        
+        jLabel25.setText("SISA ANTRIAN :");
+        jLabel25.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        jLabel25.setName("jLabel25"); // NOI18N
+        FormInput.add(jLabel25);
+        jLabel25.setBounds(885, 130, 100, 23);
+        
+        sisa_antrian.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        sisa_antrian.setText("0");
+        sisa_antrian.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        sisa_antrian.setName("sisa_antrian"); // NOI18N
+        FormInput.add(sisa_antrian);
+        sisa_antrian.setBounds(1010, 129, 50, 23);
 
+        jLabel12.setText("Loket :");
+        jLabel12.setName("jLabel12"); // NOI18N
+                
+        loket_antrian.setFont(new java.awt.Font("Tahoma", 0, 13)); // NOI18N
+        loket_antrian.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "LOKET 1", "LOKET 2"}));
+        loket_antrian.setName("loket_antrian"); // NOI18N
+        FormInput.add(loket_antrian);
+        loket_antrian.setBounds(1060, 62, 145, 25);
+        
+        Panggil.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/marketing.png"))); // NOI18N
+        Panggil.setMnemonic('M');
+        Panggil.setText("Panggil Antrian");
+        Panggil.setToolTipText("by MUKIT ROMLI");
+        Panggil.setGlassColor(new java.awt.Color(153, 255, 204));
+        Panggil.setName("Panggil"); // NOI18N
+        Panggil.setPreferredSize(new java.awt.Dimension(100, 30));
+        Panggil.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                PanggilActionPerformed(evt);
+            }
+        });
+        FormInput.add(Panggil);
+        Panggil.setBounds(1060, 95, 150, 30);
+        
+        Ulang1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/redo.png"))); // NOI18N
+        Ulang1.setMnemonic('M');
+        Ulang1.setText("Panggil Ulang");
+        Ulang1.setName("Ulang1"); // NOI18N
+        Ulang1.setGlassColor(new java.awt.Color(153, 255, 204));
+        Ulang1.setPreferredSize(new java.awt.Dimension(100, 30));
+        Ulang1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                Ulang1ActionPerformed(evt);
+            }
+        });
+        FormInput.add(Ulang1);
+        Ulang1.setBounds(1060, 128, 150, 30);
+        
+        btnFrista.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/frista.png"))); // NOI18N
+        btnFrista.setMnemonic('S');
+        btnFrista.setText("Frista");
+//        btnFrista.setToolTipText("by MUKIT ROMLI");
+        btnFrista.setGlassColor(new java.awt.Color(153, 255, 204));
+        btnFrista.setName("btnFrista"); // NOI18N
+        btnFrista.setPreferredSize(new java.awt.Dimension(100, 30));
+        btnFrista.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFristaActionPerformed(evt);
+            }
+        });
+        FormInput.add(btnFrista);
+        btnFrista.setBounds(1218,95, 110, 30);
+        
+        btnFinger.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/finger.png"))); // NOI18N
+        btnFinger.setMnemonic('S');
+        btnFinger.setText("Finger");
+        btnFinger.setToolTipText("by MUKIT ROMLI");
+        btnFinger.setGlassColor(new java.awt.Color(153, 255, 204));
+        btnFinger.setName("btnFinger"); // NOI18N
+        btnFinger.setPreferredSize(new java.awt.Dimension(100, 30));
+        btnFinger.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnFingerActionPerformed(evt);
+            }
+        });
+        FormInput.add(btnFinger);
+        btnFinger.setBounds(1218, 128, 110, 30); 
+                
+        jLabel29.setText("STATUS CHECKIN :");
+        jLabel29.setName("jLabel29"); // NOI18N
+        jLabel29.setPreferredSize(new java.awt.Dimension(100, 23));
+        jLabel29.setFont(new java.awt.Font("Tahoma", 1, 11)); // NOI18N
+        FormInput.add(jLabel29);
+        jLabel29.setBounds(1350, 128, 100, 30);
+
+        Checkin.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        Checkin.setName("Checkin"); // NOI18N
+        FormInput.add(Checkin);
+        Checkin.setBounds(1460, 130, 70, 23);
+
+        Booking.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+        Booking.setName("Booking"); // NOI18N
+        Booking.setPreferredSize(new java.awt.Dimension(109, 26));
+        FormInput.add(Booking);
+        Booking.setBounds(1535, 130, 109, 23);
+
+        BtnCheckin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/user.png"))); // NOI18N
+ //       BtnCheckin.setMnemonic('S');
+        BtnCheckin.setText("Check in BPJS");
+ //       BtnCheckin.setToolTipText("Alt+S");
+ //       BtnCheckin.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+//        BtnCheckin.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        BtnCheckin.setGlassColor(new java.awt.Color(153, 255, 204));
+        BtnCheckin.setName("BtnCheckin"); // NOI18N
+        BtnCheckin.setPreferredSize(new java.awt.Dimension(123, 30));
+        BtnCheckin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnCheckinActionPerformed(evt);
+            }
+        });
+        FormInput.add(BtnCheckin);
+        BtnCheckin.setBounds(1650, 128, 145, 30);     
+        
         PanelInput.add(FormInput, java.awt.BorderLayout.CENTER);
 
         ChkInput.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/143.png"))); // NOI18N
@@ -6739,7 +6920,7 @@ public final class DlgReg extends javax.swing.JDialog {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
-
+    
     private void TNoRwKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_TNoRwKeyPressed
         Valid.pindah(evt,TNoReg,DTPReg);
 }//GEN-LAST:event_TNoRwKeyPressed
@@ -17365,6 +17546,288 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         }
     }
     
+     private void MnTaskid12ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnKamarInapActionPerformed
+        if (tabMode.getRowCount() == 0) {
+            JOptionPane.showMessageDialog(null, "Maaf, table masih kosong...!!!!");
+            TNoReg.requestFocus();
+        } else if (TPasien.getText().trim().equals("")) {
+            JOptionPane.showMessageDialog(null, "Maaf, Silahkan anda pilih dulu dengan menklik data pada table...!!!");
+            tbPetugas.requestFocus();
+        } else {
+            if (tbPetugas.getSelectedRow() != -1) {
+                if (tbPetugas.getValueAt(tbPetugas.getSelectedRow(), 19).toString().equals("Batal")) {
+                    JOptionPane.showMessageDialog(null, "Pasien berstatus batal periksa...!");
+                } else {
+                    if (nomor_antrian.getText().trim().equals("") || nomor_antrian.getText().trim().equals("0")) {
+                    JOptionPane.showMessageDialog(null,"Belum ada nomor antrian yang dipanggil.");
+                    return;
+                    }
+                    int cek = Sequel.cariInteger("select count(*) from antripendaftaran_nomor where tanggal=curdate() and nomor='" + nomor_antrian.getText() + "' and no_rawat is null");
+                    if (cek > 0) {
+                        Sequel.mengedit("antripendaftaran_nomor", "tanggal=CURDATE() AND nomor='" + nomor_antrian.getText() + "' AND no_rawat IS NULL", "no_rawat='" + TNoRw.getText() + "'");
+                        tampil();
+                    } else {
+                        String namapasien = Sequel.cariIsi("select pasien.nm_pasien from antripendaftaran_nomor inner join reg_periksa on antripendaftaran_nomor.no_rawat=reg_periksa.no_rawat " +
+                        "inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis " +
+                        "where antripendaftaran_nomor.tanggal=curdate() and antripendaftaran_nomor.nomor='" + nomor_antrian.getText() + "'");
+
+                        JOptionPane.showMessageDialog(null, "Antrian " + nomor_antrian.getText() + " sudah tersinkron dengan Pasien : " +namapasien);
+                    }
+                }
+            }
+        }
+    }
+     
+    private void BtnCheckinActionPerformed(java.awt.event.ActionEvent evt) {
+        String pasienBaru = Sequel.cariIsi(
+                "select pasienbaru from referensi_mobilejkn_bpjs where no_rawat=?",
+                TNoRw.getText()
+        );
+
+        if ("1".equals(pasienBaru)) {
+
+            String noAntrian = Sequel.cariIsi(
+                    "select nomor from antripendaftaran_nomor where no_rawat=?",
+                    TNoRw.getText()
+            );
+
+            if (noAntrian.equals("")) {
+                JOptionPane.showMessageDialog(
+                        null,
+                        "PASIEN BARU, Silahkan sinkronkan dengan ANTRIAN LOKET terlebih dahulu."
+                );
+                return;
+            }
+        }
+        try {
+            // Mengambil hari sekarang
+            LocalDate today = LocalDate.now();
+            String namaHari = today.getDayOfWeek().getDisplayName(TextStyle.FULL, new Locale("id", "ID")); // Nama hari dalam bahasa Indonesia
+            int jamSekarang = LocalTime.now().getHour(); // Mengambil jam saat ini
+
+            // Query untuk mengambil jam_mulai dari tabel jadwal
+            String sql = "SELECT jam_mulai FROM jadwal WHERE kd_dokter = ? AND kd_poli = ? AND hari_kerja = ?";
+            PreparedStatement ps = koneksi.prepareStatement(sql);
+            ps.setString(1, KdDokter.getText()); // Mengambil kd_dokter dari form
+            ps.setString(2, kdpoli.getText());    // Mengambil kd_poli dari form
+            ps.setInt(3, today.getDayOfWeek().getValue()); // Menggunakan hari sekarang
+
+            ResultSet rs = ps.executeQuery();
+
+            if (rs.next()) {
+                LocalTime jamMulai = LocalTime.parse(rs.getString("jam_mulai")); // Ambil jam_mulai dari database
+
+                // Hitung selisih waktu dalam menit
+                long selisihMenit = Duration.between(LocalTime.now(), jamMulai).toMinutes();
+
+                // Jika selisih waktu kurang dari 15 menit, tampilkan pesan validasi
+                if (selisihMenit > 30) {
+                    JOptionPane.showMessageDialog(null, "Maaf, Checkin hanya dapat dilakukan 30 menit sebelum jam poli.");
+                    return; // Hentikan proses jika validasi tidak lolos
+                }
+            } else {
+                JOptionPane.showMessageDialog(null, "Tidak ada jadwal yang sesuai untuk dokter dan poli ini.");
+                return; // Hentikan proses jika tidak ada jadwal
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Terjadi kesalahan saat mengambil data jadwal.");
+            return; // Hentikan proses jika terjadi kesalahan
+        }
+
+        if (Sequel.mengedittf("referensi_mobilejkn_bpjs", "no_rawat=?", "status='Checkin',validasi=now()", 1, new String[]{
+            TNoRw.getText()
+        }) == true) {
+            Sequel.meghapus("referensi_mobilejkn_bpjs_batal", "nobooking", Booking.getText());
+            Sequel.queryu("update reg_periksa set jam_reg=current_time() where no_rawat='" + TNoRw.getText() + "'");
+        }
+        getData();
+    }      
+
+    private void BtnCheckinKeyPressed(java.awt.event.KeyEvent evt) {                                      
+        if(evt.getKeyCode()==KeyEvent.VK_SPACE){
+            BtnCheckinActionPerformed(null);
+        }else{
+            Valid.pindah(evt, BtnCari, BtnBatal);
+        }
+    }
+    
+    private void PanggilActionPerformed(java.awt.event.ActionEvent evt) {
+        if (Sequel.cariIsi("SELECT nomor from antripendaftaran_nomor WHERE  DATE(tanggal) = CURDATE() AND status='0' ORDER BY jam ASC LIMIT 1").equals("")) {
+            String namaPetugas = Sequel.cariIsi("select petugas.nama from petugas where petugas.nip=?", akses.getkode());
+            String jkPetugas = Sequel.cariIsi("select petugas.jk from petugas where petugas.nip=?", akses.getkode());
+            String sapaan = "mas/mbak";
+            if (jkPetugas.equals("L")) {
+                sapaan = "mas";
+            } else if (jkPetugas.equals("P")) {
+                sapaan = "mbak";
+            }
+            if (namaPetugas.equals("")) {
+                namaPetugas = akses.getkode();
+            }
+            namaPetugas = namaPetugas.split(" ")[0];
+            JOptionPane.showMessageDialog(null, "Antrian sudah habis " + sapaan + " " + namaPetugas + ", jangan di pencet terus");
+        } else {
+            nomor_antrian.setText(Sequel.cariIsi("SELECT nomor from antripendaftaran_nomor WHERE DATE(tanggal) = CURDATE() AND status='0' ORDER BY jam ASC LIMIT 1"));
+            sisa_antrian.setText(Sequel.cariIsi("SELECT (COUNT(nomor)-1), status from antripendaftaran_nomor WHERE DATE(tanggal) = CURDATE() AND status='0' "));
+            Sequel.mengedit("antripendaftaran_nomor", "nomor='" + nomor_antrian.getText() + "' AND DATE(tanggal) = CURDATE()", "status='1', loket='" + loket_antrian.getSelectedItem().toString() + "', jam_panggil=CURTIME()");
+        }
+    }          
+    
+    private void Ulang1ActionPerformed(java.awt.event.ActionEvent evt) {                                       
+        // TODO add your handling code here:
+        Sequel.mengedit("antripendaftaran_nomor","nomor='"+nomor_antrian.getText()+"'","status='1', loket='"+loket_antrian.getSelectedItem().toString()+"', jam_panggil=CURTIME()");
+    }
+    
+    private void btnFristaActionPerformed(java.awt.event.ActionEvent evt) {                                          
+        if (NoKa.getText().isBlank()) {
+            JOptionPane.showMessageDialog(rootPane, "No. kartu peserta tidak ada..!!");
+            return;
+        }
+        this.toFront();
+        try {
+            aplikasiAktif = false;
+            User32 u32 = User32.INSTANCE;
+            u32.EnumWindows((WinDef.HWND hwnd, Pointer pntr) -> {
+                char[] windowText = new char[512];
+                u32.GetWindowText(hwnd, windowText, 512);
+                String wText = Native.toString(windowText);
+                if (wText.isEmpty()) return true;
+                if (wText.contains("Frista")) {
+                    DlgReg.this.aplikasiAktif = true;
+                    u32.ShowWindow(hwnd, WinUser.SW_RESTORE);
+                    u32.SetForegroundWindow(hwnd);
+                }
+                return true;
+            }, Pointer.NULL);
+            Robot r = new Robot();
+            Clipboard c = Toolkit.getDefaultToolkit().getSystemClipboard();
+            StringSelection ss;
+            if (aplikasiAktif) {
+                Thread.sleep(1000);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_A);
+                r.keyRelease(KeyEvent.VK_A);
+                r.keyRelease(KeyEvent.VK_CONTROL);
+                Thread.sleep(500);
+                ss = new StringSelection(NoKa.getText().trim());
+                c.setContents(ss, ss);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_CONTROL);
+            } else {
+                Runtime.getRuntime().exec(URLAPLIKASIFRISTA);
+                Thread.sleep(6000); //asal 2000
+                ss = new StringSelection(USERFINGERPRINTBPJS);
+                c.setContents(ss, ss);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_TAB);
+                r.keyRelease(KeyEvent.VK_TAB);
+                Thread.sleep(1000);
+                ss = new StringSelection(PASSFINGERPRINTBPJS);
+                c.setContents(ss, ss);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_TAB);
+                r.keyRelease(KeyEvent.VK_TAB);
+                r.keyPress(KeyEvent.VK_SPACE);
+                r.keyRelease(KeyEvent.VK_SPACE);
+                Thread.sleep(1000);
+                r.mousePress(InputEvent.BUTTON1_DOWN_MASK);
+                r.mouseRelease(InputEvent.BUTTON1_DOWN_MASK);
+                Thread.sleep(500);
+                ss = new StringSelection(NoKa.getText().trim());
+                c.setContents(ss, ss);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_CONTROL); 
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+        }
+    }
+    
+    private void btnFingerActionPerformed(java.awt.event.ActionEvent evt) {                                          
+        if (NoKa.getText().isBlank()) {
+            JOptionPane.showMessageDialog(null, "No. kartu peserta tidak ada..!!");
+            return;
+        }
+
+        try {
+            aplikasiAktif = false;
+            User32 u32 = User32.INSTANCE;
+            u32.EnumWindows((WinDef.HWND hwnd, Pointer pntr) -> {
+                char[] windowText = new char[512];
+                u32.GetWindowText(hwnd, windowText, 512);
+                String wText = Native.toString(windowText);
+                if (wText.isEmpty()) {
+                    return true;
+                }
+                if (wText.contains("Registrasi Sidik Jari")) {
+                    DlgReg.this.aplikasiAktif = true;
+                    u32.ShowWindow(hwnd, WinUser.SW_RESTORE);
+                    u32.SetForegroundWindow(hwnd);
+                }
+                return true;
+            }, Pointer.NULL);
+
+            Robot r = new Robot();
+            Clipboard c = Toolkit.getDefaultToolkit().getSystemClipboard();
+            StringSelection ss;
+
+            if (aplikasiAktif) {
+                Thread.sleep(1000);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_A);
+                r.keyRelease(KeyEvent.VK_A);
+                r.keyRelease(KeyEvent.VK_CONTROL);
+                Thread.sleep(500);
+                ss = new StringSelection(NoKa.getText().trim());
+                c.setContents(ss, ss);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_CONTROL);
+            } else {
+                Runtime.getRuntime().exec(URLAPLIKASIFINGERPRINTBPJS);
+                Thread.sleep(2000);
+                ss = new StringSelection(USERFINGERPRINTBPJS);
+                c.setContents(ss, ss);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_TAB);
+                r.keyRelease(KeyEvent.VK_TAB);
+                Thread.sleep(1000);
+                ss = new StringSelection(PASSFINGERPRINTBPJS);
+                c.setContents(ss, ss);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_ENTER);
+                r.keyRelease(KeyEvent.VK_ENTER);
+                Thread.sleep(1000);
+                ss = new StringSelection(NoKa.getText().trim());
+                c.setContents(ss, ss);
+                r.keyPress(KeyEvent.VK_CONTROL);
+                r.keyPress(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_V);
+                r.keyRelease(KeyEvent.VK_CONTROL);
+            }
+        } catch (Exception e) {
+            System.out.println("Notif : " + e);
+        }
+    }
+    
     /**
     * @param args the command line arguments
     */
@@ -17797,6 +18260,20 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     private widget.MenuItem ppSuratPRI;
     private widget.Table tbPetugas;
     private widget.Table tbPetugas2;
+    private widget.Button btnFinger;
+    private widget.Button btnFrista;
+    private widget.TextBox Booking;
+    private widget.Button Ulang1;
+    private widget.ComboBox loket_antrian;
+    private widget.Label nomor_antrian;
+    private widget.Label sisa_antrian;
+    private widget.Label jLabel12;
+    private widget.Label jLabel25;
+    private widget.Label jLabel29;
+    private widget.Button Panggil;
+    private widget.MenuItem MnTaskid12;
+    private widget.Button BtnCheckin;
+    private widget.TextBox Checkin;
     // End of variables declaration//GEN-END:variables
     private widget.MenuItem MnSkorBromagePascaAnestesi,MnPenilaianRisikoJatuhDewasa,MnPenilaianRisikoJatuhAnak,MnPenilaianRisikoJatuhLansia,MnPenilaianRisikoJatuhNeonatus,MnPenilaianRisikoJatuhGeriatri,MnPenilaianRisikoJatuhPsikiatri,MnPenilaianLanjutanSkriningFungsional,
             MnPenilaianPreInduksi,MnHasilPemeriksaanUSGUrologi,MnHasilPemeriksaanUSGGynecologi,MnHasilPemeriksaanEKG,MnSudahTerbitSEP,MnPenatalaksanaanTerapiOkupasi,MnHasilPemeriksaanUSGNeonatus,MnHasilEndoskopiFaringLaring,MnHasilEndoskopiHidung,MnHasilEndoskopiTelinga,
@@ -17824,15 +18301,15 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                             ps=koneksi.prepareStatement("select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+
                                 "reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,poliklinik.nm_poli,"+
                                 "reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.stts_daftar,penjab.png_jawab,pasien.no_tlp,reg_periksa.stts,reg_periksa.status_poli, "+
-                                "reg_periksa.kd_poli,reg_periksa.kd_pj,reg_periksa.status_bayar from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                                "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where "+
+                                "reg_periksa.kd_poli,reg_periksa.kd_pj,reg_periksa.status_bayar ,IFNULL(ap.nomor,'') as sync from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                                "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj LEFT JOIN antripendaftaran_nomor ap ON ap.no_rawat=reg_periksa.no_rawat where "+
                                 "poliklinik.kd_poli<>'IGDK' and reg_periksa.tgl_registrasi between ? and ? "+terbitsep+" order by "+order); 
                         }else{
                             ps=koneksi.prepareStatement("select reg_periksa.no_reg,reg_periksa.no_rawat,reg_periksa.tgl_registrasi,reg_periksa.jam_reg,"+
                                 "reg_periksa.kd_dokter,dokter.nm_dokter,reg_periksa.no_rkm_medis,pasien.nm_pasien,pasien.jk,concat(reg_periksa.umurdaftar,' ',reg_periksa.sttsumur)as umur,poliklinik.nm_poli,"+
                                 "reg_periksa.p_jawab,reg_periksa.almt_pj,reg_periksa.hubunganpj,reg_periksa.biaya_reg,reg_periksa.stts_daftar,penjab.png_jawab,pasien.no_tlp,reg_periksa.stts,reg_periksa.status_poli, "+
-                                "reg_periksa.kd_poli,reg_periksa.kd_pj,reg_periksa.status_bayar from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
-                                "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj where "+
+                                "reg_periksa.kd_poli,reg_periksa.kd_pj,reg_periksa.status_bayar ,IFNULL(ap.nomor,'') as sync from reg_periksa inner join dokter on reg_periksa.kd_dokter=dokter.kd_dokter inner join pasien on reg_periksa.no_rkm_medis=pasien.no_rkm_medis "+
+                                "inner join poliklinik on reg_periksa.kd_poli=poliklinik.kd_poli inner join penjab on reg_periksa.kd_pj=penjab.kd_pj LEFT JOIN antripendaftaran_nomor ap ON ap.no_rawat=reg_periksa.no_rawat where "+
                                 "poliklinik.kd_poli<>'IGDK' and poliklinik.nm_poli like ? and  dokter.nm_dokter like ? and reg_periksa.tgl_registrasi between ? and ? and  "+
                                 "(reg_periksa.no_reg like ? or reg_periksa.no_rawat like ? or reg_periksa.tgl_registrasi like ? or reg_periksa.kd_dokter like ? or "+
                                 "dokter.nm_dokter like ? or reg_periksa.no_rkm_medis like ? or reg_periksa.stts_daftar like ? or pasien.nm_pasien like ? or "+
@@ -17874,7 +18351,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
                                     rs.getString(9),rs.getString(10),rs.getString(11),rs.getString(17),
                                     rs.getString(12),rs.getString(13),rs.getString(14),Valid.SetAngka(rs.getDouble(15)),
                                     rs.getString(16),rs.getString("no_tlp"),rs.getString("stts"),rs.getString("status_poli"),
-                                    rs.getString("kd_poli"),rs.getString("kd_pj"),rs.getString("status_bayar")
+                                    rs.getString("kd_poli"),rs.getString("kd_pj"),rs.getString("status_bayar"),rs.getString("sync")
                                 });
                             }   
                         }catch(Exception e){
@@ -18036,7 +18513,9 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
             kdpnj.setText(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),22).toString()); 
             Sequel.cariIsi("select rujuk_masuk.perujuk from rujuk_masuk where rujuk_masuk.no_rawat=?", AsalRujukan,tbPetugas.getValueAt(tbPetugas.getSelectedRow(),2).toString());
             TNoRw.setText(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),2).toString());
-            TNoReg.setText(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),1).toString());    
+            TNoReg.setText(tbPetugas.getValueAt(tbPetugas.getSelectedRow(),1).toString());
+            Checkin.setText(Sequel.cariIsi("select referensi_mobilejkn_bpjs.status from referensi_mobilejkn_bpjs where no_rawat=?",TNoRw.getText()));
+            Booking.setText(Sequel.cariIsi("select referensi_mobilejkn_bpjs.nobooking from referensi_mobilejkn_bpjs where no_rawat=?",TNoRw.getText()));
         }
     }
 

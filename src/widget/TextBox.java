@@ -17,6 +17,8 @@ import java.awt.geom.RoundRectangle2D;
 import javax.swing.JTextField;
 import javax.swing.border.AbstractBorder;
 import javax.swing.plaf.basic.BasicTextFieldUI;
+import javax.swing.text.DefaultHighlighter;
+import javax.swing.text.Highlighter;
 
 public class TextBox extends JTextField {
     private static final long serialVersionUID = 2L;
@@ -65,6 +67,14 @@ public class TextBox extends JTextField {
     @Override
     public void updateUI() {
         setUI(new BasicTextFieldUI());
+    }
+    
+    @Override
+    public void setHighlighter(Highlighter h) {
+        if (h == null) {
+            h = new DefaultHighlighter();
+        }
+        super.setHighlighter(h);
     }
 
     @Override

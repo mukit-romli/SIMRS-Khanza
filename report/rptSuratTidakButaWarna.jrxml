@@ -1,19 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.16.0.final using JasperReports Library version 6.5.1  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rptSuratTidakHamil" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="23b08b13-d2ac-4c33-8e4f-a878f29013ec">
+<!-- Created with Jaspersoft Studio version 6.8.0.final using JasperReports Library version 6.8.0-2ed8dfabb690ff337a5797129f2cd92902b0c87b  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="rptSuratTidakHamil" pageWidth="595" pageHeight="842" columnWidth="483" leftMargin="56" rightMargin="56" topMargin="56" bottomMargin="56" uuid="23b08b13-d2ac-4c33-8e4f-a878f29013ec">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="lokal"/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="0"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="1000"/>
+	<property name="com.jaspersoft.studio.unit." value="cm"/>
 	<parameter name="alamatrs" class="java.lang.String"/>
 	<parameter name="namars" class="java.lang.String"/>
 	<parameter name="kontakrs" class="java.lang.String"/>
@@ -85,52 +77,11 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 		<property name="com.jaspersoft.studio.field.name" value="alamat"/>
 		<property name="com.jaspersoft.studio.field.label" value="alamat"/>
 	</field>
+	<field name="nm_sps" class="java.lang.String"/>
 	<detail>
-		<band height="802">
-			<image scaleImage="FillFrame" onErrorType="Blank">
-				<reportElement x="13" y="23" width="48" height="45" uuid="78940533-f02b-42f5-88cc-b2cea81caf26"/>
-				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
-			</image>
-			<textField>
-				<reportElement x="62" y="23" width="485" height="17" uuid="244a0063-e9c6-4494-beca-5271f19e0055"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="12"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="62" y="37" width="485" height="14" uuid="f6ebb10f-e3f0-48bd-834f-716f8e531c46"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="9"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{propinsirs}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="62" y="48" width="485" height="14" uuid="47976e8b-4a58-4aff-8dac-9f10ea75e543"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="9"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{kontakrs}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="62" y="59" width="485" height="15" uuid="312aac0f-30f7-480e-b811-6ebc8a4146c7"/>
-				<textElement textAlignment="Center">
-					<font fontName="Tahoma" size="9"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<textFieldExpression><![CDATA["e-mail: "+$P{emailrs}]]></textFieldExpression>
-			</textField>
-			<line direction="BottomUp">
-				<reportElement x="12" y="71" width="536" height="1" uuid="44c7776c-cfcb-4c72-a113-dc86811ee6a8"/>
-				<graphicElement>
-					<pen lineWidth="1.25"/>
-				</graphicElement>
-			</line>
+		<band height="587">
 			<staticText>
-				<reportElement x="12" y="96" width="535" height="21" uuid="b2b4d736-6961-466a-8fe3-5db6fb9b8aeb"/>
+				<reportElement x="1" y="93" width="480" height="21" uuid="b2b4d736-6961-466a-8fe3-5db6fb9b8aeb"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Tahoma" size="12" isBold="true" isUnderline="false"/>
 					<paragraph lineSpacing="Single"/>
@@ -138,18 +89,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[SURAT KETERANGAN BUTA WARNA]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="44" y="165" width="505" height="15" uuid="371a1fac-860e-479a-a361-68f694faeee9">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.x" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Justified" verticalAlignment="Middle">
-					<font fontName="Tahoma" size="12" isBold="false"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[Pada pemeriksaan fisik-medis atas :]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="44" y="192" width="130" height="15" uuid="8a671420-0d7f-417e-b0f5-5bf5dbbd5e99">
+				<reportElement x="-1" y="189" width="92" height="15" uuid="8a671420-0d7f-417e-b0f5-5bf5dbbd5e99">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -160,7 +100,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[Nama]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="174" y="192" width="5" height="15" uuid="a2f2aa24-24b5-4032-94d7-77b1bbb64b94">
+				<reportElement x="129" y="189" width="1" height="15" uuid="a2f2aa24-24b5-4032-94d7-77b1bbb64b94">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -171,7 +111,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="179" y="192" width="370" height="15" uuid="f6a3a131-73e7-4a55-9a5e-37266277fbc2">
+				<reportElement x="134" y="189" width="332" height="15" uuid="f6a3a131-73e7-4a55-9a5e-37266277fbc2">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -181,7 +121,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<textFieldExpression><![CDATA[$F{nm_pasien}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="44" y="280" width="130" height="15" uuid="6e390cbe-4684-442b-b926-923227854857">
+				<reportElement x="0" y="277" width="92" height="15" uuid="6e390cbe-4684-442b-b926-923227854857">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -192,7 +132,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[Alamat]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="174" y="258" width="5" height="15" uuid="dcdca215-aa87-4ae8-9877-8cdf6bfbb726">
+				<reportElement x="130" y="255" width="1" height="15" uuid="dcdca215-aa87-4ae8-9877-8cdf6bfbb726">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -203,7 +143,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="179" y="280" width="370" height="39" uuid="35c4ec86-3828-478a-926c-0991bf9f3aab">
+				<reportElement x="135" y="277" width="332" height="39" uuid="35c4ec86-3828-478a-926c-0991bf9f3aab">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Top">
@@ -213,7 +153,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<textFieldExpression><![CDATA[$F{alamat}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="44" y="334" width="505" height="15" uuid="433749d1-f4d1-4a75-be0b-7e60041e40ee">
+				<reportElement x="0" y="322" width="467" height="36" uuid="433749d1-f4d1-4a75-be0b-7e60041e40ee">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -221,10 +161,10 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 					<font fontName="Tahoma" size="12"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Didapatkan orang tersebut diatas pada saat ini dinyatakan "+$F{hasilperiksa}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Setelah kami lakukan pemeriksaan dengan seksama, yang bersangkutan pada saat ini dinyatakan "]]></textFieldExpression>
 			</textField>
 			<textField pattern="" isBlankWhenNull="true">
-				<reportElement x="274" y="440" width="274" height="15" uuid="85bcac56-a364-4b88-97e6-724ae9b94c28">
+				<reportElement x="235" y="444" width="248" height="15" uuid="85bcac56-a364-4b88-97e6-724ae9b94c28">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -234,7 +174,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<textFieldExpression><![CDATA[$P{kotars}+", "+$F{tanggalperiksa}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="44" y="214" width="130" height="15" uuid="a7cc503b-b84b-4774-8d00-43b5de3152e3">
+				<reportElement x="0" y="211" width="92" height="15" uuid="a7cc503b-b84b-4774-8d00-43b5de3152e3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -245,7 +185,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[Tempat/ Tanggal Lahir]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="174" y="214" width="5" height="15" uuid="17957d31-0c3c-4227-b7bb-06e5bf450fb7">
+				<reportElement x="130" y="211" width="1" height="15" uuid="17957d31-0c3c-4227-b7bb-06e5bf450fb7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -256,7 +196,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="44" y="258" width="130" height="15" uuid="cb5113f9-e65a-444f-bad7-665ad55a3b72">
+				<reportElement x="0" y="255" width="92" height="15" uuid="cb5113f9-e65a-444f-bad7-665ad55a3b72">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -267,7 +207,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[Jenis Kelamin]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="174" y="280" width="5" height="15" uuid="d3ff1db3-c041-4f6f-a24b-80a092b61cb1">
+				<reportElement x="130" y="277" width="1" height="15" uuid="d3ff1db3-c041-4f6f-a24b-80a092b61cb1">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -278,7 +218,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="179" y="214" width="370" height="15" uuid="d761a3dc-bafd-4365-8db2-d7d45a541da8">
+				<reportElement x="135" y="211" width="332" height="15" uuid="d761a3dc-bafd-4365-8db2-d7d45a541da8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -288,7 +228,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<textFieldExpression><![CDATA[$F{tmp_lahir}+", "+$F{tgl_lahir}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="179" y="258" width="370" height="15" uuid="5171f36c-0c33-45bc-990e-cad0cd7ed83d">
+				<reportElement x="135" y="255" width="332" height="15" uuid="5171f36c-0c33-45bc-990e-cad0cd7ed83d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -298,7 +238,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<textFieldExpression><![CDATA[$F{jk}.equals("L")? "Laki-Laki":"Perempuan"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="274" y="559" width="274" height="15" uuid="41e74ff0-e94b-4028-9444-4aaf40e2692f">
+				<reportElement x="235" y="563" width="248" height="15" uuid="41e74ff0-e94b-4028-9444-4aaf40e2692f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -307,7 +247,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<textFieldExpression><![CDATA[$F{nm_dokter}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="12" y="117" width="535" height="15" uuid="554f8cf1-7b4d-43ca-bbe7-7f962974b9e6">
+				<reportElement x="1" y="114" width="480" height="15" uuid="554f8cf1-7b4d-43ca-bbe7-7f962974b9e6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -317,7 +257,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<textFieldExpression><![CDATA["No : "+$F{no_surat}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="44" y="236" width="130" height="15" uuid="b4be6da2-5c5b-4964-a0aa-f9e964459791">
+				<reportElement x="0" y="233" width="92" height="15" uuid="b4be6da2-5c5b-4964-a0aa-f9e964459791">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -328,7 +268,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[Pekerjaan]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="174" y="236" width="5" height="15" uuid="9e7b43bf-e8e3-4c20-a275-d1e36431d6e7">
+				<reportElement x="130" y="233" width="1" height="15" uuid="9e7b43bf-e8e3-4c20-a275-d1e36431d6e7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -339,7 +279,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="179" y="236" width="370" height="15" uuid="62b5994a-3921-4ad4-857a-b456974278dc">
+				<reportElement x="135" y="233" width="332" height="15" uuid="62b5994a-3921-4ad4-857a-b456974278dc">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -349,7 +289,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<textFieldExpression><![CDATA[$F{pekerjaan}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="44" y="356" width="504" height="15" uuid="02cdbb1e-f55f-4649-aede-4f0249266ca0">
+				<reportElement x="0" y="360" width="466" height="15" uuid="02cdbb1e-f55f-4649-aede-4f0249266ca0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -360,7 +300,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[Demikian Surat Keterangan ini dibuat dengan sebenarnya dan dapat dipergunakan ]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="44" y="378" width="150" height="15" uuid="69f46923-3f5f-4d46-9026-d6a165507fed">
+				<reportElement x="0" y="382" width="112" height="15" uuid="69f46923-3f5f-4d46-9026-d6a165507fed">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
@@ -371,7 +311,7 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[sesuai keperluannya.]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="274" y="458" width="274" height="15" uuid="95beccec-5c33-46f8-8d6a-6f7fbb700c5b">
+				<reportElement x="235" y="462" width="248" height="15" uuid="95beccec-5c33-46f8-8d6a-6f7fbb700c5b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -383,13 +323,71 @@ pasien.kd_kec=kecamatan.kd_kec and pasien.kd_kab=kabupaten.kd_kab and reg_periks
 				<text><![CDATA[Dokter Pemeriksa]]></text>
 			</staticText>
 			<componentElement>
-				<reportElement x="274" y="478" width="274" height="76" isRemoveLineWhenBlank="true" uuid="bcce4461-dbda-43fd-8846-20328e2ab72d">
+				<reportElement x="235" y="482" width="246" height="74" isRemoveLineWhenBlank="true" uuid="bcce4461-dbda-43fd-8846-20328e2ab72d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" errorCorrectionLevel="H">
 					<jr:codeExpression><![CDATA[$P{finger}]]></jr:codeExpression>
 				</jr:QRCode>
 			</componentElement>
+			<textField>
+				<reportElement x="67" y="336" width="283" height="22" uuid="21f1064b-d888-4ac0-8c34-4d25554a511a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Tahoma" size="12" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{hasilperiksa}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="61" y="1" width="422" height="29" uuid="5971baae-c735-4197-90d4-7e61afd573a2"/>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="18" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{namars}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="61" y="31" width="422" height="20" uuid="e2f3ade2-e506-439e-9522-ae2cd5bf15d7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="12"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{alamatrs}+", "+$P{kotars}+", "+$P{kontakrs}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="61" y="51" width="422" height="16" uuid="16bd3bbd-5f87-4a72-b5b9-b3951937c7a8">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font fontName="Tahoma" size="12"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Email : "+$P{emailrs}]]></textFieldExpression>
+			</textField>
+			<image scaleImage="FillFrame" onErrorType="Blank">
+				<reportElement x="1" y="1" width="60" height="67" uuid="da85ee50-a2ca-465a-9d99-0155dcd0ebe8">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{logo}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="1" y="150" width="482" height="30" uuid="653c2c74-2b89-4840-99d7-685db056b32d"/>
+				<textElement textAlignment="Justified">
+					<font fontName="Tahoma" size="12" isBold="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Yang bertandatangan di bawah ini DOKTER "+($F{nm_sps}!=null?$F{nm_sps}:"")+", "+$P{namars}+" menerangkan telah memeriksa :"]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement stretchType="ElementGroupHeight" mode="Opaque" x="1" y="70" width="483" height="1" forecolor="#000000" uuid="03def815-7694-4cb3-8172-92a065013375">
+					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+				</reportElement>
+			</line>
 		</band>
 	</detail>
 </jasperReport>
