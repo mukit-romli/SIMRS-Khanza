@@ -17,7 +17,6 @@ import java.awt.Dimension;
 import java.awt.event.KeyEvent;
 import java.awt.event.KeyListener;
 import java.awt.event.WindowEvent;
-import java.awt.event.WindowListener;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.sql.Connection;
@@ -77,6 +76,8 @@ import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.HttpServerErrorException;
+import java.awt.event.WindowAdapter;
+import javax.swing.WindowConstants;
 
 
 
@@ -109,6 +110,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
     private volatile String NoRMSatuSehat="";
     private String bodySatuSehat="";
     private final KriptoSatuSehat kriptoSatuSehat=new KriptoSatuSehat();
+    private DlgCariPasien pasien;
 
     /** Creates new form DlgLhtBiaya
      * @param parent
@@ -338,6 +340,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkAsuhanKeperawatanRanapKandungan = new widget.CekBox();
         chkAsuhanKeperawatanRanapNeonatus = new widget.CekBox();
         chkAsuhanKeperawatanRanapBayi = new widget.CekBox();
+        chkPenilaianAwalKeperawatanInvasifNonBedah = new widget.CekBox();
         chkPenilaianBayiBaruLahir = new widget.CekBox();
         chkAsuhanMedisIGD = new widget.CekBox();
         chkAsuhanMedisIGDPsikiatri = new widget.CekBox();
@@ -498,6 +501,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkSkriningInstrumenSDQ = new widget.CekBox();
         chkSkriningInstrumenSRQ = new widget.CekBox();
         chkSkriningInstrumenACRS = new widget.CekBox();
+        chkSkriningInstrumenMentalEmosional = new widget.CekBox();
         chkSkriningInstrumenAMT = new widget.CekBox();
         chkSkriningInstrumenESAT = new widget.CekBox();
         chkSkriningKankerKolorektal = new widget.CekBox();
@@ -985,7 +989,7 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         FormMenu.setBackground(new java.awt.Color(255, 255, 255));
         FormMenu.setBorder(null);
         FormMenu.setName("FormMenu"); // NOI18N
-        FormMenu.setPreferredSize(new java.awt.Dimension(255, 5040));
+        FormMenu.setPreferredSize(new java.awt.Dimension(255, 5085));
         FormMenu.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 1, 1));
 
         chkSemua.setSelected(true);
@@ -1139,6 +1143,13 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkAsuhanKeperawatanRanapBayi.setName("chkAsuhanKeperawatanRanapBayi"); // NOI18N
         chkAsuhanKeperawatanRanapBayi.setPreferredSize(new java.awt.Dimension(245, 22));
         FormMenu.add(chkAsuhanKeperawatanRanapBayi);
+
+        chkPenilaianAwalKeperawatanInvasifNonBedah.setSelected(true);
+        chkPenilaianAwalKeperawatanInvasifNonBedah.setText("Awal Keperawatan Invasif Non Bedah");
+        chkPenilaianAwalKeperawatanInvasifNonBedah.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkPenilaianAwalKeperawatanInvasifNonBedah.setName("chkPenilaianAwalKeperawatanInvasifNonBedah"); // NOI18N
+        chkPenilaianAwalKeperawatanInvasifNonBedah.setPreferredSize(new java.awt.Dimension(245, 22));
+        FormMenu.add(chkPenilaianAwalKeperawatanInvasifNonBedah);
 
         chkPenilaianBayiBaruLahir.setSelected(true);
         chkPenilaianBayiBaruLahir.setText("Bayi Baru Lahir");
@@ -2259,6 +2270,12 @@ public final class RMRiwayatPerawatan extends javax.swing.JDialog {
         chkSkriningInstrumenACRS.setName("chkSkriningInstrumenACRS"); // NOI18N
         chkSkriningInstrumenACRS.setPreferredSize(new java.awt.Dimension(245, 22));
         FormMenu.add(chkSkriningInstrumenACRS);
+        chkSkriningInstrumenMentalEmosional.setSelected(true);
+        chkSkriningInstrumenMentalEmosional.setText("Skrining Instrumen Mental Emosional");
+        chkSkriningInstrumenMentalEmosional.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        chkSkriningInstrumenMentalEmosional.setName("chkSkriningInstrumenMentalEmosional"); // NOI18N
+        chkSkriningInstrumenMentalEmosional.setPreferredSize(new java.awt.Dimension(245, 22));
+        FormMenu.add(chkSkriningInstrumenMentalEmosional);
 
         chkSkriningInstrumenAMT.setSelected(true);
         chkSkriningInstrumenAMT.setText("Skrining Instrumen AMT");
@@ -2823,58 +2840,57 @@ private void NoRMKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_NoRM
 
 private void BtnPasienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPasienActionPerformed
     if(akses.getpasien()==true){
-        DlgCariPasien pasien=new DlgCariPasien(null,true);
-        pasien.addWindowListener(new WindowListener() {
-            @Override
-            public void windowOpened(WindowEvent e) {}
-            @Override
-            public void windowClosing(WindowEvent e) {}
-            @Override
-            public void windowClosed(WindowEvent e) {
-                if(pasien.getTable().getSelectedRow()!= -1){                   
-                    NoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),0).toString());
-                    NmPasien.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),1).toString());
-                    Jk.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),3).toString());
-                    TempatLahir.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),4).toString());
-                    TanggalLahir.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),5).toString());
-                    IbuKandung.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),6).toString());
-                    Alamat.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),7).toString());
-                    GD.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),8).toString());
-                    StatusNikah.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),10).toString());
-                    Agama.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),11).toString());
-                    Pendidikan.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),15).toString());
-                    Bahasa.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),26).toString());
-                    CacatFisik.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),32).toString());
-                }    
-                NoRM.requestFocus();
-            }
-            @Override
-            public void windowIconified(WindowEvent e) {}
-            @Override
-            public void windowDeiconified(WindowEvent e) {}
-            @Override
-            public void windowActivated(WindowEvent e) {}
-            @Override
-            public void windowDeactivated(WindowEvent e) {}
-        });
-        
-        pasien.getTable().addKeyListener(new KeyListener() {
-            @Override
-            public void keyTyped(KeyEvent e) {}
-            @Override
-            public void keyPressed(KeyEvent e) {
-                if(e.getKeyCode()==KeyEvent.VK_SPACE){
-                    pasien.dispose();
+        if (pasien == null || !pasien.isDisplayable()) {
+            pasien=new DlgCariPasien(null,true);
+            pasien.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
+            pasien.addWindowListener(new WindowAdapter() {
+                @Override
+                public void windowClosed(WindowEvent e) {
+                    if(pasien.getTable().getSelectedRow()!= -1){
+                        NoRM.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),0).toString());
+                        NmPasien.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),1).toString());
+                        Jk.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),3).toString());
+                        TempatLahir.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),4).toString());
+                        TanggalLahir.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),5).toString());
+                        IbuKandung.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),6).toString());
+                        Alamat.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),7).toString());
+                        GD.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),8).toString());
+                        StatusNikah.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),10).toString());
+                        Agama.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),11).toString());
+                        Pendidikan.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),15).toString());
+                        Bahasa.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),26).toString());
+                        CacatFisik.setText(pasien.getTable().getValueAt(pasien.getTable().getSelectedRow(),32).toString());
+                    }
+                    NoRM.requestFocus();
+                    pasien=null;
                 }
-            }
-            @Override
-            public void keyReleased(KeyEvent e) {}
-        });
-        
-        pasien.isCek();
-        pasien.emptTeks();
-        pasien.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
-        pasien.setLocationRelativeTo(internalFrame1);
+            });
+
+            pasien.getTable().addKeyListener(new KeyListener() {
+                @Override
+                public void keyTyped(KeyEvent e) {}
+                @Override
+                public void keyPressed(KeyEvent e) {
+                    if(e.getKeyCode()==KeyEvent.VK_SPACE){
+                        pasien.dispose();
+                    }
+                }
+                @Override
+                public void keyReleased(KeyEvent e) {}
+            });
+            pasien.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
+            pasien.setLocationRelativeTo(internalFrame1);
+        }
+        if (pasien == null) return;
+        if (!pasien.isVisible()) {
+            pasien.isCek();
+            pasien.emptTeks();
+        }
+
+        if (pasien.isVisible()) {
+            pasien.toFront();
+            return;
+        }
         pasien.setVisible(true);
     }   
 }//GEN-LAST:event_BtnPasienActionPerformed
@@ -3372,6 +3388,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkSkriningTBC.setSelected(true);
             chkAsuhanMedisMCU.setSelected(true);
             chkAsuhanKeperawatanRanapBayi.setSelected(true);
+            chkPenilaianAwalKeperawatanInvasifNonBedah.setSelected(true);
             chkCatatanObservasiRestrainNonFarmakologi.setSelected(true);
             chkCatatanObservasiVentilator.setSelected(true);
             chkCatatanAnastesiSedasi.setSelected(true);
@@ -3408,6 +3425,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkHasilPemeriksaanOCT.setSelected(true);
             chkChecklistKesiapanAnestesi.setSelected(true);
             chkSkriningInstrumenACRS.setSelected(true);
+            chkSkriningInstrumenMentalEmosional.setSelected(true);
             chkChecklistKriteriaMasukNICU.setSelected(true);
             chkChecklistKriteriaKeluarNICU.setSelected(true);
             chkAsuhanMedisRanapPsikiatri.setSelected(true);
@@ -3591,6 +3609,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkSkriningTBC.setSelected(false);
             chkAsuhanMedisMCU.setSelected(false);
             chkAsuhanKeperawatanRanapBayi.setSelected(false);
+            chkPenilaianAwalKeperawatanInvasifNonBedah.setSelected(false);
             chkCatatanObservasiRestrainNonFarmakologi.setSelected(false);
             chkCatatanObservasiVentilator.setSelected(false);
             chkCatatanAnastesiSedasi.setSelected(false);
@@ -3627,6 +3646,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             chkHasilPemeriksaanOCT.setSelected(false);
             chkChecklistKesiapanAnestesi.setSelected(false);
             chkSkriningInstrumenACRS.setSelected(false);
+            chkSkriningInstrumenMentalEmosional.setSelected(false);
             chkChecklistKriteriaMasukNICU.setSelected(false);
             chkChecklistKriteriaKeluarNICU.setSelected(false);
             chkAsuhanMedisRanapPsikiatri.setSelected(false);
@@ -4284,6 +4304,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private widget.CekBox chkAsuhanKeperawatanRalanPsikiatri;
     private widget.CekBox chkAsuhanKeperawatanRanap;
     private widget.CekBox chkAsuhanKeperawatanRanapBayi;
+    private widget.CekBox chkPenilaianAwalKeperawatanInvasifNonBedah;
     private widget.CekBox chkAsuhanKeperawatanRanapKandungan;
     private widget.CekBox chkAsuhanKeperawatanRanapNeonatus;
     private widget.CekBox chkAsuhanLanjutanRisikoJatuhAnak;
@@ -4460,6 +4481,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
     private widget.CekBox chkSkriningHipertensi;
     private widget.CekBox chkSkriningIndraPendengaran;
     private widget.CekBox chkSkriningInstrumenACRS;
+    private widget.CekBox chkSkriningInstrumenMentalEmosional;
     private widget.CekBox chkSkriningInstrumenAMT;
     private widget.CekBox chkSkriningInstrumenESAT;
     private widget.CekBox chkSkriningInstrumenSDQ;
@@ -4933,6 +4955,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     menampilkanAsuhanKeperawatanRalanKandungan(rs.getString("no_rawat"));
                     menampilkanAsuhanKeperawatanRalanPsikiatri(rs.getString("no_rawat"));
                     menampilkanAsuhanKeperawatanRalanGeriatri(rs.getString("no_rawat"));
+                    menampilkanPenilaianAwalKeperawatanInvasifNonBedah(rs.getString("no_rawat"));
                     menampilkanAsuhanFisioterapi(rs.getString("no_rawat"));
                     menampilkanPenilaianTerapiWicara(rs.getString("no_rawat"));
                     menampilkanPenatalaksanaanTerapiOkupasi(rs.getString("no_rawat"));
@@ -5080,6 +5103,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                     menampilkanSkriningInstrumenSDQ(rs.getString("no_rawat"));
                     menampilkanSkriningInstrumenSRQ(rs.getString("no_rawat"));
                     menampilkanSkriningInstrumenACRS(rs.getString("no_rawat"));
+                    menampilkanSkriningInstrumenMentalEmosional(rs.getString("no_rawat"));
                     menampilkanSkriningInstrumenAMT(rs.getString("no_rawat"));
                     menampilkanSkriningInstrumenESAT(rs.getString("no_rawat"));
                     menampilkanSkriningKankerKolorektal(rs.getString("no_rawat"));
@@ -12081,12 +12105,12 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             if(chkPemeriksaanGenekologiRalan.isSelected()==true){
                 try {
                     rs2=koneksi.prepareStatement(
-                            "select pemeriksaan_ginekologi_ralan.tgl_perawatan,pemeriksaan_ginekologi_ralan.jam_rawat,pemeriksaan_ginekologi_ralan.inspeksi,pemeriksaan_ginekologi_ralan.inspeksi_vulva,pemeriksaan_ginekologi_ralan.inspekulo_gine, " +
-                            "pemeriksaan_ginekologi_ralan.fluxus_gine,pemeriksaan_ginekologi_ralan.fluor_gine,pemeriksaan_ginekologi_ralan.vulva_inspekulo, " +
-                            "pemeriksaan_ginekologi_ralan.portio_inspekulo,pemeriksaan_ginekologi_ralan.sondage,pemeriksaan_ginekologi_ralan.portio_dalam,pemeriksaan_ginekologi_ralan.bentuk, " +
-                            "pemeriksaan_ginekologi_ralan.cavum_uteri,pemeriksaan_ginekologi_ralan.mobilitas,pemeriksaan_ginekologi_ralan.ukuran, pemeriksaan_ginekologi_ralan.nyeri_tekan, pemeriksaan_ginekologi_ralan.adnexa_kanan, pemeriksaan_ginekologi_ralan.adnexa_kiri," +
-                            "pemeriksaan_ginekologi_ralan.cavum_douglas " +
-                            "from pemeriksaan_ginekologi_ralan where pemeriksaan_ginekologi_ralan.no_rawat='"+norawat+"' order by pemeriksaan_ginekologi_ralan.tgl_perawatan,pemeriksaan_ginekologi_ralan.jam_rawat").executeQuery();
+                        "select pemeriksaan_ginekologi_ralan.tgl_perawatan,pemeriksaan_ginekologi_ralan.jam_rawat,pemeriksaan_ginekologi_ralan.inspeksi,pemeriksaan_ginekologi_ralan.inspeksi_vulva,pemeriksaan_ginekologi_ralan.inspekulo_gine, " +
+                        "pemeriksaan_ginekologi_ralan.fluxus_gine,pemeriksaan_ginekologi_ralan.fluor_gine,pemeriksaan_ginekologi_ralan.vulva_inspekulo, " +
+                        "pemeriksaan_ginekologi_ralan.portio_inspekulo,pemeriksaan_ginekologi_ralan.sondage,pemeriksaan_ginekologi_ralan.portio_dalam,pemeriksaan_ginekologi_ralan.bentuk, " +
+                        "pemeriksaan_ginekologi_ralan.cavum_uteri,pemeriksaan_ginekologi_ralan.mobilitas,pemeriksaan_ginekologi_ralan.ukuran, pemeriksaan_ginekologi_ralan.nyeri_tekan, pemeriksaan_ginekologi_ralan.adnexa_kanan, pemeriksaan_ginekologi_ralan.adnexa_kiri," +
+                        "pemeriksaan_ginekologi_ralan.cavum_douglas from pemeriksaan_ginekologi_ralan where pemeriksaan_ginekologi_ralan.no_rawat='"+norawat+"' order by pemeriksaan_ginekologi_ralan.tgl_perawatan,pemeriksaan_ginekologi_ralan.jam_rawat"
+                    ).executeQuery();
                     if(rs2.next()){
                         htmlContent.append(
                           "<tr class='isi'>").append( 
@@ -17183,7 +17207,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                               "<td width='20%' border='0'>Tanggal</td><td border='0'>:</td><td width='79%' border='0'>").append(rs2.getString("tanggal")).append("</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
-                                              "<td width='20%' border='0'>Antropometri</td><td border='0'>:</td><td width='79%' border='0'>BB : ").append(rs2.getString("antropometri_bb")).append(" (Kg), TB : ").append(rs2.getString("antropometri_tb")).append(" (Cm), IMT : ").append(rs2.getString("antropometri_imt")).append(" (Kg/Cm), LiLA : ").append(rs2.getString("antropometri_lla")).append(" (Cm), TL : ").append(rs2.getString("antropometri_tl")).append(" (Cm), ULNA : ").append(rs2.getString("antropometri_ulna")).append(" (Cm), BB Ideal : ").append(rs2.getString("antropometri_bbideal")).append(" (Kg), BB/U : ").append(rs2.getString("antropometri_bbperu")).append(" (SD), TB/U : ").append(rs2.getString("antropometri_tbperu")).append(" (SD), BB/TB : ").append(rs2.getString("antropometri_bbpertb")).append(" (SD), LiLA/U : ").append(rs2.getString("antropometri_llaperu")).append(" (SD)</td>").append(
+                                              "<td width='20%' border='0'>Antropometri</td><td border='0'>:</td><td width='79%' border='0'>BB : ").append(rs2.getString("antropometri_bb")).append(" (Kg), TB : ").append(rs2.getString("antropometri_tb")).append(" (Cm), IMT : ").append(rs2.getString("antropometri_imt")).append(" (Kg/m²), LiLA : ").append(rs2.getString("antropometri_lla")).append(" (Cm), TL : ").append(rs2.getString("antropometri_tl")).append(" (Cm), ULNA : ").append(rs2.getString("antropometri_ulna")).append(" (Cm), BB Ideal : ").append(rs2.getString("antropometri_bbideal")).append(" (Kg), BB/U : ").append(rs2.getString("antropometri_bbperu")).append(" (SD), TB/U : ").append(rs2.getString("antropometri_tbperu")).append(" (SD), BB/TB : ").append(rs2.getString("antropometri_bbpertb")).append(" (SD), LiLA/U : ").append(rs2.getString("antropometri_llaperu")).append(" (SD)</td>").append(
                                           "</tr>").append(
                                           "<tr>").append(
                                                "<td width='20%' border='0'>Biokimia</td><td border='0'>:</td><td width='79%' border='0'> ").append(rs2.getString("biokimia").replaceAll("(\r\n|\r|\n|\n\r)","<br>")).append("</td>").append(
@@ -35209,7 +35233,7 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
                                                     append("</tr>").
                                                     append("<tr>").
                                                         append("<td align='center'>1.</td>").
-                                                        append("<td>Apakah Anda sering merasa sakit kepala ?</td>").
+                                                        append("<td>Tidak kenal lelah, atau aktivitas yang berlebihan ?</td>").
                                                         append("<td align='center'>").append(rs2.getString("pernyataanacrs1")).append("</td>").
                                                         append("<td align='center'>").append(rs2.getString("nilai_acrs1")).append("</td>").
                                                     append("</tr>").
@@ -35301,6 +35325,115 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
         }
     }
     
+    private void menampilkanSkriningInstrumenMentalEmosional(String norawat) {
+        try {
+            if(chkSkriningInstrumenMentalEmosional.isSelected()==true){
+                try {
+                    rs2=koneksi.prepareStatement(
+                        "select skrining_instrumen_mental_emosional.nip,petugas.nama,skrining_instrumen_mental_emosional.tanggal,"+
+                        "skrining_instrumen_mental_emosional.pernyataanmentalemosional1,skrining_instrumen_mental_emosional.nilai_mental_emosional1,skrining_instrumen_mental_emosional.pernyataanmentalemosional2,skrining_instrumen_mental_emosional.nilai_mental_emosional2,skrining_instrumen_mental_emosional.pernyataanmentalemosional3,"+
+                        "skrining_instrumen_mental_emosional.nilai_mental_emosional3,skrining_instrumen_mental_emosional.pernyataanmentalemosional4,skrining_instrumen_mental_emosional.nilai_mental_emosional4,skrining_instrumen_mental_emosional.pernyataanmentalemosional5,skrining_instrumen_mental_emosional.nilai_mental_emosional5,"+
+                        "skrining_instrumen_mental_emosional.pernyataanmentalemosional6,skrining_instrumen_mental_emosional.nilai_mental_emosional6,"+
+                        "skrining_instrumen_mental_emosional.nilai_total_mental_emosional,skrining_instrumen_mental_emosional.kesimpulan from skrining_instrumen_mental_emosional inner join petugas on skrining_instrumen_mental_emosional.nip=petugas.nip "+
+                        "where skrining_instrumen_mental_emosional.no_rawat='"+norawat+"'").executeQuery();
+                    if(rs2.next()){
+                        htmlContent.append("<tr class='isi'>").
+                                        append("<td valign='top' width='2%'></td>").
+                                        append("<td valign='top' width='18%'>Skrining Instrumen Mental Emosional</td>").
+                                        append("<td valign='top' width='1%' align='center'>:</td>").
+                                        append("<td valign='top' width='79%'>").
+                                        append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>").
+                                        append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("YANG MELAKUKAN PENGKAJIAN").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='30%' border='0'>Tanggal : ").append(rs2.getString("tanggal")).append("</td>").
+                                                        append("<td width='70%' border='0'>Petugas : ").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("I. DETEKSI DINI MASALAH MENTAL EMOSIONAL UNTUK ANAK 3 - 6 TAHUN").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td valign='top' width='4%' bgcolor='#FFFAF8' align='center'>No.</td>").
+                                                        append("<td valign='top' width='72%' bgcolor='#FFFAF8' align='center'>Pertanyaan</td>").
+                                                        append("<td valign='top' width='20%' bgcolor='#FFFAF8' align='center'>Jawaban</td>").
+                                                        append("<td valign='top' width='4%' bgcolor='#FFFAF8' align='center'>Skor</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td align='center'>1.</td>").
+                                                        append("<td>Apakah anak seringkali terlihat marah tanpa sebab yang jelas ? (Seperti banyak menangis, mudah tersinggung atau bereaksi berlebihan terhadap hal-hal yang sudah biasa dihadapainya)</td>").
+                                                        append("<td align='center'>").append(rs2.getString("pernyataanmentalemosional1")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("nilai_mental_emosional1")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td align='center'>2.</td>").
+                                                        append("<td>Apakah anak tampak menghindar dari teman-teman/anggota keluarganya ? (Seperti ingin merasa sendirian, menyendiri/merasa sedih sepanjang waktu, kehilangan minat terhadap hal yang biasa sangat dinikmati)</td>").
+                                                        append("<td align='center'>").append(rs2.getString("pernyataanmentalemosional2")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("nilai_mental_emosional2")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td align='center'>3.</td>").
+                                                        append("<td>Apakah anak terlihat berprilaku merusak & menentang terhadap lingkungan sekitarnya ? (Seperti melanggar peraturan yang ada : mencuri, melakukan perbuatan yang berbahaya, menyiksa binatang/anak-anak lainnya)</td>").
+                                                        append("<td align='center'>").append(rs2.getString("pernyataanmentalemosional3")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("nilai_mental_emosional3")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td align='center'>4.</td>").
+                                                        append("<td>Apakah anak memperlihatkan adanya perasaan ketakutan/kecemasan berlebihan yang tidak dapat dijelaskan asalnya & tidak sebanding dengan anak lain seusianya ?</td>").
+                                                        append("<td align='center'>").append(rs2.getString("pernyataanmentalemosional4")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("nilai_mental_emosional4")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td align='center'>5.</td>").
+                                                        append("<td>Apakah anak mengalami keterbatasan karena adanya konsentrasi yang buruk/mudah beralih perhatiannya, sehingga mengalami penurunan dalam aktivitas sehari-hari atau prestasi belajarnya ?</td>").
+                                                        append("<td align='center'>").append(rs2.getString("pernyataanmentalemosional5")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("nilai_mental_emosional5")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td align='center'>6.</td>").
+                                                        append("<td>Apakah anak menunjukkan perilaku kebingungan sehingga mengalami kesulitan dalam berkomunikasi dan membuat keputusan ?</td>").
+                                                        append("<td align='center'>").append(rs2.getString("pernyataanmentalemosional6")).append("</td>").
+                                                        append("<td align='center'>").append(rs2.getString("nilai_mental_emosional6")).append("</td>").
+                                                    append("</tr>").
+                                                    append("<tr>").
+                                                        append("<td colspan='3' bgcolor='#FFFAF8'>Total Nilai :</td>").
+                                                        append("<td align='center' bgcolor='#FFFAF8'>").append(rs2.getString("nilai_total_mental_emosional")).append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>").
+                                        append("<tr>").
+                                            append("<td valign='top'>").
+                                                append("II. INTEPRETASI/KESIMPULAN HASIL PEMERIKSAAN").
+                                                append("<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").
+                                                    append("<tr>").
+                                                        append("<td width='100%' border='0'>Kesan/Kesimpulan : ").append(rs2.getString("kesimpulan")).append("</td>").
+                                                    append("</tr>").
+                                                append("</table>").
+                                            append("</td>").
+                                        append("</tr>").
+                                    append("</table>").
+                                    append("</td>").
+                                append("</tr>");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                } finally{
+                    if(rs2!=null){
+                        rs2.close();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Skrining Mental Emosional : "+e);
+        }
+    }
+
     private void menampilkanChecklistKriteriaMasukNICU(String norawat) {
         try {
             if(chkChecklistKriteriaMasukNICU.isSelected()==true){
@@ -39095,6 +39228,187 @@ private void BtnPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event
             }
         } catch (Exception e) {
             System.out.println("Notif Penilaian Skor BISHOP : "+e);
+        }
+    }
+    
+    private void menampilkanPenilaianAwalKeperawatanInvasifNonBedah(String norawat) {
+        try {
+            if(chkPenilaianAwalKeperawatanInvasifNonBedah.isSelected()==true){
+                try {
+                    rs2=koneksi.prepareStatement(
+                            "select penilaian_awal_keperawatan_invasif_non_bedah.tanggal,penilaian_awal_keperawatan_invasif_non_bedah.informasi,penilaian_awal_keperawatan_invasif_non_bedah.nip,penilaian_awal_keperawatan_invasif_non_bedah.diagnosis_medis,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_angiografi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_phlebectomy,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.tujuan_dse_tee_endoskopi,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_ptca_cath_standby_pci,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_endovenous_laser,penilaian_awal_keperawatan_invasif_non_bedah.tujuan_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.status_fungsional,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.keluhan_utama,penilaian_awal_keperawatan_invasif_non_bedah.status_psikologis,penilaian_awal_keperawatan_invasif_non_bedah.keterangan_status_psikologis,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_hipertensi,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_asma,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_diabetes_melitus,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_jantung_bawaan,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_penyakit_ginjal,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_kanker,penilaian_awal_keperawatan_invasif_non_bedah.riwayat_operasi,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.riwayat_tuberkulosis,penilaian_awal_keperawatan_invasif_non_bedah.warna_sputum,penilaian_awal_keperawatan_invasif_non_bedah.konsistensi_sputum,penilaian_awal_keperawatan_invasif_non_bedah.jumlah_sputum,penilaian_awal_keperawatan_invasif_non_bedah.pernafasan_lainnya,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.muntah_darah,penilaian_awal_keperawatan_invasif_non_bedah.bab,penilaian_awal_keperawatan_invasif_non_bedah.urin_24_jam,penilaian_awal_keperawatan_invasif_non_bedah.double_antiplatelet,penilaian_awal_keperawatan_invasif_non_bedah.lama_double_antiplatelet,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.lama_beta_bloker,penilaian_awal_keperawatan_invasif_non_bedah.pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.lama_pengobatan_bab,penilaian_awal_keperawatan_invasif_non_bedah.alergi,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.td,penilaian_awal_keperawatan_invasif_non_bedah.nadi,penilaian_awal_keperawatan_invasif_non_bedah.saturasi,penilaian_awal_keperawatan_invasif_non_bedah.rr,penilaian_awal_keperawatan_invasif_non_bedah.suhu,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.allen_radialis_kiri,penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kanan,penilaian_awal_keperawatan_invasif_non_bedah.dorsalis_pedis_kiri,penilaian_awal_keperawatan_invasif_non_bedah.bb,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.tb,penilaian_awal_keperawatan_invasif_non_bedah.nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lokasi_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.pencetus_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.skala_nyeri,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.kualitas_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.lama_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.penjalaran_nyeri_ke,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_obat,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diet_nutrisi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnosa_manajemen,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_perawatan_luka,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_rehabilitasi,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_manajemen_nyeri,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.edukasi_diagnostik_non_invasif,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_intervensi_non_bedah,penilaian_awal_keperawatan_invasif_non_bedah.edukasi_lainnya,penilaian_awal_keperawatan_invasif_non_bedah.lab_hb,penilaian_awal_keperawatan_invasif_non_bedah.lab_ht,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.lab_leukosit,penilaian_awal_keperawatan_invasif_non_bedah.lab_natrium,penilaian_awal_keperawatan_invasif_non_bedah.lab_ureum,penilaian_awal_keperawatan_invasif_non_bedah.lab_kreatinin,penilaian_awal_keperawatan_invasif_non_bedah.lab_hbsag,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.lab_kalium,penilaian_awal_keperawatan_invasif_non_bedah.lab_anti_hcv,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_inr,penilaian_awal_keperawatan_invasif_non_bedah.lab_pt_aptt,penilaian_awal_keperawatan_invasif_non_bedah.lab_gds,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.skor_risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.risiko_jatuh,penilaian_awal_keperawatan_invasif_non_bedah.hasil_echo,penilaian_awal_keperawatan_invasif_non_bedah.kesan_echo,penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_curah_jantung,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.masalah_penurunan_perfusi_jantung,penilaian_awal_keperawatan_invasif_non_bedah.masalah_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_tinggi_infeksi,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.masalah_risiko_jatuh,"+
+                            "penilaian_awal_keperawatan_invasif_non_bedah.rencana_manajemen_nyeri,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_perdarahan,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_ttv,penilaian_awal_keperawatan_invasif_non_bedah.rencana_monitoring_kesadaran,penilaian_awal_keperawatan_invasif_non_bedah.rencana_lainnya,petugas.nama "+
+                            "from penilaian_awal_keperawatan_invasif_non_bedah inner join petugas on penilaian_awal_keperawatan_invasif_non_bedah.nip=petugas.nip where penilaian_awal_keperawatan_invasif_non_bedah.no_rawat='"+norawat+"'").executeQuery();
+                    if(rs2.next()){
+                        htmlContent.append(
+                          "<tr class='isi'>").append( 
+                            "<td valign='top' width='2%'></td>").append(        
+                            "<td valign='top' width='18%'>Pengkajian Awal Keperawatan Tindakan Invasif Non Bedah</td>").append(
+                            "<td valign='top' width='1%' align='center'>:</td>").append(
+                            "<td valign='top' width='79%'>").append(
+                              "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0' class='tbl_form'>"
+                        );
+                        do{
+                            htmlContent.append(
+                                 "<tr>").append(
+                                    "<td valign='top'>").append(
+                                       "YANG MELAKUKAN PENGKAJIAN").append(  
+                                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                          "<tr>").append(
+                                              "<td width='33%' border='0'>Tanggal : ").append(rs2.getString("tanggal")).append("</td>").append(
+                                              "<td width='33%' border='0'>Petugas : ").append(rs2.getString("nip")).append(" ").append(rs2.getString("nama")).append("</td>").append(
+                                              "<td width='33%' border='0'>Informasi didapat dari : ").append(rs2.getString("informasi")).append("</td>").append(
+                                          "</tr>").append(
+                                       "</table>").append(
+                                    "</td>").append(
+                                 "</tr>").append(
+                                 "<tr>").append(
+                                    "<td valign='top'>").append(
+                                       "I. DATA IDENTITAS").append(  
+                                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>Diagnosis Medis</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("diagnosis_medis")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>Tujuan Tindakan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append((rs2.getString("tujuan_angiografi").equals("Ya")?"&#8730; Angiografi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_phlebectomy").equals("Ya")?"&#8730; Phlebectomy&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_dse_tee_endoskopi").equals("Ya")?"&#8730; DSE/TEE/Endoskopi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_ptca_cath_standby_pci").equals("Ya")?"&#8730; PTCA/Cath Standby PCI&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_endovenous_laser").equals("Ya")?"&#8730; Endovenous Laser&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("tujuan_lainnya").equals("")?"":"Lain-lain : ")).append(rs2.getString("tujuan_lainnya")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>Status Fungsional</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("status_fungsional")).append("</td>").append(
+                                          "</tr>").append(
+                                       "</table>").append(
+                                    "</td>").append(
+                                 "</tr>").append(
+                                 "<tr>").append(
+                                    "<td valign='top'>").append(
+                                       "II. PENGKAJIAN PRA TINDAKAN").append(  
+                                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>1. Keluhan Utama</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("keluhan_utama")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>2. Status Psikologis</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("status_psikologis")).append((rs2.getString("keterangan_status_psikologis").equals("")?"":", ")).append(rs2.getString("keterangan_status_psikologis")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>3. Riwayat Penyakit Dahulu</td>").append(
+                                              "<td width='76%' valign='top'>: ").append((rs2.getString("riwayat_hipertensi").equals("Ya")?"&#8730; Hipertensi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_asma").equals("Ya")?"&#8730; Asma&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_diabetes_melitus").equals("Ya")?"&#8730; Diabetes Melitus&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_penyakit_jantung_bawaan").equals("Ya")?"&#8730; Penyakit Jantung Bawaan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_penyakit_ginjal").equals("Ya")?"&#8730; Penyakit Ginjal&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_kanker").equals("Ya")?"&#8730; Kanker&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_operasi").equals("Ya")?"&#8730; Riwayat Operasi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("riwayat_tuberkulosis").equals("Ya")?"&#8730; Riwayat Tuberkulosis&nbsp;&nbsp;&nbsp;":"")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>4. Sistem Pernafasan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Warna Sputum : ").append(rs2.getString("warna_sputum")).append(", Konsistensi Sputum : ").append(rs2.getString("konsistensi_sputum")).append(", Jumlah Sputum : ").append(rs2.getString("jumlah_sputum")).append(" cc, Lain-lain : ").append(rs2.getString("pernafasan_lainnya")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>5. Sistem Pencernaan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Muntah Darah : ").append(rs2.getString("muntah_darah")).append(", BAB : ").append(rs2.getString("bab")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>6. Sistem Perkemihan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Urin/24 Jam : ").append(rs2.getString("urin_24_jam")).append(" cc").append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>7. Riwayat Pengobatan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Double Antiplatelet : ").append(rs2.getString("double_antiplatelet")).append(" (Lama Penggunaan : ").append(rs2.getString("lama_double_antiplatelet")).append("), Beta Bloker : ").append(rs2.getString("beta_bloker")).append(" (Lama Penggunaan : ").append(rs2.getString("lama_beta_bloker")).append("), BAB : ").append(rs2.getString("pengobatan_bab")).append(" (Lama Penggunaan : ").append(rs2.getString("lama_pengobatan_bab")).append(")").append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>8. Riwayat Alergi</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("alergi")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>9. Tanda-tanda Vital</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("TD : ").append(rs2.getString("td")).append(" mmHg, Nadi : ").append(rs2.getString("nadi")).append(" x/menit, Saturasi : ").append(rs2.getString("saturasi")).append(" %, RR : ").append(rs2.getString("rr")).append(" x/menit, Suhu : ").append(rs2.getString("suhu")).append(" &#176;C").append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>10. Tes Allen</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Radialis Kanan : ").append(rs2.getString("allen_radialis_kanan")).append(", Radialis Kiri : ").append(rs2.getString("allen_radialis_kiri")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>11. Arteri Dorsalis Pedis</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Pedis Kanan : ").append(rs2.getString("dorsalis_pedis_kanan")).append(", Pedis Kiri : ").append(rs2.getString("dorsalis_pedis_kiri")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>12. Berat Badan</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("bb")).append(" Kg, Tinggi Badan : ").append(rs2.getString("tb")).append(" cm").append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>13. Keluhan Nyeri</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("nyeri")).append(", Lokasi : ").append(rs2.getString("lokasi_nyeri")).append(", Pencetus (P) : ").append(rs2.getString("pencetus_nyeri")).append(", Kualitas (Q) : ").append(rs2.getString("kualitas_nyeri")).append(", Penjalaran (R) : ").append(rs2.getString("penjalaran_nyeri")).append(" ").append(rs2.getString("penjalaran_nyeri_ke")).append(", Skala (S) : ").append(rs2.getString("skala_nyeri")).append(", Lamanya (T) : ").append(rs2.getString("lama_nyeri")).append(" menit").append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>14. Kebutuhan Edukasi</td>").append(
+                                              "<td width='76%' valign='top'>: ").append((rs2.getString("edukasi_obat").equals("Ya")?"&#8730; Obat-obatan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_diet_nutrisi").equals("Ya")?"&#8730; Diet Dan Nutrisi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_diagnosa_manajemen").equals("Ya")?"&#8730; Diagnosa Dan Manajemen&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_perawatan_luka").equals("Ya")?"&#8730; Perawatan Luka&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_rehabilitasi").equals("Ya")?"&#8730; Rehabilitasi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_manajemen_nyeri").equals("Ya")?"&#8730; Manajemen Nyeri&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_diagnostik_non_invasif").equals("Ya")?"&#8730; Diagnostik Non Invasif&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_intervensi_non_bedah").equals("Ya")?"&#8730; Intervensi Non Bedah&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("edukasi_lainnya").equals("")?"":"Lain-lain : ")).append(rs2.getString("edukasi_lainnya")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>15. Laboratorium</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Hb : ").append(rs2.getString("lab_hb")).append(", Ht : ").append(rs2.getString("lab_ht")).append(", Leukosit : ").append(rs2.getString("lab_leukosit")).append(", Na : ").append(rs2.getString("lab_natrium")).append(", Ur : ").append(rs2.getString("lab_ureum")).append(", Cr : ").append(rs2.getString("lab_kreatinin")).append(", HBsAg : ").append(rs2.getString("lab_hbsag")).append(", K : ").append(rs2.getString("lab_kalium")).append(", Anti HCV : ").append(rs2.getString("lab_anti_hcv")).append(", PT/INR : ").append(rs2.getString("lab_pt_inr")).append(", PT/APTT : ").append(rs2.getString("lab_pt_aptt")).append(", GDS : ").append(rs2.getString("lab_gds")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>16. Skrining Jatuh</td>").append(
+                                              "<td width='76%' valign='top'>: ").append("Skor : ").append(rs2.getString("skor_risiko_jatuh")).append(", ").append(rs2.getString("risiko_jatuh")).append("</td>").append(
+                                          "</tr>").append(
+                                          "<tr>").append(
+                                              "<td width='24%' valign='top'>17. Hasil Echo</td>").append(
+                                              "<td width='76%' valign='top'>: ").append(rs2.getString("hasil_echo")).append((rs2.getString("kesan_echo").equals("")?"":", Kesan : ")).append(rs2.getString("kesan_echo")).append("</td>").append(
+                                          "</tr>").append(
+                                       "</table>").append(
+                                    "</td>").append(
+                                 "</tr>").append(
+                                 "<tr>").append(
+                                    "<td valign='top'>").append(
+                                       "III. MASALAH KEPERAWATAN").append(  
+                                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                          "<tr>").append(
+                                              "<td width='100%' valign='top'>").append((rs2.getString("masalah_penurunan_curah_jantung").equals("Ya")?"&#8730; Penurunan Curah Jantung&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_penurunan_perfusi_jantung").equals("Ya")?"&#8730; Penurunan Perfusi Jantung&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_nyeri").equals("Ya")?"&#8730; Nyeri&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_risiko_tinggi_infeksi").equals("Ya")?"&#8730; Risiko Tinggi Infeksi&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_risiko_perdarahan").equals("Ya")?"&#8730; Risiko Perdarahan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("masalah_risiko_jatuh").equals("Ya")?"&#8730; Risiko Jatuh&nbsp;&nbsp;&nbsp;":"")).append("</td>").append(
+                                          "</tr>").append(
+                                       "</table>").append(
+                                    "</td>").append(
+                                 "</tr>").append(
+                                 "<tr>").append(
+                                    "<td valign='top'>").append(
+                                       "IV. RENCANA TINDAKAN KEPERAWATAN (MANDIRI)").append(  
+                                       "<table width='100%' border='0' align='center' cellpadding='3px' cellspacing='0px' class='tbl_form'>").append(
+                                          "<tr>").append(
+                                              "<td width='100%' valign='top'>").append((rs2.getString("rencana_manajemen_nyeri").equals("Ya")?"&#8730; Manajemen Nyeri&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_monitoring_perdarahan").equals("Ya")?"&#8730; Monitoring Perdarahan&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_monitoring_ttv").equals("Ya")?"&#8730; Monitoring Tanda-tanda Vital&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_monitoring_kesadaran").equals("Ya")?"&#8730; Monitoring Perubahan Kesadaran&nbsp;&nbsp;&nbsp;":"")).append((rs2.getString("rencana_lainnya").equals("")?"":"Lain-lain : ")).append(rs2.getString("rencana_lainnya")).append("</td>").append(
+                                          "</tr>").append(
+                                       "</table>").append(
+                                    "</td>").append(
+                                 "</tr>"
+                            ); 
+                        }while(rs2.next());
+                        htmlContent.append(
+                              "</table>").append(
+                            "</td>").append(
+                          "</tr>");
+                    }
+                } catch (Exception e) {
+                    System.out.println("Notifikasi : "+e);
+                } finally{
+                    if(rs2!=null){
+                        rs2.close();
+                    }
+                }
+            }
+        } catch (Exception e) {
+            System.out.println("Notif Pengkajian Awal Keperawatan Invasif Non Bedah : "+e);
         }
     }
     
