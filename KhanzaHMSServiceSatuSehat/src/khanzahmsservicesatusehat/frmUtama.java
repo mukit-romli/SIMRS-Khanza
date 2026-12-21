@@ -7,6 +7,7 @@ package khanzahmsservicesatusehat;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import fungsi.ApiOrthanc;
 import fungsi.ApiSatuSehat;
 import fungsi.SatuSehatCekNIK;
@@ -21,6 +22,7 @@ import java.sql.ResultSet;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.concurrent.atomic.AtomicBoolean;
 import javax.swing.Timer;
 import org.springframework.http.HttpEntity;
 import org.springframework.http.HttpHeaders;
@@ -59,7 +61,7 @@ public class frmUtama extends javax.swing.JFrame {
             System.out.println("Notif : "+e);
         }
         
-        this.setSize(490,340);
+        this.setSize(700,450);
         
         date = new Date();  
         Tanggal1.setText(tanggalFormat.format(date)); 
@@ -85,6 +87,7 @@ public class frmUtama extends javax.swing.JFrame {
         jLabel3 = new javax.swing.JLabel();
         Tanggal2 = new javax.swing.JTextField();
         jLabel2 = new javax.swing.JLabel();
+        jButton2 = new javax.swing.JButton();
         jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -114,6 +117,14 @@ public class frmUtama extends javax.swing.JFrame {
         jLabel2.setPreferredSize(new java.awt.Dimension(30, 23));
         jPanel1.add(jLabel2);
 
+        jButton2.setText("Kirim RAD Manual");
+        jButton2.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton2ActionPerformed(evt);
+            }
+        });
+        jPanel1.add(jButton2);
+
         jButton1.setText("Keluar");
         jButton1.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -130,6 +141,10 @@ public class frmUtama extends javax.swing.JFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         System.exit(0);
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
+        kirimdicomrouter();
+    }//GEN-LAST:event_jButton2ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -172,6 +187,7 @@ public class frmUtama extends javax.swing.JFrame {
     private javax.swing.JTextField Tanggal2;
     private javax.swing.JTextArea TeksArea;
     private javax.swing.JButton jButton1;
+    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -210,10 +226,9 @@ public class frmUtama extends javax.swing.JFrame {
                     Tanggal2.setText(tanggalFormat.format(date)); 
                 }
                 
-                if(detik.equals("01")&&(nilai_menit%1==0)){
+                if(detik.equals("01")&&(nilai_menit%4==0)){
                     encounter2();
                     servicerequestradiologi();
-                   // kirimdicomrouter();
                 }
                 
                 if((nilai_jam%4==0)&&(detik.equals("01")&&menit.equals("01"))){
@@ -8834,35 +8849,214 @@ public class frmUtama extends javax.swing.JFrame {
         }
     }
     
+    private final AtomicBoolean sedangKirimDicom = new AtomicBoolean(false);
+    private final ObjectMapper mapperDicom = new ObjectMapper();
+
     private void kirimdicomrouter() {
-        ApiOrthanc orthanc=new ApiOrthanc();
-        try{
-            ps=koneksi.prepareStatement(
-                   "select reg_periksa.no_rkm_medis from periksa_radiologi inner join reg_periksa on reg_periksa.no_rawat=periksa_radiologi.no_rawat where periksa_radiologi.tgl_periksa between ? and ? "
-            );
-            try {
-                ps.setString(1,Tanggal1.getText());
-                ps.setString(2,Tanggal2.getText());
-                rs=ps.executeQuery();
-                while(rs.next()){
-                    root=orthanc.AmbilSeries(rs.getString(1),Tanggal1.getText().replaceAll("-",""),Tanggal2.getText().replaceAll("-",""));
-                    for(JsonNode list:root){
-                         orthanc.kirimKeModality(list.path("ID").asText());       
-                    }
-                }
-            } catch (Exception ex) {
-                System.out.println("Notif : "+ex);
-            } finally{
-                if(rs!=null){
-                    rs.close();
-                }
-                if(ps!=null){
-                    ps.close();
-                }
-                root = null;
-            }
-        }catch(Exception ez){
-            System.out.println("Notifikasi : "+ez);
+        // cegah dua proses jalan bersamaan
+        if (!sedangKirimDicom.compareAndSet(false, true)) {
+            return;
         }
+        final String awal = Tanggal1.getText(), akhir = Tanggal2.getText();
+        new Thread(() -> {
+            try {
+                prosesAntrianDicom(awal, akhir);
+            } catch (Exception e) {
+                catatDicom("Notifikasi kirim DICOM : " + e);
+            } finally {
+                sedangKirimDicom.set(false);
+            }
+        }, "kirim-dicom").start();
+    }
+
+    private void prosesAntrianDicom(String awal, String akhir) throws Exception {
+        String sql =
+            "select reg_periksa.no_rkm_medis,permintaan_radiologi.noorder,permintaan_radiologi.tgl_permintaan,"
+          + "satu_sehat_servicerequest_radiologi.id_servicerequest,satu_sehat_servicerequest_radiologi.kd_jenis_prw,"
+          + "(select count(*) from permintaan_radiologi p2 inner join reg_periksa r2 on r2.no_rawat=p2.no_rawat "
+          + " where r2.no_rkm_medis=reg_periksa.no_rkm_medis and p2.tgl_permintaan=permintaan_radiologi.tgl_permintaan) as jml_order "
+          + "from permintaan_radiologi "
+          + "inner join reg_periksa on reg_periksa.no_rawat=permintaan_radiologi.no_rawat "
+          + "inner join satu_sehat_servicerequest_radiologi on satu_sehat_servicerequest_radiologi.noorder=permintaan_radiologi.noorder "
+          + "left join satu_sehat_imagingstudy_radiologi on satu_sehat_imagingstudy_radiologi.noorder=satu_sehat_servicerequest_radiologi.noorder "
+          + "and satu_sehat_imagingstudy_radiologi.kd_jenis_prw=satu_sehat_servicerequest_radiologi.kd_jenis_prw "
+          + "where permintaan_radiologi.tgl_permintaan between ? and ? "
+          + "and satu_sehat_servicerequest_radiologi.id_servicerequest<>'' "
+          + "and satu_sehat_imagingstudy_radiologi.noorder is null";
+
+        // tampung dulu, supaya ResultSet tidak terbuka selama proses kirim
+        java.util.List<String[]> antrian = new java.util.ArrayList<>();
+        try (java.sql.PreparedStatement st = koneksi.prepareStatement(sql)) {
+            st.setString(1, awal);
+            st.setString(2, akhir);
+            try (java.sql.ResultSet r = st.executeQuery()) {
+                while (r.next()) {
+                    antrian.add(new String[]{
+                        r.getString("no_rkm_medis").trim(), r.getString("noorder").trim(),
+                        r.getString("tgl_permintaan"), r.getString("id_servicerequest"),
+                        r.getString("kd_jenis_prw"), r.getString("jml_order")
+                    });
+                }
+            }
+        }
+
+        ApiOrthanc apiOrthanc = new ApiOrthanc();
+        for (String[] a : antrian) {
+            try {
+                prosesKirimRadiologi(apiOrthanc, a[0], a[1], a[2], a[3], a[4], Integer.parseInt(a[5]));
+            } catch (org.springframework.web.client.HttpStatusCodeException ex) {
+                catatDicom("Order " + a[1] + " HTTP Error: " + ex.getStatusCode() + " " + ex.getResponseBodyAsString());
+            } catch (Exception e) {
+                catatDicom("Order " + a[1] + " : " + e);
+            }
+        }
+    }
+
+    private void prosesKirimRadiologi(ApiOrthanc apiOrthanc, String noRM, String accessionNumber,
+            String tglPermintaan, String idServiceRequest, String kdJenisPrw, int jmlOrder) throws Exception {
+        String base = koneksiDB.URLORTHANC() + ":" + koneksiDB.PORTORTHANC();
+        HttpHeaders h = new HttpHeaders();
+        h.setContentType(MediaType.APPLICATION_JSON);
+        h.add("Authorization", "Basic " + apiOrthanc.Auth());
+
+        // 0. Sudah ada di SatuSehat? Simpan dan perbarui label, tidak perlu kirim ulang
+        String idImaging = cariImagingStudy(accessionNumber);
+        if (!idImaging.isEmpty()) {
+            if (simpanImaging(accessionNumber, kdJenisPrw, idServiceRequest, idImaging)) {
+                for (JsonNode s : cariStudy(apiOrthanc, base, h, noRM, "AccessionNumber", accessionNumber)) {
+                    String id = s.path("ID").asText();
+                    label(apiOrthanc, base, h, id, "SatuSehat-Pending", HttpMethod.DELETE);
+                    label(apiOrthanc, base, h, id, "SatuSehat-Terkirim", HttpMethod.PUT);
+                }
+            }
+            return;
+        }
+
+        // 1. Cari study: utamakan AccessionNumber yang sudah cocok
+        String studyID;
+        JsonNode hasil = cariStudy(apiOrthanc, base, h, noRM, "AccessionNumber", accessionNumber);
+        if (hasil.size() > 0) {
+            studyID = hasil.get(0).path("ID").asText();
+        } else {
+            // Belum ada: hanya boleh isi otomatis kalau pasangannya pasti
+            hasil = cariStudy(apiOrthanc, base, h, noRM, "StudyDate", tglPermintaan.substring(0, 10).replace("-", ""));
+            java.util.List<String> kosong = new java.util.ArrayList<>();
+            for (JsonNode s : hasil) {
+                if (s.path("MainDicomTags").path("AccessionNumber").asText().trim().isEmpty()) {
+                    kosong.add(s.path("ID").asText());
+                }
+            }
+            if (kosong.size() != 1 || jmlOrder > 1) {
+                catatDicom("Order " + accessionNumber + " dilewati, study kosong: " + kosong.size()
+                        + ", order hari itu: " + jmlOrder + " (cek manual)");
+                return;
+            }
+            String jsonModify = "{\"Replace\":{\"AccessionNumber\":\"" + accessionNumber
+                    + "\"},\"Force\":true,\"Synchronous\":true,\"KeepSource\":false}";
+            String res = apiOrthanc.getRest().exchange(base + "/studies/" + kosong.get(0) + "/modify",
+                    HttpMethod.POST, new HttpEntity(jsonModify, h), String.class).getBody();
+            studyID = mapperDicom.readTree(res).path("ID").asText();
+            if (studyID.isEmpty()) {
+                catatDicom("Order " + accessionNumber + " : ID study baru kosong setelah modify");
+                return;
+            }
+        }
+
+        // 2. Kirim ke DCMROUTER
+        String res = apiOrthanc.getRest().exchange(base + "/modalities/DCMROUTER/store", HttpMethod.POST,
+                new HttpEntity("{\"Resources\":[\"" + studyID + "\"],\"Synchronous\":true}", h), String.class).getBody();
+        String status = mapperDicom.readTree(res).path("State").asText();
+        if (!status.isEmpty() && !status.equals("Success")) {
+            catatDicom("Order " + accessionNumber + " : job gagal " + status);
+            return;
+        }
+
+        // 3. Polling ImagingStudy
+        for (int coba = 1; coba <= 3 && idImaging.isEmpty(); coba++) {
+            Thread.sleep(5000);
+            idImaging = cariImagingStudy(accessionNumber);
+        }
+
+        // 4. Simpan dan beri label
+        if (idImaging.isEmpty()) {
+            label(apiOrthanc, base, h, studyID, "SatuSehat-Pending", HttpMethod.PUT);
+        } else if (simpanImaging(accessionNumber, kdJenisPrw, idServiceRequest, idImaging)) {
+            label(apiOrthanc, base, h, studyID, "SatuSehat-Pending", HttpMethod.DELETE);
+            label(apiOrthanc, base, h, studyID, "SatuSehat-Terkirim", HttpMethod.PUT);
+        }
+    }
+
+    private JsonNode cariStudy(ApiOrthanc apiOrthanc, String base, HttpHeaders h,
+            String noRM, String tag, String nilai) throws Exception {
+        ObjectNode body = mapperDicom.createObjectNode();
+        body.put("Level", "Study");
+        body.put("Expand", true);
+        ObjectNode query = body.putObject("Query");
+        query.put("PatientID", noRM);
+        query.put(tag, nilai);
+        String res = apiOrthanc.getRest().exchange(base + "/tools/find", HttpMethod.POST,
+                new HttpEntity(body.toString(), h), String.class).getBody();
+        return mapperDicom.readTree(res);
+    }
+
+    private String cariImagingStudy(String accessionNumber) {
+        String id = "";
+        try {
+            HttpHeaders h = new HttpHeaders();
+            h.setContentType(MediaType.APPLICATION_JSON);
+            h.add("Authorization", "Bearer " + api.TokenSatuSehat());
+            String res = api.getRest().exchange(link + "/ImagingStudy?identifier=" + accessionNumber,
+                    HttpMethod.GET, new HttpEntity(h), String.class).getBody();
+            for (JsonNode entry : mapperDicom.readTree(res).path("entry")) {
+                JsonNode r = entry.path("resource");
+                if (r.path("resourceType").asText().equals("ImagingStudy")
+                        && (id.isEmpty() || !r.path("description").asText().isEmpty())) {
+                    id = r.path("id").asText();
+                }
+            }
+        } catch (Exception e) {
+            catatDicom("Gagal query ImagingStudy " + accessionNumber + " : " + e.getMessage());
+        }
+        return id;
+    }
+
+    private boolean simpanImaging(String noorder, String kdJenisPrw, String idServiceRequest, String idImaging) {
+        boolean ok = Sequel.menyimpantf2("satu_sehat_imagingstudy_radiologi", "?,?,?,?", "No.Order", 4,
+                new String[]{noorder, kdJenisPrw, idServiceRequest, idImaging});
+        catatDicom("Order " + noorder + " simpan ImagingStudy " + idImaging + " : " + ok);
+        return ok;
+    }
+
+    private void label(ApiOrthanc apiOrthanc, String base, HttpHeaders h, String studyID, String nama, HttpMethod method) {
+        if (method == HttpMethod.DELETE && !adaLabel(apiOrthanc, base, h, studyID, nama)) {
+            return; // label tidak ada, lewati
+        }
+        try {
+            apiOrthanc.getRest().exchange(base + "/studies/" + studyID + "/labels/" + nama,
+                    method, new HttpEntity(h), String.class);
+            catatDicom("Label " + nama + (method == HttpMethod.PUT ? " dipasang" : " dihapus") + " : " + studyID);
+        } catch (Exception e) {
+            catatDicom("Label " + nama + " : " + e.getMessage());
+        }
+    }
+    
+    private boolean adaLabel(ApiOrthanc apiOrthanc, String base, HttpHeaders h, String studyID, String nama) {
+    try {
+        String res = apiOrthanc.getRest().exchange(base + "/studies/" + studyID + "/labels",
+                HttpMethod.GET, new HttpEntity(h), String.class).getBody();
+        for (JsonNode l : mapperDicom.readTree(res)) {
+            if (l.asText().equals(nama)) {
+                return true;
+            }
+        }
+    } catch (Exception e) {
+        catatDicom("Cek label " + nama + " : " + e.getMessage());
+    }
+    return false;
+}
+
+    private void catatDicom(String pesan) {
+        System.out.println(pesan);
+        java.awt.EventQueue.invokeLater(() -> TeksArea.append(pesan + "\n"));
     }
 }
