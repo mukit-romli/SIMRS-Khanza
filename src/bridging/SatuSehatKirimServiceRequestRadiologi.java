@@ -201,6 +201,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
         BtnUpdate = new widget.Button();
         BtnPrint = new widget.Button();
         BtnKeluar = new widget.Button();
+        BtnKirimRad = new widget.Button();
         panelGlass9 = new widget.panelisi();
         jLabel15 = new widget.Label();
         DTPCari1 = new widget.Tanggal();
@@ -368,6 +369,24 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
         });
         panelGlass8.add(BtnKeluar);
 
+        BtnKirimRad.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/kanan.png"))); // NOI18N
+        BtnKirimRad.setMnemonic('K');
+        BtnKirimRad.setText("Kirim Radiologi");
+        BtnKirimRad.setToolTipText("Alt+K");
+        BtnKirimRad.setName("BtnKirimRad"); // NOI18N
+        BtnKirimRad.setPreferredSize(new java.awt.Dimension(150, 30));
+        BtnKirimRad.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnKirimRadActionPerformed(evt);
+            }
+        });
+        BtnKirimRad.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnKirimRadKeyPressed(evt);
+            }
+        });
+        panelGlass8.add(BtnKirimRad);
+
         jPanel3.add(panelGlass8, java.awt.BorderLayout.CENTER);
 
         panelGlass9.setName("panelGlass9"); // NOI18N
@@ -382,7 +401,6 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
         DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-02-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari1);
 
@@ -395,7 +413,6 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
         DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-02-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(95, 23));
         panelGlass9.add(DTPCari2);
 
@@ -841,6 +858,22 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
         } 
     }//GEN-LAST:event_formWindowOpened
 
+    private void BtnKirimRadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnKirimRadActionPerformed
+
+        SatuSehatKirimImageStudyRadiologi aplikasi=new SatuSehatKirimImageStudyRadiologi(null,false);
+
+        aplikasi.setSize(internalFrame1.getWidth(), internalFrame1.getHeight());
+        aplikasi.setLocationRelativeTo(internalFrame1);
+        aplikasi.setVisible(true);
+        aplikasi.isCek();
+        this.setCursor(Cursor.getDefaultCursor());
+        this.dispose();
+    }//GEN-LAST:event_BtnKirimRadActionPerformed
+
+    private void BtnKirimRadKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnKirimRadKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnKirimRadKeyPressed
+
     /**
     * @param args the command line arguments
     */
@@ -862,6 +895,7 @@ public final class SatuSehatKirimServiceRequestRadiologi extends javax.swing.JDi
     private widget.Button BtnCari;
     private widget.Button BtnKeluar;
     private widget.Button BtnKirim;
+    private widget.Button BtnKirimRad;
     private widget.Button BtnPrint;
     private widget.Button BtnUpdate;
     private widget.Tanggal DTPCari1;

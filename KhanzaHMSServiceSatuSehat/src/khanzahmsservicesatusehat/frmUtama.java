@@ -210,9 +210,10 @@ public class frmUtama extends javax.swing.JFrame {
                     Tanggal2.setText(tanggalFormat.format(date)); 
                 }
                 
-                if(detik.equals("01")&&(nilai_menit%4==0)){
+                if(detik.equals("01")&&(nilai_menit%1==0)){
                     encounter2();
                     servicerequestradiologi();
+                   // kirimdicomrouter();
                 }
                 
                 if((nilai_jam%4==0)&&(detik.equals("01")&&menit.equals("01"))){
