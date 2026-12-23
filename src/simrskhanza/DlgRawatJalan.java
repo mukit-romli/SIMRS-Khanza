@@ -10036,7 +10036,7 @@ private void BtnEditKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }else{
             this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
             if (riwayat == null || !riwayat.isDisplayable()) {
-                riwayat=new RMRiwayatPerawatan(null,false);
+                riwayat=new RMRiwayatPerawatan(null,true);
                 riwayat.setDefaultCloseOperation(WindowConstants.DISPOSE_ON_CLOSE);
                 riwayat.addWindowListener(new WindowAdapter() {
                     @Override

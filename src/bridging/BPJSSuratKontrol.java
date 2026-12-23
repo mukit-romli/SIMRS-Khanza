@@ -580,11 +580,6 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
                 BtnSinkronActionPerformed(evt);
             }
         });
-        BtnSinkron.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                BtnSinkronKeyPressed(evt);
-            }
-        });
         panelGlass10.add(BtnSinkron);
 
         jLabel7.setText("Record :");
@@ -614,7 +609,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         R1.setPreferredSize(new java.awt.Dimension(115, 23));
         panelCari.add(R1);
 
-        DTPTanggalSurat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-12-2026" }));
+        DTPTanggalSurat1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPTanggalSurat1.setDisplayFormat("dd-MM-yyyy");
         DTPTanggalSurat1.setName("DTPTanggalSurat1"); // NOI18N
         DTPTanggalSurat1.setPreferredSize(new java.awt.Dimension(95, 23));
@@ -636,7 +631,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel22.setPreferredSize(new java.awt.Dimension(25, 23));
         panelCari.add(jLabel22);
 
-        DTPTanggalSurat2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-12-2026" }));
+        DTPTanggalSurat2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPTanggalSurat2.setDisplayFormat("dd-MM-yyyy");
         DTPTanggalSurat2.setName("DTPTanggalSurat2"); // NOI18N
         DTPTanggalSurat2.setPreferredSize(new java.awt.Dimension(95, 23));
@@ -661,7 +656,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         R2.setPreferredSize(new java.awt.Dimension(120, 23));
         panelCari.add(R2);
 
-        DTPTanggalKontrol1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-12-2026" }));
+        DTPTanggalKontrol1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPTanggalKontrol1.setDisplayFormat("dd-MM-yyyy");
         DTPTanggalKontrol1.setName("DTPTanggalKontrol1"); // NOI18N
         DTPTanggalKontrol1.setPreferredSize(new java.awt.Dimension(95, 23));
@@ -683,7 +678,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel25.setPreferredSize(new java.awt.Dimension(25, 23));
         panelCari.add(jLabel25);
 
-        DTPTanggalKontrol2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-12-2026" }));
+        DTPTanggalKontrol2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         DTPTanggalKontrol2.setDisplayFormat("dd-MM-yyyy");
         DTPTanggalKontrol2.setName("DTPTanggalKontrol2"); // NOI18N
         DTPTanggalKontrol2.setPreferredSize(new java.awt.Dimension(95, 23));
@@ -761,7 +756,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         NoSEP.setBounds(286, 10, 150, 23);
 
         TanggalSurat.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-12-2026" }));
+        TanggalSurat.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026" }));
         TanggalSurat.setDisplayFormat("dd-MM-yyyy");
         TanggalSurat.setName("TanggalSurat"); // NOI18N
         TanggalSurat.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -840,7 +835,7 @@ public class BPJSSuratKontrol extends javax.swing.JDialog {
         jLabel14.setBounds(491, 70, 100, 23);
 
         TanggalKontrol.setForeground(new java.awt.Color(50, 70, 50));
-        TanggalKontrol.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "02-12-2026 16:37:00" }));
+        TanggalKontrol.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "15-12-2026 10:25:44" }));
         TanggalKontrol.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         TanggalKontrol.setName("TanggalKontrol"); // NOI18N
         TanggalKontrol.addKeyListener(new java.awt.event.KeyAdapter() {
@@ -1332,208 +1327,270 @@ private void ChkInputActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRS
 
     private void BtnSinkronActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnSinkronActionPerformed
         String tglAwal = "", tglAkhir = "", filterApi = "", fieldDb = "";
-        
-        // =========================================================
-        // 1. TENTUKAN FILTER BERDASARKAN RADIO BUTTON (R1 / R2)
-        // =========================================================
-        if (R1.isSelected()) {
-            tglAwal = Valid.SetTgl(DTPTanggalSurat1.getSelectedItem() + "");
-            tglAkhir = Valid.SetTgl(DTPTanggalSurat2.getSelectedItem() + "");
-            filterApi = "1"; // Filter Tanggal Terbit Surat di BPJS
-            fieldDb = "tgl_surat"; // Filter Tanggal Surat di Database SIMRS
-        } else {
-            tglAwal = Valid.SetTgl(DTPTanggalKontrol1.getSelectedItem() + "");
-            tglAkhir = Valid.SetTgl(DTPTanggalKontrol2.getSelectedItem() + "");
-            filterApi = "2"; // Filter Tanggal Rencana Kontrol di BPJS
-            fieldDb = "tgl_rencana"; // Filter Tanggal Rencana di Database SIMRS
+
+    // 1. Filter tanggal tetap sesuai radio button
+    if (R1.isSelected()) {
+        tglAwal = Valid.SetTgl(DTPTanggalSurat1.getSelectedItem() + "");
+        tglAkhir = Valid.SetTgl(DTPTanggalSurat2.getSelectedItem() + "");
+        filterApi = "1"; // Filter Tanggal Terbit Surat di BPJS
+        fieldDb = "tgl_surat"; // Filter Tanggal Surat di Database SIMRS
+    } else {
+        tglAwal = Valid.SetTgl(DTPTanggalKontrol1.getSelectedItem() + "");
+        tglAkhir = Valid.SetTgl(DTPTanggalKontrol2.getSelectedItem() + "");
+        filterApi = "2"; // Filter Tanggal Rencana Kontrol di BPJS
+        fieldDb = "tgl_rencana"; // Filter Tanggal Rencana di Database SIMRS
+    }
+
+    this.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.WAIT_CURSOR));
+
+    try {
+        // 2. Header API BPJS
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+        headers.add("X-Cons-ID", koneksiDB.CONSIDAPIBPJS());
+        String utc = String.valueOf(api.GetUTCdatetimeAsString());
+        headers.add("X-Timestamp", utc);
+        headers.add("X-Signature", api.getHmac(utc));
+        headers.add("user_key", koneksiDB.USERKEYAPIBPJS());
+
+        // 3. Tarik data dari BPJS (filter tanggal tetap dipakai di sini)
+        String URL = koneksiDB.URLAPIBPJS() + "/RencanaKontrol/ListRencanaKontrol/tglAwal/"
+              + tglAwal + "/tglAkhir/" + tglAkhir + "/filter/" + filterApi;
+
+        HttpEntity requestEntity = new HttpEntity<>(headers);
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode root = mapper.readTree(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, String.class).getBody());
+        JsonNode nameNode = root.path("metaData");
+
+        if (!"200".equals(nameNode.path("code").asText())) {
+            JOptionPane.showMessageDialog(null, nameNode.path("message").asText());
+            return;
         }
 
-        this.setCursor(java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.WAIT_CURSOR));
-        
-        try {
-            // 2. Siapkan Header API BPJS
-            HttpHeaders headers = new HttpHeaders();
-            headers.setContentType(MediaType.APPLICATION_JSON);
-            headers.add("X-Cons-ID", koneksiDB.CONSIDAPIBPJS());
-            String utc = String.valueOf(api.GetUTCdatetimeAsString());
-            headers.add("X-Timestamp", utc);
-            headers.add("X-Signature", api.getHmac(utc));
-            headers.add("user_key", koneksiDB.USERKEYAPIBPJS());
+        JsonNode response = mapper.readTree(api.Decrypt(root.path("response").asText(), utc));
+        if (!response.path("list").isArray()) {
+            JOptionPane.showMessageDialog(null, "Response BPJS tidak berisi list.");
+            return;
+        }
 
-            // 3. Cek database SIMRS (Cari no_surat yang sudah ada)
-            java.util.Set<String> sudahAda = new java.util.HashSet<>();
+        // 4. Kumpulkan no_surat dari BPJS (hanya Surat Kontrol)
+        java.util.Set<String> noSuratBpjs = new java.util.HashSet<>();
+        for (JsonNode list : response.path("list")) {
+            String noSurat = list.path("noSuratKontrol").asText();
+            String jnsKontrol = list.path("namaJnsKontrol").asText();
+            if (noSurat == null || noSurat.trim().isEmpty() ||
+                noSurat.equalsIgnoreCase("null") || noSurat.trim().equals("-")) continue;
+            if (jnsKontrol == null || !jnsKontrol.toLowerCase().contains("kontrol")) continue;
+            noSuratBpjs.add(noSurat);
+        }
+
+        // 5. Query SIMRS berdasarkan no_surat yang ada di BPJS
+        //    (BUKAN berdasarkan filter tanggal, agar perubahan tanggal tetap terdeteksi)
+        java.util.Map<String, String[]> dataSimrs = new java.util.HashMap<>();
+        if (!noSuratBpjs.isEmpty()) {
+            StringBuilder inClause = new StringBuilder();
+            for (int i = 0; i < noSuratBpjs.size(); i++) {
+                if (i > 0) inClause.append(",");
+                inClause.append("?");
+            }
             PreparedStatement psCek = koneksi.prepareStatement(
-                "select no_surat from bridging_surat_kontrol_bpjs where " + fieldDb + " between ? and ?");
-            psCek.setString(1, tglAwal);
-            psCek.setString(2, tglAkhir);
+                "select no_surat, tgl_surat, tgl_rencana, kd_dokter_bpjs, nm_dokter_bpjs, " +
+                "kd_poli_bpjs, nm_poli_bpjs " +
+                "from bridging_surat_kontrol_bpjs where no_surat in (" + inClause + ")");
+            int idx = 1;
+            for (String ns : noSuratBpjs) psCek.setString(idx++, ns);
             ResultSet rsCek = psCek.executeQuery();
-            while (rsCek.next()) sudahAda.add(rsCek.getString("no_surat"));
+            while (rsCek.next()) {
+                dataSimrs.put(rsCek.getString("no_surat"), new String[]{
+                    rsCek.getString("tgl_surat"),
+                    rsCek.getString("tgl_rencana"),
+                    rsCek.getString("kd_dokter_bpjs"),
+                    rsCek.getString("nm_dokter_bpjs"),
+                    rsCek.getString("kd_poli_bpjs"),
+                    rsCek.getString("nm_poli_bpjs")
+                });
+            }
             rsCek.close(); psCek.close();
-
-            int totalSimrs = sudahAda.size(); // Hitung total data di SIMRS
-
-            // 4. Tarik data dari BPJS
-            String URL = koneksiDB.URLAPIBPJS() + "/RencanaKontrol/ListRencanaKontrol/tglAwal/"
-                  + tglAwal + "/tglAkhir/" + tglAkhir + "/filter/" + filterApi;
-
-            HttpEntity requestEntity = new HttpEntity<>(headers);
-            ObjectMapper mapper = new ObjectMapper();
-            JsonNode root = mapper.readTree(api.getRest().exchange(URL, HttpMethod.GET, requestEntity, String.class).getBody());
-            JsonNode nameNode = root.path("metaData");
-
-            if (!"200".equals(nameNode.path("code").asText())) {
-                JOptionPane.showMessageDialog(null, nameNode.path("message").asText());
-                return;
-            }
-
-            JsonNode response = mapper.readTree(api.Decrypt(root.path("response").asText(), utc));
-            if (!response.path("list").isArray()) {
-                JOptionPane.showMessageDialog(null, "Response BPJS tidak berisi list.");
-                return;
-            }
-
-            // 5. Looping data BPJS
-            java.util.List<String[]> dataImport = new java.util.ArrayList<>();
-            int totalBpjs = 0, selisih = 0;
-
-            for (JsonNode list : response.path("list")) {
-                String noSurat = list.path("noSuratKontrol").asText();
-                String jnsKontrol = list.path("namaJnsKontrol").asText();
-
-                if (noSurat == null || noSurat.trim().isEmpty() || 
-                    noSurat.equalsIgnoreCase("null") || noSurat.trim().equals("-")) {
-                    continue; // Langsung lewati data ini
-                }
-                // Filter hanya Surat Kontrol (buang SPRI/Inap)
-                if (jnsKontrol == null || !jnsKontrol.toLowerCase().contains("kontrol")) continue;
-                
-                totalBpjs++;
-
-                // Jika belum ada di SIMRS, masukkan ke daftar import
-                if (!sudahAda.contains(noSurat)) {
-                    dataImport.add(new String[]{
-                        list.path("noSepAsalKontrol").asText(), // 0. no_sep
-                        list.path("tglTerbitKontrol").asText(), // 1. tgl_surat
-                        noSurat,                                // 2. no_surat
-                        list.path("tglRencanaKontrol").asText(),// 3. tgl_rencana
-                        list.path("kodeDokter").asText(),       // 4. kd_dokter
-                        list.path("namaDokter").asText(),       // 5. nm_dokter
-                        list.path("kodePoliTujuan").asText(),   // 6. kd_poli
-                        list.path("namaPoliTujuan").asText()    // 7. nm_poli
-                    });
-                    selisih++;
-                }
-            }
-
-            // 6. Tampilkan Dialog Konfirmasi Sederhana (Hanya Teks)
-            if (selisih == 0) {
-                JOptionPane.showMessageDialog(null, 
-                    "Data sudah sinkron pada rentang tanggal ini.\n\n" +
-                    "Total Surat Kontrol BPJS   : " + totalBpjs + "\n" +
-                    "Total Surat Kontrol SIMRS : " + totalSimrs);
-            } else {
-                int pilihan = JOptionPane.showConfirmDialog(null,
-                    "Hasil pengecekan rentang " + tglAwal + " s.d " + tglAkhir + ":\n\n" +
-                    "Total Surat Kontrol BPJS   : " + totalBpjs + "\n" +
-                    "Total Surat Kontrol SIMRS : " + totalSimrs + "\n" +
-                    "Belum Sinkron                      : " + selisih + "\n\n" +
-                    "Apakah Anda ingin menyinkronkan data selisih ini ke SIMRS?",
-                    "Konfirmasi Sinkronisasi",
-                    JOptionPane.YES_NO_OPTION,
-                    JOptionPane.QUESTION_MESSAGE);
-
-                // 7. Jika Klik YES, Proses Import & Highlight
-                if (pilihan == JOptionPane.YES_OPTION) {
-                    int sukses = 0, gagal = 0;
-                    
-                    for (String[] row : dataImport) {
-                        String noSep   = row[0];
-                        String tglSurat = row[1];
-                        String noSurat  = row[2];
-                        String tglRencana = row[3];
-                        String kdDokter = row[4];
-                        String nmDokter = row[5];
-                        String kdPoliBpjsJson = row[6]; // Ini kode dari JSON BPJS
-                        String nmPoliJson = row[7];     // Ini nama dari JSON BPJS
-
-                        // Cek FK (Pastikan No. SEP ada di tabel bridging_sep)
-                        String cekSep = Sequel.cariIsi("select no_sep from bridging_sep where no_sep=?", noSep);
-                        
-                        if (cekSep != null && !cekSep.isEmpty()) {
-                            
-                            // =======================================================
-                            // CARI DATA POLI DI TABEL MAPPING SIMRS
-                            // =======================================================
-                            String kdPoliFinal = kdPoliBpjsJson;
-                            String nmPoliFinal = nmPoliJson;
-
-                            // Jika JSON BPJS mengirim kode poli, cari namanya di tabel maping_poli_bpjs
-                            if (!kdPoliBpjsJson.isEmpty()) {
-                                String nmPoliMapping = Sequel.cariIsi("select nm_poli_bpjs from maping_poli_bpjs where kd_poli_bpjs=?", kdPoliBpjsJson);
-                                if (nmPoliMapping != null && !nmPoliMapping.isEmpty()) {
-                                    nmPoliFinal = nmPoliMapping; // Gunakan nama standar dari SIMRS
-                                }
-                            } 
-                            // Jika JSON BPJS kosong, tapi kita punya nama poli (misal "BEDAH"), cari kodenya
-                            else if (!nmPoliJson.isEmpty()) {
-                                String kdPoliMapping = Sequel.cariIsi("select kd_poli_bpjs from maping_poli_bpjs where nm_poli_bpjs=?", nmPoliJson);
-                                if (kdPoliMapping != null && !kdPoliMapping.isEmpty()) {
-                                    kdPoliFinal = kdPoliMapping;
-                                    nmPoliFinal = nmPoliJson;
-                                }
-                            }
-                            // =======================================================
-
-                            boolean ok = Sequel.menyimpantf(
-                                "bridging_surat_kontrol_bpjs", "?,?,?,?,?,?,?,?", "No.Surat", 8,
-                                new String[]{ 
-                                    noSep, 
-                                    tglSurat, 
-                                    noSurat, 
-                                    tglRencana, 
-                                    kdDokter, 
-                                    nmDokter, 
-                                    kdPoliFinal, // Gunakan kode yang sudah dicari
-                                    nmPoliJson  // Gunakan nama yang sudah dicari
-                                }
-                            );
-                            if (ok) sukses++; else gagal++;
-                        } else {
-                            gagal++; // Gagal karena SEP belum bridging
-                        }
-                    }
-                    
-                    JOptionPane.showMessageDialog(null, "Sinkronisasi Selesai");
-                    
-                    java.util.Set<String> setNoSuratBaru = new java.util.HashSet<>();
-                    for (String[] row : dataImport) {
-                        setNoSuratBaru.add(row[2]); // Kumpulkan no_surat yang baru diimport
-                    }
-                    WarnaTableModif.setHighlightNoSurat(setNoSuratBaru); // Set ke WarnaTable
-                    tampil(); // Panggil method tampil() untuk memuat semua data dari database ke tabel
-                    
-                    for (int i = 0; i < tbObat.getRowCount(); i++) {
-                        String noSuratDiTabel = tbObat.getValueAt(i, 9).toString();
-                        if (setNoSuratBaru.contains(noSuratDiTabel)) {
-                            tbObat.scrollRectToVisible(tbObat.getCellRect(i, 0, true));
-                            break;
-                        }
-                    }
-                }
-            }
-
-        } catch (Exception ex) {
-            System.out.println("Error Sinkron: " + ex);
-            JOptionPane.showMessageDialog(null, "Gagal Sinkron: " + ex.getMessage());
-        } finally {
-            this.setCursor(java.awt.Cursor.getDefaultCursor());
         }
+        int totalSimrs = dataSimrs.size();
+
+        // 6. Looping data BPJS — deteksi BARU / BERUBAH
+        java.util.List<String[]> dataInsert = new java.util.ArrayList<>();
+        java.util.List<String[]> dataUpdate = new java.util.ArrayList<>();
+        int totalBpjs = 0, jumlahBaru = 0, jumlahBerubah = 0;
+
+        for (JsonNode list : response.path("list")) {
+            String noSurat    = list.path("noSuratKontrol").asText();
+            String jnsKontrol = list.path("namaJnsKontrol").asText();
+            if (noSurat == null || noSurat.trim().isEmpty() ||
+                noSurat.equalsIgnoreCase("null") || noSurat.trim().equals("-")) continue;
+            if (jnsKontrol == null || !jnsKontrol.toLowerCase().contains("kontrol")) continue;
+
+            totalBpjs++;
+
+            String noSep      = list.path("noSepAsalKontrol").asText();
+            String tglSurat   = list.path("tglTerbitKontrol").asText();
+            String tglRencana = list.path("tglRencanaKontrol").asText();
+            String kdDokter   = list.path("kodeDokter").asText();
+            String nmDokter   = list.path("namaDokter").asText();
+            String kdPoliJson = list.path("kodePoliTujuan").asText();
+            String nmPoliJson = list.path("namaPoliTujuan").asText();
+
+            // Mapping poli
+            String kdPoliFinal = kdPoliJson;
+            String nmPoliFinal = nmPoliJson;
+            if (!kdPoliJson.isEmpty()) {
+                String nmMap = Sequel.cariIsi(
+                    "select nm_poli_bpjs from maping_poli_bpjs where kd_poli_bpjs=?", kdPoliJson);
+                if (nmMap != null && !nmMap.isEmpty()) nmPoliFinal = nmMap;
+            } else if (!nmPoliJson.isEmpty()) {
+                String kdMap = Sequel.cariIsi(
+                    "select kd_poli_bpjs from maping_poli_bpjs where nm_poli_bpjs=?", nmPoliJson);
+                if (kdMap != null && !kdMap.isEmpty()) kdPoliFinal = kdMap;
+            }
+
+            String[] row = new String[]{
+                noSep, tglSurat, noSurat, tglRencana,
+                kdDokter, nmDokter, kdPoliFinal, nmPoliFinal
+            };
+
+            if (!dataSimrs.containsKey(noSurat)) {
+                dataInsert.add(row);
+                jumlahBaru++;
+            } else {
+                String[] simrs = dataSimrs.get(noSurat);
+                boolean berubah =
+                    !eq(simrs[0], tglSurat)   ||
+                    !eq(simrs[1], tglRencana) ||   // ← deteksi perubahan tanggal
+                    !eq(simrs[2], kdDokter)   ||
+                    !eq(simrs[3], nmDokter)   ||
+                    !eq(simrs[4], kdPoliFinal)||
+                    !eq(simrs[5], nmPoliFinal);
+
+                if (berubah) {
+                    dataUpdate.add(row);
+                    jumlahBerubah++;
+                }
+            }
+        }
+
+        // 7. Dialog konfirmasi
+        int totalSelisih = jumlahBaru + jumlahBerubah;
+
+        if (totalSelisih == 0) {
+            JOptionPane.showMessageDialog(null,
+                "Data sudah sinkron pada rentang tanggal ini.\n\n" +
+                "Total Surat Kontrol BPJS   : " + totalBpjs + "\n" +
+                "Total Surat Kontrol SIMRS : " + totalSimrs);
+        } else {
+            int pilihan = JOptionPane.showConfirmDialog(null,
+                "Hasil pengecekan rentang " + tglAwal + " s.d " + tglAkhir + ":\n\n" +
+                "Total Surat Kontrol BPJS   : " + totalBpjs + "\n" +
+                "Total Surat Kontrol SIMRS : " + totalSimrs + "\n" +
+                "Belum Ada (Baru)           : " + jumlahBaru + "\n" +
+                "Berubah (Update)           : " + jumlahBerubah + "\n\n" +
+                "Apakah Anda ingin menyinkronkan data selisih ini ke SIMRS?",
+                "Konfirmasi Sinkronisasi",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE);
+
+            if (pilihan == JOptionPane.YES_OPTION) {
+                int suksesInsert = 0, gagalInsert = 0;
+                int suksesUpdate = 0, gagalUpdate = 0;
+
+                // INSERT
+                for (String[] row : dataInsert) {
+                    String noSep      = row[0];
+                    String tglSurat   = row[1];
+                    String noSurat    = row[2];
+                    String tglRencana = row[3];
+                    String kdDokter   = row[4];
+                    String nmDokter   = row[5];
+                    String kdPoliFinal= row[6];
+                    String nmPoliFinal= row[7];
+
+                    String cekSep = Sequel.cariIsi("select no_sep from bridging_sep where no_sep=?", noSep);
+                    if (cekSep == null || cekSep.isEmpty()) { gagalInsert++; continue; }
+
+                    boolean ok = Sequel.menyimpantf(
+                        "bridging_surat_kontrol_bpjs", "?,?,?,?,?,?,?,?", "No.Surat", 8,
+                        new String[]{
+                            noSep, tglSurat, noSurat, tglRencana,
+                            kdDokter, nmDokter, kdPoliFinal, nmPoliFinal
+                        }
+                    );
+                    if (ok) suksesInsert++; else gagalInsert++;
+                }
+
+                // UPDATE
+                for (String[] row : dataUpdate) {
+                    String noSep      = row[0];
+                    String tglSurat   = row[1];
+                    String noSurat    = row[2];
+                    String tglRencana = row[3];
+                    String kdDokter   = row[4];
+                    String nmDokter   = row[5];
+                    String kdPoliFinal= row[6];
+                    String nmPoliFinal= row[7];
+
+                    try {
+                        PreparedStatement psUpd = koneksi.prepareStatement(
+                            "update bridging_surat_kontrol_bpjs set " +
+                            "no_sep=?, tgl_surat=?, tgl_rencana=?, " +
+                            "kd_dokter_bpjs=?, nm_dokter_bpjs=?, kd_poli_bpjs=?, nm_poli_bpjs=? " +
+                            "where no_surat=?");
+                        psUpd.setString(1, noSep);
+                        psUpd.setString(2, tglSurat);
+                        psUpd.setString(3, tglRencana);
+                        psUpd.setString(4, kdDokter);
+                        psUpd.setString(5, nmDokter);
+                        psUpd.setString(6, kdPoliFinal);
+                        psUpd.setString(7, nmPoliFinal);
+                        psUpd.setString(8, noSurat);
+                        int r = psUpd.executeUpdate();
+                        psUpd.close();
+                        if (r > 0) suksesUpdate++; else gagalUpdate++;
+                    } catch (Exception e) {
+                        System.out.println("Gagal update no_surat " + noSurat + ": " + e);
+                        gagalUpdate++;
+                    }
+                }
+
+                JOptionPane.showMessageDialog(null,
+                    "Sinkronisasi Selesai\n\n" +
+                    "INSERT sukses : " + suksesInsert + ", gagal : " + gagalInsert + "\n" +
+                    "UPDATE sukses : " + suksesUpdate + ", gagal : " + gagalUpdate);
+
+                java.util.Set<String> setNoSuratHighlight = new java.util.HashSet<>();
+                for (String[] row : dataInsert) setNoSuratHighlight.add(row[2]);
+                for (String[] row : dataUpdate) setNoSuratHighlight.add(row[2]);
+
+                WarnaTableModif.setHighlightNoSurat(setNoSuratHighlight);
+                tampil();
+
+                for (int i = 0; i < tbObat.getRowCount(); i++) {
+                    String noSuratDiTabel = tbObat.getValueAt(i, 9).toString();
+                    if (setNoSuratHighlight.contains(noSuratDiTabel)) {
+                        tbObat.scrollRectToVisible(tbObat.getCellRect(i, 0, true));
+                        break;
+                    }
+                }
+            }
+        }
+
+    } catch (Exception ex) {
+        System.out.println("Error Sinkron: " + ex);
+        JOptionPane.showMessageDialog(null, "Gagal Sinkron: " + ex.getMessage());
+    } finally {
+        this.setCursor(java.awt.Cursor.getDefaultCursor());
+    }
     }//GEN-LAST:event_BtnSinkronActionPerformed
-
-    private void BtnSinkronKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnSinkronKeyPressed
-
-    }//GEN-LAST:event_BtnSinkronKeyPressed
-
+ private boolean eq(String a, String b) {
+    if (a == null && b == null) return true;
+    if (a == null) return false;
+    return a.equals(b);
+}
+    
     private void CreatePDF(String FileName) {
     if(tbObat.getSelectedRow() != -1){
         this.setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR)); 

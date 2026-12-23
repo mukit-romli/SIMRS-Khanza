@@ -7895,18 +7895,18 @@ private void MnDataRalanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-F
                         formrawatjalan.setSize(internalFrame1.getWidth()-20,internalFrame1.getHeight()-20);
                         formrawatjalan.setLocationRelativeTo(internalFrame1);
                     }
-                    if (formrawatjalan == null) return;
-                    if (!formrawatjalan.isVisible()) {
+                //  if (formrawatjalan == null) return;
+                //  if (!formrawatjalan.isVisible()) {
                         formrawatjalan.emptTeks();
                         formrawatjalan.SetPoli(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),18).toString());
                         formrawatjalan.SetPj(tbKasirRalan.getValueAt(tbKasirRalan.getSelectedRow(),17).toString());
                         formrawatjalan.setNoRm(TNoRw.getText(),DTPCari1.getDate(),DTPCari2.getDate()); 
                         formrawatjalan.isCek(); 
-                    }  
-                    if (formrawatjalan.isVisible()) {
-                        formrawatjalan.toFront();
-                        return;
-                    }    
+                //    }  
+                //  if (formrawatjalan.isVisible()) {
+                //      formrawatjalan.toFront();
+                //      return;
+                //  }
                     formrawatjalan.setVisible(true);
                 } 
             }                               

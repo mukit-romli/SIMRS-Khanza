@@ -602,7 +602,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         MnCariPeriksaLabPA = new widget.MenuItem();
         MnCariPeriksaLabMB = new widget.MenuItem();
         MnCariRadiologi = new widget.MenuItem();
-        MnBayi = new widget.Menu();
+        MnBayi = new javax.swing.JMenu();
         MnRawatJalan1 = new widget.MenuItem();
         MnRawatInap1 = new widget.MenuItem();
         MnInputObat1 = new widget.MenuItem();
@@ -679,6 +679,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         BtnCari = new widget.Button();
         jLabel4 = new widget.Label();
         DTPTgl = new widget.Tanggal();
+        BtnPanggilPasien = new widget.Button();
         panelGlass2 = new widget.panelisi();
         BtnSimpan = new widget.Button();
         BtnNota = new widget.Button();
@@ -1844,10 +1845,9 @@ public class DlgBilingRanap extends javax.swing.JDialog {
         jLabel4.setPreferredSize(new java.awt.Dimension(65, 23));
         panelGlass1.add(jLabel4);
 
-        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-03-2026 08:16:53" }));
+        DTPTgl.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "09-09-2026 10:56:31" }));
         DTPTgl.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         DTPTgl.setName("DTPTgl"); // NOI18N
-        DTPTgl.setOpaque(false);
         DTPTgl.setPreferredSize(new java.awt.Dimension(140, 23));
         DTPTgl.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
@@ -1855,6 +1855,26 @@ public class DlgBilingRanap extends javax.swing.JDialog {
             }
         });
         panelGlass1.add(DTPTgl);
+
+        BtnPanggilPasien.setBackground(new java.awt.Color(249, 249, 249));
+        BtnPanggilPasien.setIcon(new javax.swing.ImageIcon(getClass().getResource("/picture/marketing.png"))); // NOI18N
+        BtnPanggilPasien.setMnemonic('K');
+        BtnPanggilPasien.setText("Panggil Pasien");
+        BtnPanggilPasien.setToolTipText("Panggil Pasien Ke Administrasi");
+        BtnPanggilPasien.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
+        BtnPanggilPasien.setName("BtnPanggilPasien"); // NOI18N
+        BtnPanggilPasien.setPreferredSize(new java.awt.Dimension(115, 28));
+        BtnPanggilPasien.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                BtnPanggilPasienActionPerformed(evt);
+            }
+        });
+        BtnPanggilPasien.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                BtnPanggilPasienKeyPressed(evt);
+            }
+        });
+        panelGlass1.add(BtnPanggilPasien);
 
         internalFrame1.add(panelGlass1, java.awt.BorderLayout.PAGE_START);
 
@@ -1944,9 +1964,7 @@ public class DlgBilingRanap extends javax.swing.JDialog {
 
         internalFrame1.add(panelGlass2, java.awt.BorderLayout.PAGE_END);
 
-        TabRawat.setBackground(new java.awt.Color(255, 255, 255));
         TabRawat.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(241, 246, 236)));
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -4745,6 +4763,29 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
         }
     }//GEN-LAST:event_MnCariPeriksaLabMBActionPerformed
 
+    private void BtnPanggilPasienActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_BtnPanggilPasienActionPerformed
+
+        String norm = TNoRM.getText();
+        String kdLoket = "K01"; // kode kasir
+        // cek apakah pasien sudah ada di antriadmisi hari ini
+        int ada = Sequel.cariInteger("SELECT COUNT(*) FROM antriadmisi " +
+            "WHERE norm='" + norm + "' AND jenis='kasir' AND DATE(waktu)=CURDATE()");
+
+        if (ada == 0) {
+            Sequel.queryu(
+                "INSERT INTO antriadmisi(kd_loket,jenis,status,norm,waktu) VALUES(" +
+                "'" + kdLoket + "','kasir','1','" + norm + "',NOW())");
+        } else {
+            // sudah ada → panggil ulang (TIDAK INSERT)
+            Sequel.queryu("UPDATE antriadmisi SET status='1', kd_loket='" + kdLoket + "', waktu=NOW() " +
+                "WHERE norm='" + norm + "' AND jenis='kasir'");
+        }
+    }//GEN-LAST:event_BtnPanggilPasienActionPerformed
+
+    private void BtnPanggilPasienKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_BtnPanggilPasienKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_BtnPanggilPasienKeyPressed
+
 
 
     /**
@@ -4778,6 +4819,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.Button BtnKeluarPotongan;
     private widget.Button BtnKeluarUbahLama;
     private widget.Button BtnNota;
+    private widget.Button BtnPanggilPasien;
     private widget.Button BtnSeek2;
     private widget.Button BtnSimpan;
     private widget.Button BtnSimpan2;
@@ -4791,7 +4833,7 @@ private void BtnCariKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_B
     private widget.CekBox ChkPiutang;
     private widget.Tanggal DTPTgl;
     public widget.TextBox Deposit;
-    private widget.Menu MnBayi;
+    private javax.swing.JMenu MnBayi;
     private widget.MenuItem MnCariPeriksaLab;
     private widget.MenuItem MnCariPeriksaLab1;
     private widget.MenuItem MnCariPeriksaLabMB;

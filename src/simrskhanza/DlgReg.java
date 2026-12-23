@@ -391,6 +391,7 @@ public final class DlgReg extends javax.swing.JDialog {
             URUTNOREG="",status="Baru",order="reg_periksa.tgl_registrasi,reg_periksa.jam_reg desc",alamatperujuk="-",aktifjadwal="",IPPRINTERTRACER="",umur="0",sttsumur="Th",terbitsep="",
             norawatdipilih="",normdipilih="";
     private SimpleDateFormat dateformat = new SimpleDateFormat("yyyy/MM/dd");
+    private static Object loketTerakhir=null;
     private char ESC = 27;
     // ganti kertas
     private char[] FORM_FEED = {12};
@@ -770,7 +771,7 @@ public final class DlgReg extends javax.swing.JDialog {
             catatanpasien.SetCatatanPasien();
         }
         
-        ChkInput.setSelected(false);
+        ChkInput.setSelected(true);
         isForm(); 
     }
     
@@ -9899,58 +9900,68 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     }
     
     private void formWindowOpened(java.awt.event.WindowEvent evt) {//GEN-FIRST:event_formWindowOpened
-        if(cacheregistrasi.getTanggalAwal()!=null){
+        if (cacheregistrasi.getTanggalAwal() != null) {
             DTPCari1.setDate(cacheregistrasi.getTanggalAwal());
         }
-        
-        if(cacheregistrasi.getTanggalAkhir()!=null){
+
+        if (cacheregistrasi.getTanggalAkhir() != null) {
             DTPCari2.setDate(cacheregistrasi.getTanggalAkhir());
         }
-        
-        if(cacheregistrasi.getKeyWord()!=null){
+
+        if (cacheregistrasi.getKeyWord() != null) {
             TCari.setText(cacheregistrasi.getKeyWord());
         }
-        
-        if(cacheregistrasi.getDokter()!=null){
+
+        if (cacheregistrasi.getDokter() != null) {
             CrDokter.setText(cacheregistrasi.getDokter());
         }
-        
-        if(cacheregistrasi.getPoli()!=null){
+
+        if (cacheregistrasi.getPoli() != null) {
             CrPoli.setText(cacheregistrasi.getPoli());
         }
-        
-        if(!cacheregistrasi.getDataPasien().isEmpty()){
+
+        if (!cacheregistrasi.getDataPasien().isEmpty()) {
             for (Object[] baris : cacheregistrasi.getDataPasien()) {
                 tabMode.addRow(baris);
             }
             LCount.setText("" + tabMode.getRowCount());
             cacheregistrasi.clearDataPasien();
-        }else{
+        } else {
             tampil();
         }
-        
-        if(koneksiDB.CARICEPAT().equals("aktif")){
-            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener(){
+
+        if (koneksiDB.CARICEPAT().equals("aktif")) {
+            TCari.getDocument().addDocumentListener(new javax.swing.event.DocumentListener() {
                 @Override
                 public void insertUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
+                    if (TCari.getText().length() > 2) {
                         tampil();
                     }
                 }
+
                 @Override
                 public void removeUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
+                    if (TCari.getText().length() > 2) {
                         tampil();
                     }
                 }
+
                 @Override
                 public void changedUpdate(DocumentEvent e) {
-                    if(TCari.getText().length()>2){
+                    if (TCari.getText().length() > 2) {
                         tampil();
                     }
                 }
             });
-        } 
+        }
+        if (loketTerakhir != null) {
+            loket_antrian.setSelectedItem(loketTerakhir);
+        }
+        muatAntrian();
+        loket_antrian.addActionListener(e -> {
+            loketTerakhir = loket_antrian.getSelectedItem();
+            muatAntrian();
+        });
     }//GEN-LAST:event_formWindowOpened
     
     private void MnPeriksaRadiologiActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_MnPeriksaRadiologiActionPerformed
@@ -18495,7 +18506,7 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
     
     private void Ulang1ActionPerformed(java.awt.event.ActionEvent evt) {                                       
         // TODO add your handling code here:
-        Sequel.mengedit("antripendaftaran_nomor","nomor='"+nomor_antrian.getText()+"'","status='1', loket='"+loket_antrian.getSelectedItem().toString()+"', jam_panggil=CURTIME()");
+        Sequel.mengedit("antripendaftaran_nomor","nomor='"+nomor_antrian.getText()+"' and date(tanggal)=curdate()","status='1', loket='"+loket_antrian.getSelectedItem().toString()+"', jam_panggil=CURTIME()");
     }
     
     private void btnFristaActionPerformed(java.awt.event.ActionEvent evt) {                                          
@@ -19823,6 +19834,16 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         MnCheckListKesiapanAnestesi.setEnabled(akses.getchecklist_kesiapan_anestesi());
         MnCetakSuratKeteranganLayakTerbang.setEnabled(akses.getsurat_keterangan_layak_terbang());
         MnCetakSuratKeteranganBerobat.setEnabled(akses.getsurat_keterangan_berobat());
+        Panggil.setEnabled(akses.getantrian());
+        Ulang1.setEnabled(akses.getantrian());
+        loket_antrian.setEnabled(akses.getantrian());
+        nomor_antrian.setEnabled(akses.getantrian());
+        sisa_antrian.setEnabled(akses.getantrian());
+        Checkin.setEnabled(akses.getantrian());
+        Booking.setEnabled(akses.getantrian());
+        BtnCheckin.setEnabled(akses.getantrian());
+        btnFrista.setEnabled(akses.getfrista());
+        btnFinger.setEnabled(akses.getfrista());
         
         if(TANGGALMUNDUR.equals("no")){
             if(!akses.getkode().equals("Admin Utama")){
@@ -21898,5 +21919,14 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         if (timerJam != null && !timerJam.isRunning()) {
             timerJam.start();
         }
+    }
+    
+    private void muatAntrian() {
+        String nomor = Sequel.cariIsi("select nomor from antripendaftaran_nomor where date(tanggal)=curdate() "
+                + "and status<>'0' and loket=? order by jam_panggil desc limit 1",
+                loket_antrian.getSelectedItem().toString());
+        nomor_antrian.setText(nomor.equals("") ? "0" : nomor);
+        sisa_antrian.setText(Sequel.cariIsi("select count(nomor) from antripendaftaran_nomor "
+                + "where date(tanggal)=curdate() and status='0'"));
     }
 }

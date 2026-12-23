@@ -304,7 +304,6 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         jLabel31 = new widget.Label();
         HTA = new widget.TextBox();
         jLabel32 = new widget.Label();
-        DiagnosaKlinis = new widget.TextBox();
         jLabel33 = new widget.Label();
         UkuranKantong = new widget.TextBox();
         jLabel34 = new widget.Label();
@@ -331,6 +330,8 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         IndexCairan = new widget.TextBox();
         Kelainan = new widget.TextBox();
         jLabel43 = new widget.Label();
+        scrollPane18 = new widget.ScrollPane();
+        DiagnosaKlinis = new widget.TextArea();
         jLabel127 = new widget.Label();
         PeluangSex = new widget.ComboBox();
         jLabel44 = new widget.Label();
@@ -709,7 +710,6 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         internalFrame1.add(panelGlass8, java.awt.BorderLayout.PAGE_END);
 
         TabRawat.setBackground(new java.awt.Color(254, 255, 254));
-        TabRawat.setForeground(new java.awt.Color(50, 50, 50));
         TabRawat.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabRawat.setName("TabRawat"); // NOI18N
         TabRawat.setPreferredSize(new java.awt.Dimension(457, 480));
@@ -813,20 +813,19 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         label11.setName("label11"); // NOI18N
         label11.setPreferredSize(new java.awt.Dimension(70, 23));
         FormInput.add(label11);
-        label11.setBounds(538, 40, 52, 23);
+        label11.setBounds(530, 40, 52, 23);
 
         Tanggal.setForeground(new java.awt.Color(50, 70, 50));
-        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-04-2026 14:53:39" }));
+        Tanggal.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-12-2026 11:02:45" }));
         Tanggal.setDisplayFormat("dd-MM-yyyy HH:mm:ss");
         Tanggal.setName("Tanggal"); // NOI18N
-        Tanggal.setOpaque(false);
         Tanggal.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyPressed(java.awt.event.KeyEvent evt) {
                 TanggalKeyPressed(evt);
             }
         });
         FormInput.add(Tanggal);
-        Tanggal.setBounds(594, 40, 130, 23);
+        Tanggal.setBounds(584, 40, 140, 23);
 
         jLabel30.setText("Kiriman Dari :");
         jLabel30.setName("jLabel30"); // NOI18N
@@ -863,20 +862,10 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         FormInput.add(jLabel32);
         jLabel32.setBounds(360, 80, 90, 23);
 
-        DiagnosaKlinis.setFocusTraversalPolicyProvider(true);
-        DiagnosaKlinis.setName("DiagnosaKlinis"); // NOI18N
-        DiagnosaKlinis.addKeyListener(new java.awt.event.KeyAdapter() {
-            public void keyPressed(java.awt.event.KeyEvent evt) {
-                DiagnosaKlinisKeyPressed(evt);
-            }
-        });
-        FormInput.add(DiagnosaKlinis);
-        DiagnosaKlinis.setBounds(454, 80, 270, 23);
-
         jLabel33.setText("Ukuran Kantong Gestasi (GS) :");
         jLabel33.setName("jLabel33"); // NOI18N
         FormInput.add(jLabel33);
-        jLabel33.setBounds(0, 140, 165, 23);
+        jLabel33.setBounds(0, 170, 165, 23);
 
         UkuranKantong.setFocusTraversalPolicyProvider(true);
         UkuranKantong.setName("UkuranKantong"); // NOI18N
@@ -886,12 +875,12 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(UkuranKantong);
-        UkuranKantong.setBounds(169, 140, 60, 23);
+        UkuranKantong.setBounds(170, 170, 60, 23);
 
         jLabel34.setText("Ukuran Bokong - Kepala (CRL) :");
         jLabel34.setName("jLabel34"); // NOI18N
         FormInput.add(jLabel34);
-        jLabel34.setBounds(240, 140, 180, 23);
+        jLabel34.setBounds(240, 170, 180, 23);
 
         UkuranBokong.setFocusTraversalPolicyProvider(true);
         UkuranBokong.setName("UkuranBokong"); // NOI18N
@@ -901,7 +890,7 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(UkuranBokong);
-        UkuranBokong.setBounds(424, 140, 60, 23);
+        UkuranBokong.setBounds(420, 170, 60, 23);
 
         JenisPrestasi.setFocusTraversalPolicyProvider(true);
         JenisPrestasi.setName("JenisPrestasi"); // NOI18N
@@ -911,17 +900,17 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(JenisPrestasi);
-        JenisPrestasi.setBounds(454, 110, 270, 23);
+        JenisPrestasi.setBounds(87, 140, 270, 23);
 
         jLabel35.setText("Jenis Prestasi :");
         jLabel35.setName("jLabel35"); // NOI18N
         FormInput.add(jLabel35);
-        jLabel35.setBounds(360, 110, 90, 23);
+        jLabel35.setBounds(0, 140, 83, 23);
 
         jLabel36.setText("Diameter Biparietal (DBP) :");
         jLabel36.setName("jLabel36"); // NOI18N
         FormInput.add(jLabel36);
-        jLabel36.setBounds(510, 140, 150, 23);
+        jLabel36.setBounds(510, 170, 150, 23);
 
         DiameterBiparietal.setFocusTraversalPolicyProvider(true);
         DiameterBiparietal.setName("DiameterBiparietal"); // NOI18N
@@ -931,12 +920,12 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(DiameterBiparietal);
-        DiameterBiparietal.setBounds(664, 140, 60, 23);
+        DiameterBiparietal.setBounds(660, 170, 60, 23);
 
         jLabel37.setText("Panjang Femur (FL) :");
         jLabel37.setName("jLabel37"); // NOI18N
         FormInput.add(jLabel37);
-        jLabel37.setBounds(0, 170, 165, 23);
+        jLabel37.setBounds(0, 200, 165, 23);
 
         PanjangFemur.setFocusTraversalPolicyProvider(true);
         PanjangFemur.setName("PanjangFemur"); // NOI18N
@@ -946,12 +935,12 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(PanjangFemur);
-        PanjangFemur.setBounds(169, 170, 60, 23);
+        PanjangFemur.setBounds(170, 200, 60, 23);
 
         jLabel38.setText("Lingkar Abdomen (AC) :");
         jLabel38.setName("jLabel38"); // NOI18N
         FormInput.add(jLabel38);
-        jLabel38.setBounds(240, 170, 180, 23);
+        jLabel38.setBounds(240, 200, 180, 23);
 
         LingkarAbdomen.setFocusTraversalPolicyProvider(true);
         LingkarAbdomen.setName("LingkarAbdomen"); // NOI18N
@@ -961,12 +950,12 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(LingkarAbdomen);
-        LingkarAbdomen.setBounds(424, 170, 60, 23);
+        LingkarAbdomen.setBounds(420, 200, 60, 23);
 
         jLabel39.setText("Tafsiran berat Janin (TBJ) :");
         jLabel39.setName("jLabel39"); // NOI18N
         FormInput.add(jLabel39);
-        jLabel39.setBounds(510, 170, 150, 23);
+        jLabel39.setBounds(510, 200, 150, 23);
 
         TafsiranBerat.setFocusTraversalPolicyProvider(true);
         TafsiranBerat.setName("TafsiranBerat"); // NOI18N
@@ -976,12 +965,12 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(TafsiranBerat);
-        TafsiranBerat.setBounds(664, 170, 60, 23);
+        TafsiranBerat.setBounds(660, 200, 60, 23);
 
         jLabel40.setText("Usia Kehamilan Sesuai :");
         jLabel40.setName("jLabel40"); // NOI18N
         FormInput.add(jLabel40);
-        jLabel40.setBounds(0, 200, 165, 23);
+        jLabel40.setBounds(0, 230, 165, 23);
 
         UsiaKehamilan.setFocusTraversalPolicyProvider(true);
         UsiaKehamilan.setName("UsiaKehamilan"); // NOI18N
@@ -991,12 +980,12 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(UsiaKehamilan);
-        UsiaKehamilan.setBounds(169, 200, 130, 23);
+        UsiaKehamilan.setBounds(170, 230, 130, 23);
 
         jLabel41.setText("Plasenta Berimplatansi Di :");
         jLabel41.setName("jLabel41"); // NOI18N
         FormInput.add(jLabel41);
-        jLabel41.setBounds(300, 200, 150, 23);
+        jLabel41.setBounds(300, 230, 150, 23);
 
         Plasenta.setFocusTraversalPolicyProvider(true);
         Plasenta.setName("Plasenta"); // NOI18N
@@ -1006,12 +995,12 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(Plasenta);
-        Plasenta.setBounds(454, 200, 270, 23);
+        Plasenta.setBounds(450, 230, 270, 23);
 
         jLabel125.setText("Derajat Maturitas Plasenta :");
         jLabel125.setName("jLabel125"); // NOI18N
         FormInput.add(jLabel125);
-        jLabel125.setBounds(0, 230, 165, 23);
+        jLabel125.setBounds(0, 260, 165, 23);
 
         DerajatMaturitas.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "0", "1", "2", "3" }));
         DerajatMaturitas.setName("DerajatMaturitas"); // NOI18N
@@ -1021,7 +1010,7 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(DerajatMaturitas);
-        DerajatMaturitas.setBounds(169, 230, 60, 23);
+        DerajatMaturitas.setBounds(170, 260, 60, 23);
 
         JumlahAir.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Cukup", "Berkurang" }));
         JumlahAir.setName("JumlahAir"); // NOI18N
@@ -1031,17 +1020,17 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(JumlahAir);
-        JumlahAir.setBounds(390, 230, 100, 23);
+        JumlahAir.setBounds(390, 260, 100, 23);
 
         jLabel126.setText("Jumlah Air Ketuban :");
         jLabel126.setName("jLabel126"); // NOI18N
         FormInput.add(jLabel126);
-        jLabel126.setBounds(266, 230, 120, 23);
+        jLabel126.setBounds(270, 260, 120, 23);
 
         jLabel42.setText("Indeks Cairan Ketuban (ICK) :");
         jLabel42.setName("jLabel42"); // NOI18N
         FormInput.add(jLabel42);
-        jLabel42.setBounds(0, 260, 165, 23);
+        jLabel42.setBounds(0, 290, 165, 23);
 
         IndexCairan.setFocusTraversalPolicyProvider(true);
         IndexCairan.setName("IndexCairan"); // NOI18N
@@ -1051,7 +1040,7 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(IndexCairan);
-        IndexCairan.setBounds(169, 260, 160, 23);
+        IndexCairan.setBounds(170, 290, 160, 23);
 
         Kelainan.setFocusTraversalPolicyProvider(true);
         Kelainan.setName("Kelainan"); // NOI18N
@@ -1061,17 +1050,35 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(Kelainan);
-        Kelainan.setBounds(484, 260, 240, 23);
+        Kelainan.setBounds(480, 290, 240, 23);
 
         jLabel43.setText("Kelainan Kongenital Mayor :");
         jLabel43.setName("jLabel43"); // NOI18N
         FormInput.add(jLabel43);
-        jLabel43.setBounds(320, 260, 160, 23);
+        jLabel43.setBounds(320, 290, 160, 23);
+
+        scrollPane18.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        scrollPane18.setName("scrollPane18"); // NOI18N
+
+        DiagnosaKlinis.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        DiagnosaKlinis.setColumns(20);
+        DiagnosaKlinis.setRows(5);
+        DiagnosaKlinis.setName("DiagnosaKlinis"); // NOI18N
+        DiagnosaKlinis.setPreferredSize(new java.awt.Dimension(162, 80));
+        DiagnosaKlinis.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                DiagnosaKlinisKeyPressed(evt);
+            }
+        });
+        scrollPane18.setViewportView(DiagnosaKlinis);
+
+        FormInput.add(scrollPane18);
+        scrollPane18.setBounds(452, 80, 270, 80);
 
         jLabel127.setText("Peluang Sex :");
         jLabel127.setName("jLabel127"); // NOI18N
         FormInput.add(jLabel127);
-        jLabel127.setBounds(535, 230, 80, 23);
+        jLabel127.setBounds(540, 260, 80, 23);
 
         PeluangSex.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "Laki-laki", "Perempuan", "-" }));
         PeluangSex.setName("PeluangSex"); // NOI18N
@@ -1081,12 +1088,12 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
             }
         });
         FormInput.add(PeluangSex);
-        PeluangSex.setBounds(619, 230, 105, 23);
+        PeluangSex.setBounds(620, 260, 105, 23);
 
         jLabel44.setText("Kesimpulan :");
         jLabel44.setName("jLabel44"); // NOI18N
         FormInput.add(jLabel44);
-        jLabel44.setBounds(0, 290, 165, 23);
+        jLabel44.setBounds(0, 320, 165, 23);
 
         scrollPane17.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         scrollPane17.setName("scrollPane17"); // NOI18N
@@ -1103,7 +1110,7 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         scrollPane17.setViewportView(Kesimpulan);
 
         FormInput.add(scrollPane17);
-        scrollPane17.setBounds(169, 290, 555, 63);
+        scrollPane17.setBounds(170, 320, 555, 63);
 
         scrollInput.setViewportView(FormInput);
 
@@ -1146,10 +1153,9 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         panelGlass9.add(jLabel19);
 
         DTPCari1.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-04-2026" }));
+        DTPCari1.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-12-2026" }));
         DTPCari1.setDisplayFormat("dd-MM-yyyy");
         DTPCari1.setName("DTPCari1"); // NOI18N
-        DTPCari1.setOpaque(false);
         DTPCari1.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari1);
 
@@ -1160,10 +1166,9 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         panelGlass9.add(jLabel21);
 
         DTPCari2.setForeground(new java.awt.Color(50, 70, 50));
-        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "08-04-2026" }));
+        DTPCari2.setModel(new javax.swing.DefaultComboBoxModel(new String[] { "29-12-2026" }));
         DTPCari2.setDisplayFormat("dd-MM-yyyy");
         DTPCari2.setName("DTPCari2"); // NOI18N
-        DTPCari2.setOpaque(false);
         DTPCari2.setPreferredSize(new java.awt.Dimension(90, 23));
         panelGlass9.add(DTPCari2);
 
@@ -1235,7 +1240,6 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         PanelAccor.add(ChkAccor, java.awt.BorderLayout.WEST);
 
         TabData.setBackground(new java.awt.Color(254, 255, 254));
-        TabData.setForeground(new java.awt.Color(50, 50, 50));
         TabData.setFont(new java.awt.Font("Tahoma", 0, 11)); // NOI18N
         TabData.setName("TabData"); // NOI18N
         TabData.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -2158,10 +2162,6 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         Valid.pindah(evt,DiagnosaKlinis,JenisPrestasi);
     }//GEN-LAST:event_HTAKeyPressed
 
-    private void DiagnosaKlinisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiagnosaKlinisKeyPressed
-        Valid.pindah(evt,KirimanDari,HTA);
-    }//GEN-LAST:event_DiagnosaKlinisKeyPressed
-
     private void UkuranKantongKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_UkuranKantongKeyPressed
         Valid.pindah(evt,JenisPrestasi,UkuranBokong);
     }//GEN-LAST:event_UkuranKantongKeyPressed
@@ -2352,6 +2352,10 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
         }
     }//GEN-LAST:event_btnUploudActionPerformed
 
+    private void DiagnosaKlinisKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_DiagnosaKlinisKeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_DiagnosaKlinisKeyPressed
+
     /**
     * @param args the command line arguments
     */
@@ -2389,7 +2393,7 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
     private widget.Tanggal DTPCari1;
     private widget.Tanggal DTPCari2;
     private widget.ComboBox DerajatMaturitas;
-    private widget.TextBox DiagnosaKlinis;
+    private widget.TextArea DiagnosaKlinis;
     private widget.TextBox DiameterBiparietal;
     private widget.PanelBiasa FormInput;
     private widget.PanelBiasa FormOrthan;
@@ -2482,6 +2486,7 @@ public final class RMHasilPemeriksaanUSG extends javax.swing.JDialog {
     private widget.panelisi panelisi6;
     private widget.ScrollPane scrollInput;
     private widget.ScrollPane scrollPane17;
+    private widget.ScrollPane scrollPane18;
     private widget.Table tbListDicom;
     private widget.Table tbObat;
     // End of variables declaration//GEN-END:variables

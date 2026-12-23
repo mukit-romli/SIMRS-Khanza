@@ -66,7 +66,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         this.setLocation(10,10);
         setSize(457,249);
 
-        Object[] row={"Faskes","Alamat","Kota","Propinsi","Aktifkan?","Wallpaper","KontaK","Email","Logo","Kode PPK BPJS","Kode PPK Inhealth","Kode PPK Kemenkes"};
+        Object[] row={"Faskes","Alamat","Kota","Propinsi","Aktifkan?","Wallpaper","KontaK","Email","Logo","Kode PPK BPJS","Kode PPK Inhealth","Kode PPK Kemenkes","Kode Apotek BPJS"};
         tabMode=new DefaultTableModel(null,row){
               @Override public boolean isCellEditable(int rowIndex, int colIndex){return false;}
         };
@@ -77,7 +77,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         tbAdmin.setPreferredScrollableViewportSize(new Dimension(500,500));
         tbAdmin.setAutoResizeMode(JTable.AUTO_RESIZE_OFF);
 
-        for (int i = 0; i < 12; i++) {
+        for (int i = 0; i < 13; i++) {
             TableColumn column = tbAdmin.getColumnModel().getColumn(i);
             if(i==0){
                 column.setPreferredWidth(150);
@@ -97,6 +97,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         kdPPK.setDocument(new batasInput((byte)15).getKata(kdPPK));
         kdPPK1.setDocument(new batasInput((byte)15).getKata(kdPPK1));
         kdPPK2.setDocument(new batasInput((byte)15).getKata(kdPPK2));
+        kdPPK3.setDocument(new batasInput((byte)15).getKata(kdPPK3));
     }
     Dimension screen=Toolkit.getDefaultToolkit().getScreenSize();
     private javax.swing.JFileChooser jfc = new JFileChooser();    
@@ -155,6 +156,8 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         kdPPK1 = new widget.TextBox();
         label44 = new widget.Label();
         kdPPK2 = new widget.TextBox();
+        label45 = new widget.Label();
+        kdPPK3 = new widget.TextBox();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
@@ -530,6 +533,21 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         panelGlass1.add(kdPPK2);
         kdPPK2.setBounds(610, 250, 110, 23);
 
+        label45.setText("Kode Apotek BPJS :");
+        label45.setName("label45"); // NOI18N
+        label45.setPreferredSize(new java.awt.Dimension(35, 23));
+        panelGlass1.add(label45);
+        label45.setBounds(720, 250, 120, 23);
+
+        kdPPK3.setName("kdPPK3"); // NOI18N
+        kdPPK3.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyPressed(java.awt.event.KeyEvent evt) {
+                kdPPK3KeyPressed(evt);
+            }
+        });
+        panelGlass1.add(kdPPK3);
+        kdPPK3.setBounds(845, 250, 110, 23);
+
         internalFrame1.add(panelGlass1, java.awt.BorderLayout.PAGE_START);
 
         getContentPane().add(internalFrame1, java.awt.BorderLayout.CENTER);
@@ -604,7 +622,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         }else if(tabMode.getRowCount()==0){
             Sequel.menyimpan("setting","'"+Nm.getText()+"','"+Almt.getText()+"','"+Kota.getText()+
                              "','"+Propinsi.getText()+"','"+Kontak.getText()+"','"+Email.getText()+
-                             "','"+YesNo.getSelectedItem()+"','"+kdPPK.getText()+"','"+kdPPK1.getText()+"','"+kdPPK2.getText()+"'","Setting",EGb,ELogo);
+                             "','"+YesNo.getSelectedItem()+"','"+kdPPK.getText()+"','"+kdPPK1.getText()+"','"+kdPPK2.getText()+"','"+kdPPK3.getText()+"'","Setting",EGb,ELogo);
             runBackground(() ->tampil());
         }else if(tabMode.getRowCount()>0){
             JOptionPane.showMessageDialog(null,"Maaf, Hanya diijinkan satu Set Aplikasi...!!!!");
@@ -713,7 +731,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
             Sequel.queryu("delete from setting ");
             Sequel.menyimpan("setting","'"+Nm.getText()+"','"+Almt.getText()+"','"+Kota.getText()+
                              "','"+Propinsi.getText()+"','"+Kontak.getText()+"','"+Email.getText()+
-                             "','"+YesNo.getSelectedItem()+"','"+kdPPK.getText()+"','"+kdPPK1.getText()+"','"+kdPPK2.getText()+"'","Setting",EGb,ELogo);
+                             "','"+YesNo.getSelectedItem()+"','"+kdPPK.getText()+"','"+kdPPK1.getText()+"','"+kdPPK2.getText()+"','"+kdPPK3.getText()+"'","Setting",EGb,ELogo);
             runBackground(() ->tampil());
         }
     }//GEN-LAST:event_BtnEditActionPerformed
@@ -737,6 +755,10 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
     private void kdPPK2KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdPPK2KeyPressed
         Valid.pindah(evt,kdPPK1,BtnCariLogo);
     }//GEN-LAST:event_kdPPK2KeyPressed
+
+    private void kdPPK3KeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_kdPPK3KeyPressed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_kdPPK3KeyPressed
 
     /**
     * @param args the command line arguments
@@ -778,6 +800,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
     private widget.TextBox kdPPK;
     private widget.TextBox kdPPK1;
     private widget.TextBox kdPPK2;
+    private widget.TextBox kdPPK3;
     private widget.Label label12;
     private widget.Label label34;
     private widget.Label label35;
@@ -790,6 +813,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
     private widget.Label label42;
     private widget.Label label43;
     private widget.Label label44;
+    private widget.Label label45;
     private widget.panelGlass panelGlass1;
     private widget.panelisi panelisi1;
     private widget.ScrollPane scrollPane2;
@@ -800,14 +824,14 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
     private void tampil() {
         Valid.tabelKosong(tabMode);
         try{
-            ps=koneksi.prepareStatement("select setting.nama_instansi, setting.alamat_instansi, setting.kabupaten, setting.propinsi, setting.aktifkan, setting.wallpaper,setting.kontak,setting.email,setting.logo,setting.kode_ppk,setting.kode_ppkinhealth,setting.kode_ppkkemenkes from setting");
+            ps=koneksi.prepareStatement("select setting.nama_instansi, setting.alamat_instansi, setting.kabupaten, setting.propinsi, setting.aktifkan, setting.wallpaper,setting.kontak,setting.email,setting.logo,setting.kode_ppk,setting.kode_ppkinhealth,setting.kode_ppkkemenkes,kode_apotek  from setting");
             try {
                 rs=ps.executeQuery();
                 while(rs.next()){
                     Object[] data={rs.getString(1),rs.getString(2),rs.getString(3),
                                    rs.getString(4),rs.getString(5),rs.getBlob(6),
                                    rs.getString(7),rs.getString(8),rs.getBlob(9),
-                                   rs.getString(10),rs.getString(11),rs.getString(12)
+                                   rs.getString(10),rs.getString(11),rs.getString(12),rs.getString(13)
                     };
                     tabMode.addRow(data);
                 }
@@ -839,6 +863,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
             kdPPK.setText(tabMode.getValueAt(row,9).toString());
             kdPPK1.setText(tabMode.getValueAt(row,10).toString());
             kdPPK2.setText(tabMode.getValueAt(row,11).toString());
+            kdPPK3.setText(tabMode.getValueAt(row,12).toString());
             try {
                 ResultSet hasil = koneksi.prepareStatement("select wallpaper,logo from setting").executeQuery();
                 for (int I = 0; hasil.next(); I++) {
@@ -869,6 +894,7 @@ public class DlgSetAplikasi extends javax.swing.JDialog {
         kdPPK.setText("");        
         kdPPK1.setText("");       
         kdPPK2.setText("");
+        kdPPK3.setText("");
         ((Painter) PhotoGambar).setImage("");
         EGb.setText("");
         ((Painter) PhotoLogo).setImage("");

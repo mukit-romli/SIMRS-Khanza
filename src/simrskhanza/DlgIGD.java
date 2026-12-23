@@ -466,7 +466,7 @@ public final class DlgIGD extends javax.swing.JDialog {
         
         jam();                        
         
-        ChkInput.setSelected(false);
+        ChkInput.setSelected(true);
         isForm(); 
         
         pasien.addWindowListener(new WindowListener() {

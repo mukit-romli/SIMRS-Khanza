@@ -6181,6 +6181,14 @@ public final class BPJSDataSEP extends javax.swing.JDialog {
             Penunjang.setEnabled(false);
             Penunjang.setSelectedIndex(0);
             AsesmenPoli.setEnabled(true);
+            AsesmenPoli.setSelectedIndex(0);
+        }else if(TujuanKunjungan.getSelectedIndex()==2){
+            FlagProsedur.setEnabled(true);
+            FlagProsedur.setSelectedIndex(0);
+            Penunjang.setEnabled(true);
+            Penunjang.setSelectedIndex(0);
+            AsesmenPoli.setSelectedIndex(5);
+            AsesmenPoli.setEnabled(true);
         }else{
             if(TujuanKunjungan.getSelectedIndex()==1){
                 AsesmenPoli.setSelectedIndex(0);
