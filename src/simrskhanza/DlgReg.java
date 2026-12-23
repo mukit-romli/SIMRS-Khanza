@@ -19823,6 +19823,16 @@ private void MnLaporanRekapKunjunganBulananPoliActionPerformed(java.awt.event.Ac
         MnCheckListKesiapanAnestesi.setEnabled(akses.getchecklist_kesiapan_anestesi());
         MnCetakSuratKeteranganLayakTerbang.setEnabled(akses.getsurat_keterangan_layak_terbang());
         MnCetakSuratKeteranganBerobat.setEnabled(akses.getsurat_keterangan_berobat());
+        Panggil.setEnabled(akses.getantrian());
+        Ulang1.setEnabled(akses.getantrian());
+        loket_antrian.setEnabled(akses.getantrian());
+        nomor_antrian.setEnabled(akses.getantrian());
+        sisa_antrian.setEnabled(akses.getantrian());
+        Checkin.setEnabled(akses.getantrian());
+        Booking.setEnabled(akses.getantrian());
+        BtnCheckin.setEnabled(akses.getantrian());
+        btnFrista.setEnabled(akses.getfrista());
+        btnFinger.setEnabled(akses.getfrista());
         
         if(TANGGALMUNDUR.equals("no")){
             if(!akses.getkode().equals("Admin Utama")){

@@ -91,7 +91,7 @@ public class frmUtama extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setTitle("SIMKES Khanza Service Satu Sehat");
+        setTitle("SIMKES Khanza Service Satu Sehat - [alergi]");
 
         TeksArea.setColumns(20);
         TeksArea.setRows(5);
